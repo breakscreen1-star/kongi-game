@@ -1,9 +1,9 @@
-pU/eRzJp31Qaju0HmsyHDR+a6UB1EI+PquBsRIp5u6/XQWoK59PZZgZ/haTa19sUFKv4ioUUz33VvgGClSvQE1QDz2u8KrCPMnj1UARNe3fpdQQthF9T4ff4U4k51Vzh+pceyGijNxm/J+1uq09jDTNcFdAJqsZwodBIYaI9iDX6Aj6MwenjlgWmRScEHFnTsnX6a32j1fRmMdhVnv/uZ9UGZFlltfvZBBxstAmJM8sPgRuYTU3k5Pab9IbOafaZ7PKusBWIushzuBDt2L16qpu8mVywk3JnCqI1678RVx+9EBLDV3Q89b9mWnWJYs/pT1tQwG0sCKhwzgA6wDxkmg==
-v=37
-name=1.10.2
-note=소환수와 몹이 많을 때 렉 줄임, 함께하기에서 모두 귀환권 사용
+g7r9Mmt/GTVVjjvbFv4JfBVvqk6NKH/yKQ4FI8G4itk4rLksblNlcD31dE8XVvpy1RznuJGcQZ8MLTrUrB9ajWdmL49P+wCZSSA595bRKK6OahkBVfgyNqaQbQGVV/SMcZ/whtu/KF/ejU8765HA53ZxuERXAghB6vdhjhLzKRAEx3Fc9FctI7fks2aNXi++cVWKvQJRZ3mnjS2DGrPMrKEfyPVrhO8VsvYt6gHvvFbvp+e07BrzFVEn52x6JbgewJ1dFYE5W1cV0V5G0yI2zoM6Vk6pn//5S6gSmXn938vHCTFNBmxsmLlqKHROlcc1yDNPrIhM4OjFj/tL9a6okA==
+v=38
+name=1.10.3
+note=균열이 매우 어려워짐, 함께하는 사람이 많을수록 어려워지고 보상도 커짐, 함께하는 중 용병 데려가기
 shell=28
-zip=www-37.zip
-sha=9bc7ab42f43f2b57686a0ae4e8490aea25dd718df790fafcc5b0713f7c2a6038
+zip=www-38.zip
+sha=08322db0ecb9100108c2c40f471419d87ab0c4219ef72b73d82055fe7b277dd9
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
