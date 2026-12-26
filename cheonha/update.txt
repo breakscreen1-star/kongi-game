@@ -1,0 +1,6 @@
+BCsYZDqrhs+6iZdOCYo3dG8v1GDa8SXcCQHbgzmNFqOxUg3bpSLWAnS6TtjCejimq6bLUT9m53JkeGjAt25svTEcj1D10+M0W+zOdo715/ddSwGNMg85GxjQjlZQIWKIOCA+ffSwx2aBjg6HNw2GXXaDCMShrjtRWSZvOJLvc0HvV8cn7N9nmcKn1Nv6Yfr1tedvxnB5Y62qOKfmkRlpzDMLDNenGAUhZgxME+pJCPlE82jxbCn8KHgFBs4/+BbRCnDGv/LA3TISPvvl0eNQqfmXCDX4aU6TzlXh4hiTb+sUxCEEF/gbKxFH7OSSIXwKcC+Bc4JVNpZpVCKTLpUnew==
+app=kr.kongi.cheonha
+v=11
+name=1.0.11
+note=자동 업데이트가 생겼습니다
+shell=11
