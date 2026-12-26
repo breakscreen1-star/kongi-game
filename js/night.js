@@ -1,0 +1,25 @@
+/* 밤새 지킴이: 자동 전투가 멈추면 알아채고, 저장한 뒤 하던 던전에서 다시 시작한다 */
+(function () {
+'use strict';
+const G = Game, E = Eng, It = Items, N = NET, KEY = 'kongi.run', $ = i => document.getElementById(i), get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, put = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+const run = () => G.auto && G.ch && G.mode === 'dun' && !G.trial && !G.pv && !N.on && $('title').hidden;
+const spot = () => G.rift ? {rift: G.rift.n} : {d: G.diff, a: G.act, f: Math.min(3, G.fl)};
+let dead = 0;
+/* 다시 시작. 짧은 사이에 거듭되면 처음 화면에서 멈춘다 */
+UI.rescue = why => { if (dead) return; dead = 1; const v = get(); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); v.go = run() && v.h.length < 5 ? {i: It.db.cur, o: spot()} : null; v.why = why; v.at = Date.now(); put(v); try { if (G.ch) It.save(); } catch (e) {} setTimeout(() => location.reload(), 60); };
+/* 시작할 때: 멈춰서 다시 켜진 것이면 하던 곳으로 */
+const t = setInterval(() => { if (!UI.ready) return; clearInterval(t); const v = get(), gone = location.hash === '#r', q = v.go && Date.now() - v.at < 60e3 ? v.go : gone && v.live && Date.now() - v.lt < 120e3 ? v.live : null; if (gone) { history.replaceState(null, '', location.pathname); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); } v.go = v.live = null; put(v); if (!q || !It.db.ch[q.i] || (v.h || []).length > 4) return; UI.begin(q.i, q.o); setTimeout(() => UI.toast('게임이 멈춰서 하던 곳에서 다시 시작했다'), 2500); }, 100);
+/* 지켜보기 */
+let gt = -1, still = 0, lost = 0, kill = -1, w = '', idle = 0, n = 0, bad = 0, ft = 0, last = Date.now();
+addEventListener('error', () => { bad++; });
+setInterval(() => { const now = Date.now(), gap = now - last; last = now; if (document.hidden || dead) { still = lost = ft = 0; return; }
+  if (gap > 5000) { still = lost = ft = bad = 0; return; }
+  if (E.lost) { if (++lost > 4) UI.rescue('그래픽'); return; } lost = 0;
+  if (bad > 100) return UI.rescue('오류'); if (n % 10 === 0) bad = 0;
+  if ($('fade').classList.contains('on')) { if (++ft > 40) UI.rescue('이동'); return; } ft = 0;
+  if (++n % 5 === 0) { const v = get(), r = run(); if (r) { v.live = {i: It.db.cur, o: spot()}; v.lt = now; put(v); } else if (v.live) { v.live = null; put(v); } }
+  if (!run() || UI.cur() || document.querySelector('.dlg')) { still = idle = 0; return; }
+  if (G.t === gt) { if (++still > 15) UI.rescue('멈춤'); return; } still = 0; gt = G.t;
+  /* 싸움은 도는데 8분 동안 아무것도 못 잡고 층도 그대로면 그 층을 새로 연다 */
+  const p = JSON.stringify(spot()); if (G.ch.kills !== kill || p !== w) { kill = G.ch.kills; w = p; idle = 0; } else if (++idle > 480) { idle = 0; G.go(spot()); } }, 1000);
+})();

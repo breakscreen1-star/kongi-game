@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>콩이 마왕토벌</title>
+<meta name="claude:search" content="고양이 콩이가 진공 마왕을 물리치는 한국어 3D 실시간 액션 RPG. 성기사, 마도사, 그림자 세 직업, 전설·세트·고대 장비, 무작위 던전 5막 80층, 이지·노말·하드·지옥 난이도, 끝없는 균열, 점술 뽑기, 저장과 불러오기. 금속 테두리의 어두운 판타지 화면, 휴대폰 터치 조작.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0610"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="콩이 마왕토벌"><link rel="stylesheet" href="css/font.css"><link rel="stylesheet" href="css/game.css"></head>
+<body>
+<canvas id="gl"></canvas><div id="vig"></div><svg id="scr" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="#c8142a"><path d="M300 10Q230 120 120 290Q190 150 300 10z"/><path d="M345 25Q280 140 175 300Q240 160 345 25z"/><path d="M250 0Q170 110 70 260Q140 130 250 0z"/></g></svg>
+<div id="tags"></div>
+<div id="hud" hidden>
+ <div id="pad"><div id="joy"><i></i></div></div>
+ <div id="tl"><button id="face" aria-label="캐릭터"><canvas width="132" height="132"></canvas><b id="lv">1</b></button><div class="who"><b id="nm"></b><small id="pw"></small><div id="buffs"></div></div><div id="mates"></div><button id="qtg" aria-label="의뢰 목록 접기"></button><div id="quest"><b></b><span></span></div><button id="qlist" aria-label="의뢰 진행"></button></div>
+ <div id="tgt" hidden><span></span><div class="bar"><i></i></div><small></small></div>
+ <div id="boss" hidden><span></span><div class="bar"><u></u><i></i><s></s></div></div>
+ <div id="rift" hidden><i></i><span></span></div>
+ <div id="tr"><div id="menu"><button data-o="bag" aria-label="장비"><canvas data-i="m_bag"></canvas><em hidden></em></button><button data-o="skill" aria-label="기술"><canvas data-i="m_skill"></canvas><em hidden></em></button><button data-o="map" aria-label="모험"><canvas data-i="m_map"></canvas></button><button data-o="opt" aria-label="메뉴"><canvas data-i="m_opt"></canvas></button><button data-o="emo" id="emo" hidden aria-label="신호 보내기"><canvas data-i="m_net"></canvas></button></div><div id="mmw"><canvas id="mm" width="240" height="240"></canvas><span id="where"></span></div></div>
+ <div id="streak" hidden><b></b><span>연속 처치</span><i></i></div>
+ <div id="orbs"><div class="orb"><canvas width="140" height="140"></canvas><b></b></div><div id="mid"><div id="prow"><button id="pot" aria-label="생명 물약"><canvas data-i="m_pot"></canvas><u></u><b>5</b></button><button id="mpot" aria-label="마나 물약"><canvas data-i="m_potm"></canvas><u></u><b>5</b></button></div><div id="xp"><i></i><span></span></div></div><div class="orb"><canvas width="140" height="140"></canvas><b></b></div></div>
+ <button id="use" hidden></button>
+ <div id="acts"><button id="auto"><span>자동</span></button><button id="roll" aria-label="구르기"><canvas data-i="m_roll"></canvas><u></u></button><button class="sk" data-s="0"></button><button class="sk" data-s="1"></button><button class="sk" data-s="2"></button><button class="sk" data-s="3"></button><button class="sk" data-s="4"></button><button class="sk" data-s="5"></button><button id="ult" aria-label="궁극기"><i></i><span></span><b></b></button><button id="form" hidden aria-label="강림"><i></i><b>강림</b></button><button id="atk" aria-label="공격"><canvas data-i="m_atk"></canvas></button></div>
+ <div id="loot"></div>
+</div>
+<div id="cine" aria-hidden="true"><i></i><i></i><div><canvas width="360" height="360"></canvas><p><b></b><span></span></p></div></div>
+<div id="ulc" aria-hidden="true"><i></i><div class="bd"></div><canvas width="420" height="420"></canvas><p><b></b><span></span></p></div><div id="ulf" aria-hidden="true"></div>
+<section id="title" hidden></section>
+<section id="pan" hidden></section>
+<div id="banner"></div><div id="talk" hidden></div><div id="toast" role="status"></div>
+<div id="fade"><canvas width="1100" height="520"></canvas><div><h2></h2><p></p><div class="ld"><i></i></div></div></div>
+<script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};window.addEventListener('error',function(e){if(window.UI&&UI.ready||!e.message)return;document.body.innerHTML='<p style="padding:40px;text-align:center;font-size:17px">게임을 시작하지 못했습니다. 플레이스토어에서 Android System WebView와 Chrome을 업데이트한 뒤 다시 실행해 주세요.</p>'})</script><script src="js/ver.js"></script><script src="js/three.min.js"></script><script src="js/data.js"></script><script src="js/tree.js"></script><script src="js/ne.js"></script><script src="js/bo.js"></script><script src="js/mo.js"></script><script src="js/mm.js"></script><script src="js/items.js"></script><script src="js/snd.js"></script><script src="js/models.js"></script><script src="js/engine.js"></script><script src="js/world.js"></script><script src="js/fx.js"></script><script src="js/game.js"></script><script src="js/ally.js"></script><script src="js/skills.js"></script><script src="js/ai.js"></script><script src="js/quest.js"></script><script src="js/jobs.js"></script><script src="js/necro.js"></script><script src="js/arch.js"></script><script src="js/monk.js"></script><script src="js/mommy.js"></script><script src="js/online.js"></script><script src="js/ult.js"></script><script src="js/net.js"></script><script src="js/icons.js"></script><script src="js/art.js"></script><script src="js/beach.js"></script><script src="js/ui.js"></script><script src="js/colo.js"></script><script src="js/tut.js"></script><script src="js/saver.js"></script><script src="js/night.js"></script><script src="js/web.js"></script><script src="js/up.js"></script>
+</body></html>
