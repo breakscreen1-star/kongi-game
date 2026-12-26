@@ -1,9 +1,9 @@
-PlBIkJh72SuPSYCTIx0ouYle3HTNCN1jg/2MsgxrHBjICi2a7XMh+37K8Ki2N4ItWZYHqTHtuecTIU9q2R7ExO8YmY61mGov86v55ey+bIihMqVYjIPloUCNaEaquBF4m5CYf/elFbPLKjajVjzn77GZ/RzkLYLymdLRLelYlzOZ8tqcN9tn0etiRhSDIXadxlbOJ2I5AsL4ltg/SWJR6B4GjTfo2abaS1Sga2raib9imSfMh93GhOwbfIISxu5bUzmQk/ho7/DScYVh0I13gQhoAibGL0uUOI/v8nvqQ+0wLTdgy6OR1wGSccjSXtqvkApiMlNImUGfkPRastftYA==
-v=30
-name=1.9.7
-note=용병이 맞을 때 화면이 깨져 보이던 문제 수정, 용병이 더 적극적으로 싸우고 멀어지면 옆에 나타남, 손주들이 흩어져 싸우고 인사하고 떠남
+GGAeJBGAKf6G3uwIRvAP9XrUWdphRlLKp0O5sTUMpIZ0iccUz5Ip8KAqQ9ZoGcWUGH3vUVcdlUpvxClUwY9b2x4OM0+nenFSa90s6gKk7PwzKi7D6VUSQkSGu63Siu5cx7kfZIxQ0eESvSlAXvdJmC6wcv6lDkTnUtVFxeoPle7fUfcnfVo3VElG5T890ZPFaAGYmc7s4croq+tD5ZjzNnJdGFjdW9MzBhv9xAlu+gX+LBHzKJMhKPcRb82UOy3Y4HrBer2oQSZvgNb0QcPwU7VARHaia4VszEwYCE1VbmaAGwB5H+LcBn9PtxBEgjg7pHmW/fdwYGilrji30jkcIg==
+v=31
+name=1.9.8
+note=배속 기능, 몹이 훨씬 강해짐(물약과 버프 츄르를 쓰며 싸우는 난이도), 기술 꾹 누르면 상세 설명, 자원 조정 암호
 shell=28
-zip=www-30.zip
-sha=d6269fc836507322d7992eee7f62d0f533a6ffbc193a2033534c3459af39f114
+zip=www-31.zip
+sha=fec98bd4dc327f1aef829dee764eeef108a945cf57ca9f38b56b98dded03cdc9
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
