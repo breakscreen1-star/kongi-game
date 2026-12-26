@@ -17,3 +17,9 @@
 주소: https://breakscreen1-star.github.io/kongi-game/
 
 맨 위의 `index.html`, `sw.js`, `ver.json`, `js/`, `css/`가 웹 앱입니다. 다른 게임은 자기 폴더 안에만 올려 주세요.
+
+# 콩이 대작전: 츄르를 지켜라
+
+게임 하기: https://breakscreen1-star.github.io/kongi-game/churu/
+
+`churu` 폴더에 게임 앱과 웹 앱의 새 버전이 있습니다.
