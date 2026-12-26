@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>콩이 대작전: 츄르를 지켜라</title>
+<meta name="claude:search" content="고양이 병사를 출격시켜 상대 본부를 무너뜨리는 한국어 라인 디펜스 게임. 츄르를 모아 병력을 보내고, 발바닥 포격을 쓰고, 병사를 강화하며 이지·노말·하드·지옥 네 난이도의 작전 100개와 무한 방어전을 진행한다. 접힌 귀의 치즈색 고양이 콩이가 주인공인 아기자기한 그림, 휴대폰 가로·세로 모두 지원.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="css/font.css"><link rel="stylesheet" href="css/game.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff9db0"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="콩이 대작전"><meta name="robots" content="noindex"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-fish" viewBox="0 0 32 24"><path d="M2 12Q12 1 22 10l7-6v16l-7-6Q12 23 2 12z" fill="#5fc3e4" stroke="#6a3f38" stroke-width="2.4" stroke-linejoin="round"/><circle cx="8.5" cy="10.6" r="1.7" fill="#6a3f38"/></symbol>
+<symbol id="i-churu" viewBox="0 0 24 32"><path d="M6 9h12v18q0 3-3 3H9q-3 0-3-3z" fill="#ff8fa8" stroke="#6a3f38" stroke-width="2.4"/><path d="M7 9l3-6h4l3 6z" fill="#fff" stroke="#6a3f38" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 14h2v11H9z" fill="#fff" opacity=".7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z" fill="currentColor" stroke="#6a3f38" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="3" fill="currentColor"/></symbol>
+<symbol id="i-paw" viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="16" cy="22" rx="8.5" ry="7"/><ellipse cx="5.5" cy="14" rx="3.4" ry="4.4"/><ellipse cx="12" cy="8" rx="3.4" ry="4.8"/><ellipse cx="20" cy="8" rx="3.4" ry="4.8"/><ellipse cx="26.5" cy="14" rx="3.4" ry="4.4"/></g></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-t-map" viewBox="0 0 32 32"><path d="M3 8l8-4 10 4 8-4v20l-8 4-10-4-8 4z" fill="#8fd07a" stroke="#6a3f38" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 4v20M21 8v20" stroke="#6a3f38" stroke-width="2"/><path d="M6 20q5-9 9-4t10-5" fill="none" stroke="#ef5b50" stroke-width="2.6" stroke-dasharray="3 3"/></symbol>
+<symbol id="i-t-army" viewBox="0 0 32 32"><path d="M4 12q-2-8 6-6h12q8-2 6 6 2 15-12 15T4 12z" fill="#ee9a48" stroke="#6a3f38" stroke-width="2.4"/><path d="M12 6v5M16 6v6M20 6v5" stroke="#cc6a22" stroke-width="2.4"/><circle cx="11" cy="16" r="2.4" fill="#6a3f38"/><circle cx="21" cy="16" r="2.4" fill="#6a3f38"/><path d="M14.5 19.5h3L16 21.5z" fill="#f58a8c"/></symbol>
+<symbol id="i-t-base" viewBox="0 0 32 32"><path d="M3 15L16 4l13 11v13H3z" fill="#ffd97a" stroke="#6a3f38" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 16L16 4l14 12" fill="none" stroke="#ef5b50" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28v-7a4 4 0 018 0v7z" fill="#6a3f38"/></symbol>
+<symbol id="i-t-quest" viewBox="0 0 32 32"><path d="M9 5h14v8q0 8-7 8t-7-8z" fill="#ffd23e" stroke="#6a3f38" stroke-width="2.4"/><path d="M9 8H4q0 8 6 8M23 8h5q0 8-6 8" fill="none" stroke="#6a3f38" stroke-width="2.4"/><path d="M14 21h4v4h4v3H10v-3h4z" fill="#c98a4a" stroke="#6a3f38" stroke-width="2"/></symbol>
+<symbol id="i-t-more" viewBox="0 0 32 32"><path d="M5 5h9q2 0 2 3 0-3 2-3h9v20h-9q-2 0-2 3 0-3-2-3H5z" fill="#8fc8f0" stroke="#6a3f38" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 8v18M9 11h4M9 16h4M19 11h4M19 16h4" stroke="#6a3f38" stroke-width="2"/></symbol>
+<symbol id="i-gift" viewBox="0 0 32 32"><path d="M4 13h24v15H4z" fill="#ff8fa8" stroke="#6a3f38" stroke-width="2.4"/><path d="M3 9h26v6H3z" fill="#ffb3c4" stroke="#6a3f38" stroke-width="2.4"/><path d="M14 9h4v19h-4z" fill="#ffd23e"/><path d="M16 9q-10 0-7-5t7 5q4-10 7-5t-7 5z" fill="#ffd23e" stroke="#6a3f38" stroke-width="2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2L4 14h7l-2 8 11-13h-8z" fill="#ffd23e" stroke="#6a3f38" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2v21" stroke="#6a3f38" stroke-width="3"/><path d="M6 3h14l-4 5 4 5H6z" fill="#ef5b50" stroke="#6a3f38" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="4"/><circle cx="12" cy="12" r="7.5" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#fff"/></symbol>
+</defs></svg>
+<main id="app">
+ <section id="title" class="scr"><canvas id="tcv"></canvas><h1><b data-t="콩이 대작전">콩이 대작전<i class="er"></i></b><span>츄르를 지켜라</span></h1><div id="say" hidden></div><div class="go"><button id="bStart" class="big pri"><svg><use href="#i-paw"/></svg>출격 준비</button><p><span id="prog"></span></p></div></section>
+ <section id="hub" class="scr" hidden>
+  <header><button id="bHome" class="ic" aria-label="처음 화면"><svg><use href="#i-back"/></svg></button><b id="hubT">작전 지도</b><span class="cash"><svg><use href="#i-fish"/></svg><i id="cash">0</i></span></header>
+  <div id="body"></div>
+  <nav id="tabs"></nav>
+ </section>
+ <section id="war" class="scr" hidden>
+  <div id="field"><canvas id="cv"></canvas>
+   <div id="top"><button id="bPause" class="ic" aria-label="일시정지"><svg><use href="#i-pause"/></svg></button><button id="bAuto" class="chip">자동</button><button id="bSpd" class="chip">1배속</button><span id="churu"><svg><use href="#i-churu"/></svg><b id="mon">0</b><small id="cap">/300</small></span></div>
+   <div id="tip" hidden></div><div id="heroes"></div></div>
+  <div id="ctl"><button id="bWal"><svg><use href="#i-churu"/></svg><b>공장 <i id="wl">1</i>단계</b><small id="wup">110</small></button><div id="deck"></div><button id="bPaw"><svg><use href="#i-paw"/></svg><b>발바닥 포격</b><small id="pt"></small></button></div>
+ </section>
+ <div id="modal" hidden><div id="frame"><div id="box" role="dialog" aria-modal="true"></div></div></div><div id="toast" role="status"></div>
+</main>
+<script src="js/ver.js"></script><script src="js/up.js"></script><script src="js/logic.js"></script><script src="js/art.js"></script><script src="js/three.min.js"></script><script src="js/model3d.js"></script><script src="js/sound.js"></script><script src="js/fx.js"></script><script src="js/game.js"></script>
+<script src="js/web.js"></script></body></html>
