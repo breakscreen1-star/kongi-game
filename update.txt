@@ -1,0 +1,8 @@
+WoOxZ6y8g4e1v7BEBHF2Wu4a8j5F6QLjpOuUr9GpP6r18Z1ZhhCfc6YV2uKkt+2myNB9RmV/J7H49AnhhA4zOZiwvYZ8jx6bptUanRAr76/S6MulxiUMLvwSy8QiaSfxW/ey/ER4rWVpwXZJ83bfa6+JhMlZ808dFJ28wM6f2FJdrmqyF4JLr4kowxctV2yfCZ5Kc8MmbXgVtg3DqG3Lk2pkq4+X4dFhy/t9A2koacbsxBJYOMPqHK2eEVj06FrV0axpu1L7qh+Y0kWihF0JC1S+h/Qq31zpckfjQ/e9msbETJLdqvAiqYBh8aFzsOQzX0YckCzsFUd/mqM7/Tu5bA==
+app=daejakjeon
+v=11
+name=2.9
+note=새 버전이 나오면 게임이 스스로 받아서 바뀝니다
+shell=1
+file=game-11.gz
+sha=869e30716a791caa0c5bb9dd76525624334d87717563d34a8a328a13ed14377e
