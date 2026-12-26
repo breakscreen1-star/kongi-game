@@ -1,7 +1,7 @@
-cMTCkxJzFKQHb2vAkPmxfXGH2dgez6S9jPW1NSGeSZzd2k/AQTvna1NaIpt9f/UrG0HlcpU9M2lxRj3kWOeEj00sK2Cl4um/PidNlaxgBqs7OOskXZP+7s8XxgfKkciEZcAxucWv0HKvmOPadAJlttuVik8sNT5fn1F+EvfElCJDqLuiY5pgQSlVVs9IbdsBNRTlxETLzp52GdUSFLCEOYqmIXygT5nTJxXanbHxzynlyFrilgN7hpvXgxlaVy2SMPjRGBdhV4NSxsevXXBI0Ucp+TfVRv8xtg720AAj2ZnEbdB/pVwe0O/2LS7AFVB+S1/TMZt0GUMqDEdtH5oUIQ==
-v=26
-name=1.9.3
-note=귀환권이 생겼다! 잡화 상점에서 사고, 물약 옆 단추로 쓴다. 마을의 푸른 문으로 그 층에 다시 갈 수 있다
+OKpxPfoanA7UhkM6YKEDrJLcOPysLYGBf0o6iZvHjk9YO5Ir33JaL6dxnrz3HIaLJ8UQh3FHvQxwVxceoZYi4XS+ak/rJ09EUxeRQ3w4YjVJjWSLowuRBxE4IJUZWF0PuV2fgTqcjv1L13wb6Gk2tiWQx0RqUWJlhm/ZxuaC4NX4FssvsUccK7VrnnFVKQWiJdlFmqwgcI4aWBhk3DgmMSFT/joL5AHWrx0UGfE8F1gagVh29APnvpbRugp9FHS42ODFubTqdWAFr7sGmSKelmsW3e9cBtz0Z59K/PZjnkES0+GF4ZyDsGqs23W/o/GOdJyiTTvcOMl9DORDRvnyVA==
+v=27
+name=1.9.4
+note=접거나 펼 때 화면이 까매지거나 켜지지 않던 문제를 고쳤다
 shell=18
-zip=www-26.zip
-sha=50de4eb2e58476c6b68e57a0c512b555656e3cac7ee73f54f9a1dfaa0d681228
+zip=www-27.zip
+sha=5ed0579de5d9bee6f3bfce41b6977b1b63727e226405c641675f90b21e2a99ae
