@@ -1,7 +1,7 @@
-AcdpEq3ldSuMs0hSlyJ07niP8JeTxKw6qP7EIltcpEVk4oLJ6uZ9aBwACK8DgQZfa2NqN0N52tKS3j2NxaNtTIZKZ+1iqKbst+smCm1UdvCKJ4bcs+FEobwdk9dhEeB8rQVXSapzjhBcnz1U6uWdIdoj87+7UwpPtSRxdXFwDQmtUZ+L9oC6Fm1pdEY2jTc2+DZDtlsiUQGMRHSRkWL0nkJFkcTf5R2r0fLpQDRmB0TUuQOf2duPUNNpy3U1u981IbLvXrrFxFsF3syuNwULAXITyV1QuNAl7ukEGRqffJbd4cXbykrVcy8/eroeSLvgq2rLYf5KCatmAx1ZsudYHA==
-v=25
-name=1.9.2
-note=할매 궁극기: 공민·무진·콩이·호두가 1분 동안 할매 곁을 지키며 대신 싸운다. 벽에 나타나던 문제를 고쳤다
+cMTCkxJzFKQHb2vAkPmxfXGH2dgez6S9jPW1NSGeSZzd2k/AQTvna1NaIpt9f/UrG0HlcpU9M2lxRj3kWOeEj00sK2Cl4um/PidNlaxgBqs7OOskXZP+7s8XxgfKkciEZcAxucWv0HKvmOPadAJlttuVik8sNT5fn1F+EvfElCJDqLuiY5pgQSlVVs9IbdsBNRTlxETLzp52GdUSFLCEOYqmIXygT5nTJxXanbHxzynlyFrilgN7hpvXgxlaVy2SMPjRGBdhV4NSxsevXXBI0Ucp+TfVRv8xtg720AAj2ZnEbdB/pVwe0O/2LS7AFVB+S1/TMZt0GUMqDEdtH5oUIQ==
+v=26
+name=1.9.3
+note=귀환권이 생겼다! 잡화 상점에서 사고, 물약 옆 단추로 쓴다. 마을의 푸른 문으로 그 층에 다시 갈 수 있다
 shell=18
-zip=www-25.zip
-sha=6db5af2d0ddcbff1e06c95ab31b84c1eb42acf7dd20342b26e97be03e559d28e
+zip=www-26.zip
+sha=50de4eb2e58476c6b68e57a0c512b555656e3cac7ee73f54f9a1dfaa0d681228
