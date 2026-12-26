@@ -1,9 +1,9 @@
-pYQjNjbFowDYTPhDcqDWpc3FR2dPQBlQTv7LsUHawGQMuHHyy67bQUr218MRuj2MX2B3EVDTqsGwW/SArvxLk6QjT7BjZ0fAMSAQCTpe4ElW8S0ex4YGpyMO9CIG4CnS+7b3qT67Gj+uWze1gPApER5LrZhLDTRB4zN5fUL7PDqU7y/Ri0q4ZAiIeqAOsmHGrqIuDMlc1OHqlxfrlY+U0b1wIGshC6u2vF7U1EF5kFtsDIK2N/362vGBDz/mENvm2xy2ePHLj6bu5W9+l/BaR4KqSvNX9fV7oIA+Q+TQxQzo3oHyccOVH++j9czI9eMlerlsvG38n+WhPY+7WNWvdw==
-v=42
-name=1.12.2
-note=필요 없는 것 모두 합성이 전설 이상에서도 된다
+aNo5tYPLB45tXCnSkvV/Tc4Pz862fABmpunPwn/g9uDE+QBuntqgC3wjIAcyldOtSyBychz1T4erJFv0q0WOvZLSBmYxloItB/LuquHLLed7QWx033LZ3ngQxZoyufuwxzwH2cgwQF/LHixs4I1rkL48gBVQSgf7FE4ukED3o1fCV0ySE5FzAinuURgQw8ZoFt8LgM4Y1LPCDIlMbsS4l64mhcfT9jKopxIJhDLXpTprQmwL0vfjACPxNaMgYq/rYZLNu+eVejgS0SPOlH/fb6YtiHKRexIjq5Jhwh09qZ19ZV1BU1QxudDbiL0R2s9riPj5NQfT4NI/935kMySELA==
+v=43
+name=1.12.3
+note=모두 합성: 태초만 빼고 필요 없는 장비는 모두 재료가 된다
 shell=28
-zip=www-42.zip
-sha=931ae9ac689d69cf25595ba4ad166557fb9970db236855fb8c3d1285a5ed6956
+zip=www-43.zip
+sha=ff2d8559e9cd6477a3b056df48b5f4060d423de3cf1f8de153c91700880cb248
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
