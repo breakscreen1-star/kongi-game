@@ -1,9 +1,9 @@
-OzwYkTA/tbPTheD41rvSelAoQ7kuM2YQT6LSd9SMe+FwSbsvJvOxC5jkcTYViPDpElXmxqPwlIDb45rcBpSoEjA0iWYJDY24jkGlMl/N/fBJRmSc1muNXn+ma7e25WN6SnBNIc7Zv7ZDNFc0pUMAs++YOgvbpFjHKpYsV7BbT12mb1sNEzqhV5Q+XSrWapr+miJbdcKYySX1kpO28bi/AMYDPXWzXR3BfNUOOjVyvB3Teapwy2RovwNmLZWCpc2C7ZY750epxJLSxSLAci4w15g5PRPUtrvvDALqx/sNDhj7asu8+q4UxDRRA3HXfVwZtJSLJNzpdeyeQc4yreskDg==
-v=33
-name=1.9.10
-note=적이 강한 만큼 보상 증가: 경험치, 금화, 강화 조각, 장비
+uMnnLz5ED6eGKxuPOyW0UJ/ElnCbld3f/Xi01VrGYoUmgcLtaGZad6jN4il7y6+11i9ntUBmFrhguokMqxZp+cqgAXta/dA7Lb2/olYBRY8RO968JJI8zn1mW2Q0ekVhdfMEGlc55/vddlAXFJS3K458abcCnyRO73vHn5yL4RbGwSflNAmFdU2fM8UAkyhOvLvjBfMIKNASlauw85SHHH2cdm2zUtxN9V59kLTN1X76WxCADou60mY00yaCje/zo3bYX9Yw5n4THTR+jZm4I+mbzrPrcbzpf8J5AfEKoSA8e32XRkF4gU5Pv3IFCYnn+3LNy8VSuLzZj1+d2P5PMQ==
+v=34
+name=1.9.11
+note=시작 화면에서 버전이 항상 보임
 shell=28
-zip=www-33.zip
-sha=f84434009216baf08b62d1e85cb870d889dc312926dae33a6df18f21344a2270
+zip=www-34.zip
+sha=6c9dd09b726fe00557a15b2f2d909cad592b9ca922066283ff9a035d91729fae
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
