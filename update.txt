@@ -1,7 +1,7 @@
-Mph1YJfsST+T40luWj+3esn5ssgHN6fiJ2IYcQ+0xM6xPrSWKxZ4cs8LWifiz8b2dWE1OIiNk/p6uZKVbaM7B3CbYlpmy5+wgfwEE0RdPgYMREVI+qeduGnaxNpcx6+dHkew/KvkZwCRpkyKd2jyd8Tb19oifYfzpbFQfsRk1MNZT0/rcUQB16CTdsMChXRRvquIGjNR5y5/MEF294EUCj9DppCcxdgVKexDCvGi52/hH8t2/X2+fjQTRQsj94rtuUosSSh0wgd8jHxg6X9G2QYvMTUov80OI47K86wrwp1fJW4OanrBo9gBtM4WhusMQbVh9P2q0lIl3cz2s1qE+w==
-v=24
-name=1.9.1
-note=장비창에 외형 변경권이 보인다. 가방 첫 칸이나 아래 단추를 누르면 바로 꾸밀 수 있다
+AcdpEq3ldSuMs0hSlyJ07niP8JeTxKw6qP7EIltcpEVk4oLJ6uZ9aBwACK8DgQZfa2NqN0N52tKS3j2NxaNtTIZKZ+1iqKbst+smCm1UdvCKJ4bcs+FEobwdk9dhEeB8rQVXSapzjhBcnz1U6uWdIdoj87+7UwpPtSRxdXFwDQmtUZ+L9oC6Fm1pdEY2jTc2+DZDtlsiUQGMRHSRkWL0nkJFkcTf5R2r0fLpQDRmB0TUuQOf2duPUNNpy3U1u981IbLvXrrFxFsF3syuNwULAXITyV1QuNAl7ukEGRqffJbd4cXbykrVcy8/eroeSLvgq2rLYf5KCatmAx1ZsudYHA==
+v=25
+name=1.9.2
+note=할매 궁극기: 공민·무진·콩이·호두가 1분 동안 할매 곁을 지키며 대신 싸운다. 벽에 나타나던 문제를 고쳤다
 shell=18
-zip=www-24.zip
-sha=a56b5b0cba2c50535e985ae3861c8096768d59c5e859dd0e262cb6c70749be3a
+zip=www-25.zip
+sha=6db5af2d0ddcbff1e06c95ab31b84c1eb42acf7dd20342b26e97be03e559d28e
