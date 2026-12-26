@@ -1,0 +1,8 @@
+f6ISVaa5Wg8Bqjl4K+pxVPqeEq3TTvjWQox/ph/RJNgcLLQBvSR/P+C2uqJDuE5kBFHfsXdC26k2pwPXNlsliitWuvJ+pD8XsT6WtpzyJ1c1bzJfjhOhoCnX1wJv98ja+XkpMGfuejNI7AvkfQB4Yo3Jwo5zWWgfy9TleEaOxeYAKLxYpcbfULoqRcHqaA2QAkVuya14fX0r7wompWH8N8qsC9IEDbGct31AQn8YROqX1qOl0uSMX9fHCLR6Olio1v/j/NEkJREoIJEvQ2wbPP5Fg9jQRYT3r+FlARMWwQ745uTHipBPFx8FSFJPOtz8xtIfGTSY+lpEiyuQ31DbxA==
+app=churu
+v=3
+name=1.1
+note=자동 업데이트가 시작됐어요
+shell=1
+zip=www-3.zip
+sha=894a98e5e242f2d131d127531d7d7623d61e38932fa7228a670a8208c4d5df05
