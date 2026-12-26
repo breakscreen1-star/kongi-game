@@ -1,9 +1,9 @@
-aQ1lOCkoxj3jPBuXKFKXlJylz6TSW8RDHD19ueZwev30xcFLoZ6Z23ioGlKMrwDohZmHD381Z+NVb49QC4HG7UV1EsIb4VlOBNkWBaIk81zLIr3RZt6+b8G9G16uegsd0WEvw3jKH2LkLZqxBdRC8dxEwhEbEKnywVtG0SBf5OZPmNLqAalOxiFFoT+XOEOEsGe6OIgYaLhP5L4nunfkv0v/E5UO2PZpn2KhVV9ZyMOoP87sUkUfbhavLxT83tatj9TK9LXZb5awOtiYyt0hnOXrgm6BSurNFca8SW+sIR3hkyZmk3zUa/p5KI1OJbNRLvRhN3ewCtAKoessqgqoCw==
-v=32
-name=1.9.9
-note=몹과 보스가 더 강해짐, 자원 조정에서 몹 세기 조절, 물약이 더 자주 떨어짐
+OzwYkTA/tbPTheD41rvSelAoQ7kuM2YQT6LSd9SMe+FwSbsvJvOxC5jkcTYViPDpElXmxqPwlIDb45rcBpSoEjA0iWYJDY24jkGlMl/N/fBJRmSc1muNXn+ma7e25WN6SnBNIc7Zv7ZDNFc0pUMAs++YOgvbpFjHKpYsV7BbT12mb1sNEzqhV5Q+XSrWapr+miJbdcKYySX1kpO28bi/AMYDPXWzXR3BfNUOOjVyvB3Teapwy2RovwNmLZWCpc2C7ZY750epxJLSxSLAci4w15g5PRPUtrvvDALqx/sNDhj7asu8+q4UxDRRA3HXfVwZtJSLJNzpdeyeQc4yreskDg==
+v=33
+name=1.9.10
+note=적이 강한 만큼 보상 증가: 경험치, 금화, 강화 조각, 장비
 shell=28
-zip=www-32.zip
-sha=5ebd027740d0fe2e13cdf77ab6f85742761cfc728cd6332703758b0a742d5ea1
+zip=www-33.zip
+sha=f84434009216baf08b62d1e85cb870d889dc312926dae33a6df18f21344a2270
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
