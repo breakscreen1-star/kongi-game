@@ -5,10 +5,12 @@ const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z), rnd = Math.random, TA
 const E = window.Eng = {}; let R, scene, cam, sun, hemi, lamps = [], cv;
 const U = E.uni = {uHero: {value: V3(0, 0, 0)}, uDark: {value: new T.Vector3(9, 20, .06)}, uTime: {value: 0}, uFog: {value: new T.Color('#0a0810')}, uRim: {value: new T.Color('#6a7aa8')}};
 E.init = c => {
-  cv = c; R = E.R = new T.WebGLRenderer({canvas: c, antialias: true, powerPreference: 'high-performance', stencil: false}); R.setClearColor('#07050c'); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.info.autoReset = false;
+  cv = c; R = E.R = new T.WebGLRenderer({canvas: c, antialias: true, powerPreference: 'high-performance', stencil: false}); R.debug.checkShaderErrors = false; R.setClearColor('#07050c'); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.info.autoReset = false;
   scene = E.scene = new T.Scene(); cam = E.cam = new T.PerspectiveCamera(32, 1, 1, 90);
   hemi = new T.HemisphereLight('#8a92c8', '#3a2a3c', .7); sun = new T.DirectionalLight('#b8c4ff', 1.2); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60}); sun.shadow.bias = -.002; sun.shadow.normalBias = .03; scene.add(hemi, sun, sun.target);
-  for (let i = 0; i < 4; i++) { const p = new T.PointLight('#ffb060', 0, 12, 1.5); lamps.push(p); scene.add(p); } FXB.init(); E.lost = false; c.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; }); c.addEventListener('webglcontextrestored', () => UI.rescue ? UI.rescue('그래픽') : location.reload());
+  for (let i = 0; i < 4; i++) { const p = new T.PointLight('#ffb060', 0, 12, 1.5); lamps.push(p); scene.add(p); } FXB.init(); E.lost = false; c.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; KBOOT.panel('화면을 다시 준비하는 중이다냥…'); });
+  /* 연결이 돌아오면 three가 그림을 모두 다시 올린다. 다시 켜지 않고 하던 자리에서 잇는다 */
+  c.addEventListener('webglcontextrestored', () => { R.shadowMap.needsUpdate = true; E.lost = false; E.size(); KBOOT.hide(); });
 };
 E.mood = m => { hemi.color.set(m.sky); hemi.groundColor.set(m.gnd); hemi.intensity = m.hi; sun.color.set(m.sun); sun.intensity = m.si; U.uFog.value.set(m.fog); R.setClearColor(m.fog); U.uDark.value.set(...m.dark); U.uRim.value.set(m.rim); E.lamp = m.lamp; };
 /* 화면 크기와 화질 */
@@ -21,9 +23,11 @@ const look = V3(0, 0, 0); let shk = 0, zoom = 1; E.shake = v => { if (E.noShake)
 const PITCH = .775, CX = Math.cos(PITCH) * .7071, CY = Math.sin(PITCH);
 /* 처음 화면처럼 카메라를 마음대로 둘 때: {p: 자리, t: 보는 곳, fov, sun: 해 자리} */
 E.free = v => { const on = !!v; if (on !== !!E.view) { cam.far = on ? 900 : 90; cam.near = on ? .5 : 1; E.view = v; if (!on) E.size(); cullAt = null; } E.view = v; if (!v) return; let ox = 0, oy = 0; if (shk > .01) { ox = (rnd() - .5) * shk * .7; oy = (rnd() - .5) * shk * .7; shk *= .9; } look.set(v.t[0], 0, v.t[2]); if (cam.fov !== v.fov) { cam.fov = v.fov; } cam.updateProjectionMatrix(); cam.position.set(v.p[0] + ox, v.p[1] + oy, v.p[2] - ox); cam.lookAt(v.t[0] + ox * .5, v.t[1] + oy * .5, v.t[2] - ox * .5); cam.updateMatrixWorld(); };
-E.camTo = (x, z, dt, snap) => { const k = snap ? 1 : 1 - Math.exp(-dt * 7); look.x += (x - look.x) * k; look.z += (z - look.z) * k; const d = E.dist * zoom; let ox = 0, oy = 0; if (shk > .01) { ox = (rnd() - .5) * shk; oy = (rnd() - .5) * shk; shk *= Math.exp(-dt * 7); } cam.position.set(look.x + CX * d + ox, CY * d + .8 + oy, look.z + CX * d - ox); cam.lookAt(look.x + ox * .6, .8 + oy * .6, look.z - ox * .6); cam.updateMatrixWorld(); E.look = look; };
+E.camTo = (x, z, dt, snap) => { const k = snap ? 1 : 1 - Math.exp(-dt * 7); look.x += (x - look.x) * k; look.z += (z - look.z) * k; const d = E.dist * zoom; let ox = 0, oy = 0; if (shk > .01) { ox = (rnd() - .5) * shk; oy = (rnd() - .5) * shk; shk *= Math.exp(-dt * 7); } cam.position.set(look.x + CX * d + ox, CY * d + .8 + oy, look.z + CX * d - ox); cam.lookAt(look.x + ox * .6, .8 + oy * .6, look.z - ox * .6); cam.updateMatrixWorld(); E.look = look; seeGround(); };
 const pv = V3(0, 0, 0); E.toScreen = (x, y, z) => { pv.set(x, y, z).project(cam); return [(pv.x * .5 + .5) * W, (.5 - pv.y * .5) * H, pv.z]; };
-const near = (x, z, r) => { if (E.view) return true; const dx = x - look.x, dz = z - look.z, a = (dx - dz) * .7071, b = (dx + dz) * .7071, w = H > W ? 7.5 : 14; return Math.abs(a) < w + r && b > -15 - r && b < 10 + r; }; E.near = near;
+/* 화면에 보이는 땅(사다리꼴)을 카메라에서 바로 셈한다. 폴더블처럼 네모난 화면이나 확대에도 맞는다 */
+const VG = {t: -15, b: 10, wt: 14, wb: 14}; const seeGround = () => { const e = cam.position, h = cam.fov * Math.PI / 360, th = Math.tan(h), f = V3(look.x - e.x, .8 - e.y, look.z - e.z).normalize(), rt = V3(.7071, 0, -.7071), u = V3().crossVectors(rt, f).normalize(), at = (sx, sy) => { const d = f.clone().addScaledVector(rt, sx * th * cam.aspect).addScaledVector(u, sy * th), k = d.y < -.05 ? -e.y / d.y : 60; return [((e.x + d.x * k - look.x) - (e.z + d.z * k - look.z)) * .7071, ((e.x + d.x * k - look.x) + (e.z + d.z * k - look.z)) * .7071]; }, a = at(1, 1), b = at(1, -1); VG.t = Math.min(a[1], b[1]); VG.b = Math.max(a[1], b[1]); VG.wt = Math.abs(a[0]); VG.wb = Math.abs(b[0]); }; E.VG = VG;
+const near = (x, z, r) => { if (E.view) return true; const dx = x - look.x, dz = z - look.z, a = Math.abs(dx - dz) * .7071, b = (dx + dz) * .7071; if (b < VG.t - r || b > VG.b + r + 1.8) return false; const k = Math.max(0, Math.min(1, (b - VG.t) / (VG.b - VG.t))); return a < VG.wt + (VG.wb - VG.wt) * k + r; }; E.near = near;
 
 /* ── 재질 ── */
 const VH = `attribute vec4 aC; attribute vec4 aB; attribute vec4 iL;
@@ -34,6 +38,8 @@ mat4 bone(float f){ int x=int(aB.x+.5)*3, y=int(f+.5); return transpose(mat4(tex
 uniform vec3 uHero; uniform vec3 uDark; varying vec3 vCol; varying vec4 vI; varying vec3 vBL; varying vec4 vTi; varying vec4 vRi; varying float vDk; varying vec3 vLp;
 `, FH = `uniform vec3 uFog; uniform vec3 uRim; varying vec3 vCol; varying vec4 vI; varying vec3 vBL; varying vec4 vTi; varying vec4 vRi; varying float vDk; varying vec3 vLp;
 float hsh(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+/* 네모 칸이 보이지 않게 이은 무늬. 사라지는 모습이 깨진 화소처럼 보이지 않는다 */
+float nsh(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 `;
 const BN = `#ifdef BONES
  mat4 bm=bone(iA.x); if(iA.z>.001) bm=bm*(1.-iA.z)+bone(iA.y)*iA.z; if(iP.w>.001){ mat4 bp=bone(iP.x); if(iP.z>.001) bp=bp*(1.-iP.z)+bone(iP.y)*iP.z; bm=bm*(1.-iP.w)+bp*iP.w; } vec3 objectNormal=mat3(bm)*normal;
@@ -58,12 +64,17 @@ const VEND = `vCol=aC.rgb*aC.rgb; vI=vec4(aB.y,aB.z,aB.w,0.); vBL=iL.rgb; vLp=po
 #endif
  vDk=mix(1.,uDark.z,smoothstep(uDark.x,uDark.y,distance(wq.xz,uHero.xz)));
 `;
-function patch(m, bones) {
-  if (bones) m.defines = {BONES: 1}; m.onBeforeCompile = s => { Object.assign(s.uniforms, U); if (bones) s.uniforms.uB = {value: bones};
+function patch(m, bones, gh) {
+  if (bones) m.defines = gh ? {BONES: 1, GHOST: 1} : {BONES: 1}; m.onBeforeCompile = s => { Object.assign(s.uniforms, U); if (bones) s.uniforms.uB = {value: bones};
     s.vertexShader = VH + s.vertexShader.replace('#include <beginnormal_vertex>', BN).replace('#include <begin_vertex>', BV + VEND);
     s.fragmentShader = FH + s.fragmentShader.replace('#include <color_fragment>', `diffuseColor.rgb*=vCol*vTi.rgb; float edge=0.;
- if(vTi.w>.001){ float h=hsh(floor(vLp*.34)); if(h<vTi.w) discard; edge=smoothstep(vTi.w+.16,vTi.w,h); }
- if(vI.z<.99){ if(mod(gl_FragCoord.x+gl_FragCoord.y,2.)<.5) discard; }`).replace('#include <opaque_fragment>', `
+ #ifndef GHOST
+ if(vTi.w>.001){ float h=clamp((nsh(vLp*.3)-.5)*1.5+.5,0.,1.); if(h<vTi.w) discard; edge=smoothstep(vTi.w+.16,vTi.w,h); }
+ if(vI.z<.99){ if(mod(gl_FragCoord.x+gl_FragCoord.y,2.)<.5) discard; }
+ #else
+ diffuseColor.a=1.-vTi.w;
+ #endif
+`).replace('#include <opaque_fragment>', `
  vec3 Vd=normalize(vViewPosition); float nv=clamp(dot(normal,Vd),0.,1.); vec3 dc=diffuseColor.rgb;
  outgoingLight+=dc*vBL+dc*vI.x*1.6;
  #if NUM_DIR_LIGHTS > 0
@@ -75,32 +86,41 @@ function patch(m, bones) {
  float rm=pow(1.-nv,3.); outgoingLight+=rm*(uRim*.35*(dc+.15)+vRi.rgb*vRi.w);
  outgoingLight=mix(outgoingLight,vec3(1.3,1.2,1.1),vI.w*.6)+edge*vec3(3.,1.1,.25);
  outgoingLight=mix(uFog*.35,outgoingLight,vDk);
+ #ifdef GHOST
+ outgoingLight=vRi.rgb*(rm*.9+.1);
+ #endif
  #include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => bones ? 'chr' : 'prp'; return m;
+  m.customProgramCacheKey = () => bones ? gh ? 'chrg' : 'chr' : 'prp'; return m;
 }
 const depthMat = b => { const d = new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking}); d.defines = {BONES: 1}; d.onBeforeCompile = s => { s.uniforms.uB = {value: b}; s.vertexShader = VH.replace('uniform vec3 uHero; uniform vec3 uDark;', '').replace(/varying [^;]+;/g, '') + s.vertexShader.replace('#include <begin_vertex>', BN + BV); }; d.customProgramCacheKey = () => 'chrd'; return d; };
 /* ── 캐릭터 무리: 종류마다 그리기 호출 한 번 ── */
 const crowds = new Map(), mt = new T.Matrix4(), qt = new T.Quaternion(), up = V3(0, 1, 0), sc = V3(1, 1, 1), ps = V3(0, 0, 0), eu = new T.Euler(0, 0, 0, 'YXZ');
 const BL = {atk: .08, a1: .07, a2: .07, a3: .07, k1: .08, k2: .08, k3: .08, k4: .08, k5: .08, cast: .07, cast2: .07, slam: .07, spin: .08, dash: .06, roll: .06, hurt: .05, kb: .05, idle: .22, rdy: .18, walk: .13, die: .06};
+/* 그림자를 그릴 때만 가장 가벼운 도형 구간으로 바꾼다 */
+const lowShadow = m => { const l = m.geometry.userData.lv; if (!l) return; let a = 0, b = 0; m.onBeforeShadow = (r, o, c, sc, g) => { a = g.drawRange.start; b = g.drawRange.count; g.setDrawRange(l[2][0], l[2][1]); }; m.onAfterShadow = (r, o, c, sc, g) => { g.setDrawRange(a, b); }; };
+/* 내 캐릭터와 가까이서 보는 화면(시작 화면, 꾸미기, 장비창)은 원래 도형, 나머지는 싸움터용 도형 */
+E.me = ''; E.fine = 1;
 class Crowd {
-  constructor(id, cap) { const b = this.b = Mdl.get(id), g = b.geo; this.id = id; this.cap = cap; this.n = 0; const at = k => { const a = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); a.setUsage(T.DynamicDrawUsage); g.setAttribute(k, a); return a; }; this.A = at('iA'); this.Pv = at('iP'); this.Ti = at('iT'); this.L = at('iL'); this.Rm = at('iR');
-    const m = this.m = new T.InstancedMesh(g, patch(new T.MeshLambertMaterial({map: b.map}), b.bones), cap); m.customDepthMaterial = depthMat(b.bones); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(T.DynamicDrawUsage); scene.add(m); }
+  constructor(id, cap, gh) { const b = this.b = Mdl.get(id); let g = b.geo; /* 잔상은 같은 도형을 비쳐 보이게 한 번 더 그린다 */ if (gh) { g = new T.BufferGeometry(); g.setIndex(b.geo.index); for (const k in b.geo.attributes) if (!/^i[APTLR]$/.test(k)) g.setAttribute(k, b.geo.attributes[k]); g.setDrawRange(...b.geo.userData.lv[1]); g.userData = {lv: b.geo.userData.lv}; } this.g = g; this.gh = gh; this.id = id; this.cap = cap; this.n = 0; const at = k => { const a = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); a.setUsage(T.DynamicDrawUsage); g.setAttribute(k, a); return a; }; this.A = at('iA'); this.Pv = at('iP'); this.Ti = at('iT'); this.L = at('iL'); this.Rm = at('iR');
+    const m = this.m = new T.InstancedMesh(g, patch(new T.MeshLambertMaterial(gh ? {map: b.map, transparent: true, depthWrite: false, blending: T.AdditiveBlending} : {map: b.map}), b.bones, gh), cap); m.customDepthMaterial = depthMat(b.bones); m.castShadow = !gh; m.receiveShadow = !gh; m.frustumCulled = false; m.count = 0; if (!gh) lowShadow(m); m.instanceMatrix.setUsage(T.DynamicDrawUsage); scene.add(m); }
   push(o) { if (this.n >= this.cap) return; const i = this.n++; ps.set(o.x, o.y || 0, o.z); eu.set(o.pitch || 0, o.vyaw === undefined ? o.yaw || 0 : o.vyaw, o.roll || 0); qt.setFromEuler(eu); const s = o.s || 1; sc.set(s * (o.sq || 1), s / (o.sq || 1), s * (o.sq || 1)); mt.compose(ps, qt, sc).toArray(this.m.instanceMatrix.array, i * 16);
     const a = this.b.anim[o.an] || this.b.anim.idle, f = a[2] ? ((o.t % 1 + 1) % 1) * a[1] : Math.min(.9999, Math.max(0, o.t)) * (a[1] - 1), f0 = Math.floor(f); let A = a[0] + f0, B = a[0] + (a[2] ? (f0 + 1) % a[1] : Math.min(a[1] - 1, f0 + 1)), k = f - f0;
     /* 동작이 바뀌면 방금 자세에서 새 자세로 부드럽게 넘어간다 */
     if (o._an !== o.an || o._t > o.t + .5 && !a[2]) { if (o._c && o._id === this.id) { if (!(o._bw > .55)) o._p = o._c; o._bd = o._bt = o.bl || BL[o.an] || .15; } else o._bt = 0; o._an = o.an; } o._id = this.id; o._t = o.t; let w = 0; if (o._bt > 0) { w = o._bt / o._bd; w = w * w * (3 - 2 * w); o._bt -= E.dt; } o._bw = w; const c = o._c = [A, B, k], p = o._p; w > 0 && p ? this.Pv.setXYZW(i, p[0], p[1], p[2], w) : this.Pv.setXYZW(i, 0, 0, 0, 0);
     this.A.setXYZW(i, A, B, k, o.flash || 0); const t = o.tint; t ? this.Ti.setXYZW(i, t[0], t[1], t[2], o.diss || 0) : this.Ti.setXYZW(i, 1, 1, 1, o.diss || 0); const l = o.lit; l ? this.L.setXYZW(i, l[0], l[1], l[2], 0) : this.L.setXYZW(i, 0, 0, 0, 0); const r = o.rim; r ? this.Rm.setXYZW(i, r[0], r[1], r[2], r[3]) : this.Rm.setXYZW(i, 0, 0, 0, 0); }
-  end() { this.m.count = this.n; this.m.visible = this.n > 0; if (this.n) for (const a of [this.A, this.Pv, this.Ti, this.L, this.Rm, this.m.instanceMatrix]) { a.clearUpdateRanges ? (a.clearUpdateRanges(), a.addUpdateRange(0, this.n * a.itemSize)) : 0; a.needsUpdate = true; } this.n = 0; }
-  free() { scene.remove(this.m); for (const k of ['iA', 'iP', 'iT', 'iL', 'iR']) this.b.geo.deleteAttribute(k); this.m.material.dispose(); this.m.customDepthMaterial.dispose(); this.m.dispose(); }
+  end() { if (!this.gh) { const l = this.g.userData.lv[E.view || E.big || E.fine && E.heat < .6 && this.id === E.me ? 0 : 1]; if (this.g.drawRange.start !== l[0]) this.g.setDrawRange(l[0], l[1]); } this.m.count = this.n; this.m.visible = this.n > 0; if (this.n) for (const a of [this.A, this.Pv, this.Ti, this.L, this.Rm, this.m.instanceMatrix]) { a.clearUpdateRanges ? (a.clearUpdateRanges(), a.addUpdateRange(0, this.n * a.itemSize)) : 0; a.needsUpdate = true; } this.n = 0; }
+  free() { scene.remove(this.m); if (this.gh) { for (const k of Object.keys(this.g.attributes)) this.g.deleteAttribute(k); this.g.setIndex(null); this.g.dispose(); } else for (const k of ['iA', 'iP', 'iT', 'iL', 'iR']) this.b.geo.deleteAttribute(k); this.m.material.dispose(); this.m.customDepthMaterial.dispose(); this.m.dispose(); }
 }
 E.crowd = (id, cap) => { let c = crowds.get(id); if (!c) crowds.set(id, c = new Crowd(id, cap || (id.startsWith('foe') ? 64 : id === 'paw' ? 6 : 24))); return c; };
-E.draw = (id, o) => { if (near(o.x, o.z, 2)) E.crowd(id).push(o); };
+E.ghost = (id, o) => { if (E.mute || !near(o.x, o.z, 2)) return; const k = id + '|g'; let c = crowds.get(k); if (!c) crowds.set(k, c = new Crowd(id, 24, 1)); c.push(o); };
+E.forget = id => { const q = crowds.get(id + '|g'); if (q) { q.free(); crowds.delete(id + '|g'); } const c = crowds.get(id); if (c) { c.free(); crowds.delete(id); } Mdl.forget(id); };
+E.draw = (id, o) => { if (!E.mute && near(o.x, o.z, 2)) E.crowd(id).push(o); };
 E.keep = ids => { for (const [k, c] of crowds) if (!ids.has(k)) { c.free(); crowds.delete(k); } Mdl.drop(ids); };
 /* ── 고정 소품 ── */
 let props = []; const propMat = () => patch(new T.MeshLambertMaterial({}), null);
 E.clearWorld = () => { for (const p of props) { scene.remove(p); if (p.isInstancedMesh) { p.geometry.dispose(); p.dispose(); } else { p.geometry.dispose(); } if (p.material.map && !p.material.keep) p.material.map.dispose(); p.material.dispose(); } props = []; };
 E.addMesh = m => { scene.add(m); props.push(m); return m; };
-E.addProps = (id, list) => { if (!list.length) return; const g = Mdl.prop(id).clone(), m = new T.InstancedMesh(g, propMat(), list.length), L = new T.InstancedBufferAttribute(new Float32Array(list.length * 4), 4); g.setAttribute('iL', L); list.forEach(o => { ps.set(o.x, o.y || 0, o.z); qt.setFromAxisAngle(up, o.yaw || 0); sc.setScalar(o.s || 1); o.mt = mt.compose(ps, qt, sc).toArray(new Array(16)); }); m.userData = {list, L, big: /house|cattower|tent|stall|boxtank/.test(id) ? 4 : 1}; m.count = 0; m.castShadow = !/gravel|grass|bone$/.test(id); m.receiveShadow = true; m.frustumCulled = false; E.addMesh(m); cullAt = null; return m; };
+E.addProps = (id, list) => { if (!list.length) return; const g = Mdl.prop(id).clone(), m = new T.InstancedMesh(g, propMat(), list.length), L = new T.InstancedBufferAttribute(new Float32Array(list.length * 4), 4); g.setAttribute('iL', L); list.forEach(o => { ps.set(o.x, o.y || 0, o.z); qt.setFromAxisAngle(up, o.yaw || 0); sc.setScalar(o.s || 1); o.mt = mt.compose(ps, qt, sc).toArray(new Array(16)); }); m.userData = {pid: id, list, L, big: /house|cattower|tent|stall|boxtank/.test(id) ? 4 : 1}; m.count = 0; m.castShadow = !/gravel|grass|bone$/.test(id); m.receiveShadow = true; { const l = g.userData.lv; g.setDrawRange(...l[1]); if (m.castShadow) lowShadow(m); } m.frustumCulled = false; E.addMesh(m); cullAt = null; return m; };
 /* 화면 근처의 소품만 그린다 */
 let cullAt = null; const cull = () => { if (cullAt && Math.abs(cullAt[0] - look.x) + Math.abs(cullAt[1] - look.z) < 1.2) return; cullAt = [look.x, look.z]; for (const m of props) { const u = m.userData; if (!u.list) continue; let n = 0; for (const o of u.list) if (!o.hid && near(o.x, o.z, 3 + u.big)) { m.instanceMatrix.array.set(o.mt, n * 16); const l = o.lit || [0, 0, 0]; u.L.setXYZW(n, l[0], l[1], l[2], 0); n++; } m.count = n; m.visible = n > 0; for (const [a, k] of [[m.instanceMatrix, 16], [u.L, 4]]) { a.clearUpdateRanges(); if (n) { a.addUpdateRange(0, n * k); a.needsUpdate = true; } } } };
 E.hideProp = o => { o.hid = 1; cullAt = null; };
@@ -116,7 +136,7 @@ E.liquidMat = o => new T.ShaderMaterial({uniforms: Object.assign({a: {value: new
 
 /* ── 이펙트: 네모 한 장짜리 입자를 한 번에 그린다 ── */
 const CELL = {glow: 0, spark: 1, smoke: 2, ring: 3, star: 4, flame: 5, shard: 6, leaf: 7, slash: 8, paw: 9, snow: 10, bolt: 11, disc: 12, cone: 13, crack: 14, swirl: 15, shuri: 16, beam: 17, rect: 18, blade: 19, note: 20, bub: 21, skull: 22, heart: 23, rune: 24, arrow: 25, solid: 26, line: 27, claw: 22, fur: 28, bang: 29, fish: 30, shock: 31};
-const GL = '0123456789+-!만억조', WORD = ['회피', '막음', '면역', '레벨 업!', '충격', '빙결', '흘림!', '짝!', '하나!', '둘!', '셋!!']; const FXB = {n: 0, cap: 1700, k: 1};
+const GL = '0123456789+-!만억조', WORD = ['회피', '막음', '면역', '레벨 업!', '충격', '빙결', '흘림!', '짝!', '하나!', '둘!', '셋!!', '공민!', '무진!', '콩이!', '호두!', '맴매!!']; const FXB = {n: 0, cap: 1700, k: 1};
 FXB.init = () => {
   const S = 128, c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), at = (i, f) => { x.save(); x.beginPath(); x.rect((i % 8) * S, (i >> 3) * S, S, S); x.clip(); x.translate((i % 8) * S + 64, (i >> 3) * S + 64); x.fillStyle = x.strokeStyle = '#fff'; x.lineCap = x.lineJoin = 'round'; f(); x.restore(); };
   const rad = (r, st, sq) => { const g = x.createRadialGradient(0, 0, 0, 0, 0, r); st.forEach(q => g.addColorStop(q[0], `rgba(255,255,255,${q[1]})`)); x.fillStyle = g; x.fillRect(-64, -64, 128, 128); };
@@ -159,12 +179,15 @@ FXB.init = () => {
  }`}); mat.toneMapped = false; const m = FXB.m = new T.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 10; scene.add(m); g.instanceCount = 0; FXB.g = g;
 };
 /* add=1이면 빛처럼 더해지고 0이면 덮는다 */
-E.quad = (cell, x, y, z, w, h, rot, type, r, g, b, a, add, dx, dy, dz) => { if (FXB.n >= FXB.cap) return; if (add) a *= FXB.k; const i = FXB.n++; FXB.P.setXYZW(i, x, y, z, cell); FXB.S.setXYZW(i, w, h, rot, type); FXB.C.setXYZW(i, r * a, g * a, b * a, add ? 0 : a); FXB.D.setXYZW(i, dx || 0, dy || 0, dz || 0, 0); };
+E.quad = (cell, x, y, z, w, h, rot, type, r, g, b, a, add, dx, dy, dz) => { if (E.mute || FXB.n >= FXB.cap) return; if (add) a *= FXB.k; const i = FXB.n++; FXB.P.setXYZW(i, x, y, z, cell); FXB.S.setXYZW(i, w, h, rot, type); FXB.C.setXYZW(i, r * a, g * a, b * a, add ? 0 : a); FXB.D.setXYZW(i, dx || 0, dy || 0, dz || 0, 0); };
 E.CELL = CELL;
 const col = {}, C = c => col[c] || (col[c] = (() => { const q = new T.Color(c); return [q.r, q.g, q.b]; })()); E.C = C;
 const parts = []; const pool = [];
 /* 입자 하나 만들기 */
-E.p = o => { if (parts.length > 1100) return; const p = pool.pop() || {}; p.cell = CELL[o.c || 'glow']; p.x = o.x; p.y = o.y === undefined ? 1 : o.y; p.z = o.z; p.vx = o.vx || 0; p.vy = o.vy || 0; p.vz = o.vz || 0; p.g = o.g || 0; p.dr = o.dr || 0; p.L = p.t = o.l || .5; p.s0 = o.s === undefined ? .5 : o.s; p.s1 = o.s1 === undefined ? p.s0 : o.s1; p.h = o.h || 1; p.rot = o.rot || 0; p.vr = o.vr || 0; p.ty = o.ty || 0; const k = C(o.k || '#fff'); p.r = k[0]; p.gr = k[1]; p.b = k[2]; p.a = o.a === undefined ? 1 : o.a; p.add = o.add === undefined ? 1 : o.add; p.dl = o.dl || 0; p.fi = o.fi || 0; p.dx = o.dx || 0; p.dy = o.dy || 0; p.dz = o.dz || 0; p.fl = o.floor || 0; parts.push(p); return p; };
+/* 부담 줄이기. heat: 화면이 밀리는 정도(0~1, ui.js가 프레임 시간으로 정한다), pl: 화질별 입자 한도
+   입자가 한도의 절반을 넘으면 넘은 만큼 새 입자를 덜 만든다. 큰 빛과 고리는 그대로 두어 타격감은 남는다 */
+E.heat = 0; E.pl = 700;
+E.p = o => { const n = parts.length, lim = E.pl * (1 - .6 * E.heat); if (n > 1100 || E.mute && Math.random() > .3 || n > lim * .5 && Math.random() * lim * .5 < n - lim * .5) return; const p = pool.pop() || {}; p.cell = CELL[o.c || 'glow']; p.x = o.x; p.y = o.y === undefined ? 1 : o.y; p.z = o.z; p.vx = o.vx || 0; p.vy = o.vy || 0; p.vz = o.vz || 0; p.g = o.g || 0; p.dr = o.dr || 0; p.L = p.t = o.l || .5; p.s0 = o.s === undefined ? .5 : o.s; p.s1 = o.s1 === undefined ? p.s0 : o.s1; p.h = o.h || 1; p.rot = o.rot || 0; p.vr = o.vr || 0; p.ty = o.ty || 0; const k = C(o.k || '#fff'); p.r = k[0]; p.gr = k[1]; p.b = k[2]; p.a = o.a === undefined ? 1 : o.a; p.add = o.add === undefined ? 1 : o.add; p.dl = o.dl || 0; p.fi = o.fi || 0; p.dx = o.dx || 0; p.dy = o.dy || 0; p.dz = o.dz || 0; p.fl = o.floor || 0; parts.push(p); return p; };
 const step = dt => { const ex = 1 / (1 + Math.max(0, parts.length - 50) / 120); for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; if (p.dl > 0) { p.dl -= dt; continue; } p.t -= dt; if (p.t <= 0) { pool.push(p); parts[i] = parts[parts.length - 1]; parts.pop(); continue; } if (p.dr) { const k = Math.exp(-p.dr * dt); p.vx *= k; p.vy *= k; p.vz *= k; } p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.fl && p.y < .06) { p.y = .06; p.vy *= -.4; p.vx *= .6; p.vz *= .6; } p.rot += p.vr * dt; const q = 1 - p.t / p.L, s = p.s0 + (p.s1 - p.s0) * (1 - (1 - q) * (1 - q)); let a = p.a * (p.fi && q < p.fi ? q / p.fi : Math.min(1, (1 - q) * 1.8)) * (p.add ? ex : 1); E.quad(p.cell, p.x, p.y, p.z, s, s * p.h, p.rot, p.ty, p.r, p.gr, p.b, a, p.add, p.dx, p.dy, p.dz); } };
 E.clearFx = () => { while (parts.length) pool.push(parts.pop()); nums.length = 0; };
 /* 피해 숫자 */
@@ -177,13 +200,14 @@ const steady = []; E.light = (x, y, z, c, i) => { if (steady.length < 3) steady.
 E.render = (dt, hx, hz) => {
   E.dt = dt; U.uTime.value += dt; U.uHero.value.set(hx, 0, hz); sun.position.set(look.x - 9, 22, look.z + 3); sun.target.position.set(look.x - 1.5, 0, look.z - 1.5); if (E.view) { const v = E.view, o = v.o || [0, 0]; sun.position.set(o[0] + v.sun[0], v.sun[1], o[1] + v.sun[2]); sun.target.position.set(o[0], 0, o[1]); }
   const L = E.lamp || ['#ffb870', 26, 11]; lamps[0].color.set(L[0]); lamps[0].intensity = L[1] * (1 + Math.sin(U.uTime.value * 9) * .04); lamps[0].distance = L[2]; lamps[0].position.set(hx + 1, 3.1, hz + 1); let k = 1; for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i]; f.t -= dt; if (f.t <= 0) { fl.splice(i, 1); continue; } if (k < 4) { const p = lamps[k++]; p.color.set(f.c); p.intensity = f.i * f.t / f.l; p.distance = 13; p.position.set(f.x, f.y, f.z); } } for (const s of steady) if (k < 4) { const p = lamps[k++]; p.color.set(s.c); p.intensity = s.i; p.distance = 10; p.position.set(s.x, s.y, s.z); } steady.length = 0; while (k < 4) lamps[k++].intensity = 0;
+  /* 많이 밀리면 그림자는 두 장에 한 번만 새로 그린다 */ { const S = R.shadowMap; S.autoUpdate = false; E.shN = (E.shN || 0) + 1; if (E.view || E.heat < .3 || E.shN % 2 || E.shF) { S.needsUpdate = true; E.shF = 0; } }
   step(dt); drawNums(dt); if (E.skip) { FXB.n = 0; for (const c of crowds.values()) c.n = 0; return; } for (const c of crowds.values()) c.end(); FXB.g.instanceCount = FXB.n; for (const a of [FXB.P, FXB.S, FXB.C, FXB.D]) { a.clearUpdateRanges(); a.addUpdateRange(0, FXB.n * 4); a.needsUpdate = true; } /* 빛이 겹겹이 쌓이면 하얗게 날아가지 않게 전체를 누른다 */ { const t = Math.max(.2, Math.min(1, 1.08 - FXB.n / 470)); FXB.k += (t - FXB.k) * .25; } FXB.n = 0; if (E.skip) { for (const c of crowds.values()) c.n = 0; return; } cull(); R.info.reset(); R.render(scene, cam);
 };
 E.parts = parts;
 /* 창에 넣을 모델: 주 화면 한구석에 그린 뒤 옮겨 담는다 */
 const HH = {gong: 2.45, mu: 2.2, dog: 3.4, loaf: 1.7, scare: 4.6, octo: 3.3, snow: 4.1, choco: 4.2, vac: 5.2, medic: 2.3, snipe: 2.3, carrier: 3.3, tub: 3.6, puffer: 3, scoop: 4.6}, pc = new T.PerspectiveCamera(24, 1, .1, 60), fg = new T.Color(), sv = [];
-E.model = (cvs, id, p) => { p = p || {}; const w = cvs.width, h = cvs.height, had = crowds.has(id), c = E.crowd(id), dk = U.uDark.value.clone(), hs = U.uHero.value.clone(), rm = U.uRim.value.clone(); sv.length = 0; scene.children.forEach(q => { sv.push(q.visible); if (!q.isLight && q !== sun.target) q.visible = false; });
-  c.n = 0; const pdt = E.dt; E.dt = 0; c.push({x: 0, z: 0, yaw: p.yaw === undefined ? .35 : p.yaw, an: p.an || 'idle', t: p.t === undefined ? .1 : p.t, s: 1, lit: p.lit || [.3, .27, .27], rim: p.rim || [1, .72, .36, 1]}); c.end(); E.dt = pdt; const H2 = HH[id.split(':')[1]] || (id.startsWith('hero:ma') ? 2.75 : 2.15), y = p.head ? H2 * (id.startsWith('hero:ma') ? .5 : .68) : H2 * .5, d = (p.head ? H2 * 1.6 : Math.max(H2 * 2.75, H2 * 1.5 / (w / h) * 1.25)) * (p.far || 1);
+E.model = (cvs, id, p) => { p = p || {}; R.shadowMap.needsUpdate = true; E.shF = 1; const w = cvs.width, h = cvs.height, had = crowds.has(id), c = E.crowd(id), dk = U.uDark.value.clone(), hs = U.uHero.value.clone(), rm = U.uRim.value.clone(); sv.length = 0; scene.children.forEach(q => { sv.push(q.visible); if (!q.isLight && q !== sun.target) q.visible = false; });
+  c.n = 0; const pdt = E.dt; E.dt = 0; E.big = 1; c.push({x: 0, z: 0, yaw: p.yaw === undefined ? .35 : p.yaw, an: p.an || 'idle', t: p.t === undefined ? .1 : p.t, s: 1, lit: p.lit || [.3, .27, .27], rim: p.rim || [1, .72, .36, 1]}); c.end(); E.big = 0; E.dt = pdt; const H2 = HH[id.split(':')[1]] || (/^(hero|view|face):ma/.test(id) ? 2.75 : 2.15), y = p.head ? H2 * (/^(hero|view):ma/.test(id) ? .5 : id[0] === 'f' && id[1] === 'a' ? .74 : .68) : H2 * .5, d = (p.head ? H2 * 1.6 : Math.max(H2 * 2.75, H2 * 1.5 / (w / h) * 1.25)) * (p.far || 1);
   U.uDark.value.set(90, 99, 1); U.uHero.value.set(0, 0, 0); const hi = hemi.intensity, si = sun.intensity, sx = sun.position.clone(), st = sun.target.position.clone(), hc = hemi.color.clone(), sc0 = sun.color.clone(); hemi.color.set('#ffe9d8'); sun.color.set('#fff0dc'); hemi.intensity = 1.25; sun.intensity = 2.1; sun.position.set(4, 9, 9); sun.target.position.set(0, 0, 0); lamps.forEach(l => l.intensity = 0); pc.aspect = w / h; pc.position.set(0, y + d * .16, d); pc.lookAt(0, y, 0); pc.updateProjectionMatrix();
   const P = R.getPixelRatio(), k = Math.min(1, cv.width / w, cv.height / h), vw = Math.floor(w * k), vh = Math.floor(h * k); R.getClearColor(fg); R.setClearColor(p.bg || '#120d18'); R.setScissorTest(true); R.setScissor(0, 0, vw / P, vh / P); R.setViewport(0, 0, vw / P, vh / P); R.render(scene, pc); const x = cvs.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cv, 0, cv.height - vh, vw, vh, 0, 0, w, h);
   R.setScissorTest(false); R.setViewport(0, 0, W, H); R.setClearColor(fg); hemi.intensity = hi; sun.intensity = si; hemi.color.copy(hc); sun.color.copy(sc0); sun.position.copy(sx); sun.target.position.copy(st); U.uDark.value.copy(dk); U.uHero.value.copy(hs); scene.children.forEach((q, i) => { if (i < sv.length) q.visible = sv[i]; }); c.m.count = 0; if (!had && !p.keep) { c.free(); crowds.delete(id); } };

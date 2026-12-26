@@ -21,7 +21,7 @@ D.NPC.job = {n: '전직 스승 달묘', j: '전직', s: '전', c: '#8affd8', id:
 D.NPC.colo = {n: '투기장 주인 사자갈기', j: '콜로세움', s: '투', c: '#ffcf5a', id: 'npc:colo', x: 38.2, z: 22.4, yaw: -1.3, t: '함성이 들리느냐? 발톱으로 이름을 새길 자만 저 문을 지나거라.'};
 D.SHOPS = {wpn: ['wp'], arm: ['hd', 'ar', 'gl', 'bt'], jew: ['am', 'rg'], shop: null, blk: null};
 /* 소모품: 던전에서 보내는 시간만 줄어든다 */
-D.FX = {pow: ['호랑이 츄르', '10분 동안 모든 피해 +20%', '#ff8a5a', 'p_fist', 9], gold: ['황금 츄르', '10분 동안 금화 +60%', '#ffd86a', 'orb1', 7], wise: ['현자의 츄르', '10분 동안 경험치 +50%', '#8adcff', 'm_skill', 9], luck: ['네잎 츄르', '10분 동안 좋은 장비 발견 +60%', '#8ae05a', 'orb0', 12]};
+D.FX = {pow: ['호랑이 츄르', '10분 동안 모든 피해 +30%', '#ff8a5a', 'p_fist', 9], def: ['거북 츄르', '10분 동안 받는 피해 -30%', '#7fc0ff', 'p_shield', 9], gold: ['황금 츄르', '10분 동안 금화 +60%', '#ffd86a', 'orb1', 7], wise: ['현자의 츄르', '10분 동안 경험치 +50%', '#8adcff', 'm_skill', 9], luck: ['네잎 츄르', '10분 동안 좋은 장비 발견 +60%', '#8ae05a', 'orb0', 12]};
 G.fx = k => G.ch && G.ch.fx && G.ch.fx[k] > 0;
 /* 의뢰 만들기 */
 const KIND = {kill: '적 물리치기', mob: '물리치기', elite: '정예 물리치기', boss: '보스 물리치기', brk: '항아리와 상자 부수기', chest: '보물 상자 열기', churu: '잃어버린 츄르 찾기', floor: '층 돌파하기', gold: '금화 모으기'};
@@ -29,7 +29,7 @@ const rew = (lv, k, o) => Object.assign({g: Math.round((120 + lv * 70) * k), x: 
 const GV = {
   elder(i, lv) { if (i < 20) { const a = D.ACT[i], b = a.bn || D.BOSS[a.boss].n; return {t: 'boss', k: i, n: 1, h: `${a.n}의 주인`, d: `${a.in} ${b}만 쓰러뜨리면 그 땅에도 평화가 올 게다.`, w: `${a.n} 보스 ${b} 물리치기`, rw: rew(Math.max(lv, 4 + i), 3, {it: i % 4 === 3 ? 3 : 2}), at: i}; } return {t: 'floor', n: 4, h: '끝나지 않은 싸움', d: '마왕의 그림자가 아직 남아 있구나. 더 깊은 곳을 살펴 다오.', w: '아무 층이나 돌파하기', rw: rew(lv, 3, {it: 3})}; },
   hunt(i, lv) { const c = i % 3; if (c === 1) return {t: 'elite', n: 6 + Math.min(14, i), h: '이름 붙은 놈들', d: '빛나는 이름을 단 놈들이 무리를 이끌고 있다. 우두머리부터 잡아라.', w: '정예 물리치기', rw: rew(lv, 1.5, {it: 2})}; const L = D.ACT[Math.min(19, Math.floor(G.ch.prog[G.ch.d || 0] / 4))].mob, k = pick(L); if (c === 2) return {t: 'mob', k, n: 40, h: `${D.FOE[k].n} 사냥`, d: `${D.FOE[k].n} 떼가 길을 막았다. 싹 정리해 줘.`, w: `${D.FOE[k].n} 물리치기`, rw: rew(lv, 1.3)}; return {t: 'kill', n: 120 + Math.min(380, i * 30), h: '숨 돌릴 틈 없이', d: '밤마다 불어난다. 셀 수 없을 만큼 쓰러뜨려 다오.', w: '적 물리치기', rw: rew(lv, 1.4)}; },
-  shop(i, lv) { return {t: 'churu', n: 12 + Math.min(18, i * 2), h: '흩어진 츄르', d: '적들이 우리 가게 츄르를 훔쳐 갔어! 쓰러뜨리면 가끔 떨어뜨릴 거야. 되찾아 줄래?', w: '츄르 되찾기', rw: rew(lv, 1.1, {pot: 4, fx: pick(['pow', 'gold', 'wise', 'luck'])})}; },
+  shop(i, lv) { return {t: 'churu', n: 12 + Math.min(18, i * 2), h: '흩어진 츄르', d: '적들이 우리 가게 츄르를 훔쳐 갔어! 쓰러뜨리면 가끔 떨어뜨릴 거야. 되찾아 줄래?', w: '츄르 되찾기', rw: rew(lv, 1.1, {pot: 4, fx: pick(['pow', 'def', 'gold', 'wise', 'luck'])})}; },
   smith(i, lv) { return {t: 'brk', n: 30 + Math.min(70, i * 8), h: '쓸 만한 고철', d: '항아리와 상자 속에 좋은 쇳조각이 숨어 있다냥. 부숴서 모아 와라.', w: '항아리와 상자 부수기', rw: rew(lv, 1, {s: Math.round(20 + lv * 1.4)})}; },
   box(i, lv) { return {t: 'chest', n: 5 + Math.min(10, i), h: '주인 없는 상자', d: '던전에 버려진 상자를 열어 목록을 만들고 있어요. 도와주시겠어요?', w: '보물 상자 열기', rw: rew(lv, 1.3, {it: 2})}; },
   merc(i, lv) { return {t: 'floor', n: 3, h: '함께 걷는 길', d: '동료와 함께 깊은 곳을 돌파해 봐라. 용병도 부쩍 자랄 거다.', w: '아무 층이나 돌파하기', rw: rew(lv, 1.6, {mx: 1})}; },
