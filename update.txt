@@ -1,7 +1,7 @@
-r+qoyfFoHmQaSLqdQMp3iGFGNJYl01/6eV/lkpNwDA5H/Xooz2G0ZjHqlBPtj1JsDsjo1hmFzWSwmlEj5iX4mwJacDu04Ll+KCIg5iPOzCOpeQv1l+IffjBUMkQXC98O8LO2CEy3Zuwd4Wrysvak7A/X+izU5cwzoyKURUUHJmYht1WNahZ7q0qpono4pbBz2vCjSzLQWRr69++4tkfsaggz7uzSENe6Ng29xhEQTD5I8cnXnJGmlFzTmpKOUEU1mEhqb+kVx4lEI7dpwBHGENDOWxme5pMhxflEfFGhzpa3ZrikgBdLcszUTpKpnpEci2kMJ1ZyF73Q2tbIeJTO+w==
-v=23
-name=1.9
-note=할매 직업과 고양이 꾸미기가 생겼다! 품종·털빛·목소리를 고르고, 이미 만든 모험가는 상점의 외형 변경권을 쓰자
+Mph1YJfsST+T40luWj+3esn5ssgHN6fiJ2IYcQ+0xM6xPrSWKxZ4cs8LWifiz8b2dWE1OIiNk/p6uZKVbaM7B3CbYlpmy5+wgfwEE0RdPgYMREVI+qeduGnaxNpcx6+dHkew/KvkZwCRpkyKd2jyd8Tb19oifYfzpbFQfsRk1MNZT0/rcUQB16CTdsMChXRRvquIGjNR5y5/MEF294EUCj9DppCcxdgVKexDCvGi52/hH8t2/X2+fjQTRQsj94rtuUosSSh0wgd8jHxg6X9G2QYvMTUov80OI47K86wrwp1fJW4OanrBo9gBtM4WhusMQbVh9P2q0lIl3cz2s1qE+w==
+v=24
+name=1.9.1
+note=장비창에 외형 변경권이 보인다. 가방 첫 칸이나 아래 단추를 누르면 바로 꾸밀 수 있다
 shell=18
-zip=www-23.zip
-sha=84dfd396e2a99da2acfcbf2937e4562c0326586887a5f4aafe5223f83d5d48c9
+zip=www-24.zip
+sha=a56b5b0cba2c50535e985ae3861c8096768d59c5e859dd0e262cb6c70749be3a
