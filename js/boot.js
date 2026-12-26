@@ -2,6 +2,8 @@
    켜지 못한 판이라도 여기서 새 판을 찾아 받을 수 있다 */
 (function () {
 'use strict';
+/* 거리 계산은 한 장면에 수만 번 돈다. 기본 Math.hypot은 휴대폰에서 몇 배 느리므로 곧바로 셈한다 */
+var hy0 = Math.hypot; Math.hypot = function (a, b, c) { return arguments.length === 2 ? Math.sqrt(a * a + b * b) : arguments.length === 3 ? Math.sqrt(a * a + b * b + c * c) : hy0.apply(Math, arguments); };
 var AT = {alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false}, K = 'kongi.boot', app = window.KongiUp, on = 0, last = '';
 var get = function () { try { return JSON.parse(sessionStorage.getItem(K)) || {}; } catch (e) { return {}; } }, put = function (v) { try { sessionStorage.setItem(K, JSON.stringify(v)); } catch (e) {} };
 var ctx = function (c) { var L = [AT, Object.assign({}, AT, {antialias: false, powerPreference: 'default'}), Object.assign({}, AT, {antialias: false, powerPreference: 'low-power'})]; for (var i = 0; i < 3; i++) { try { var g = c.getContext('webgl2', L[i]); if (g && !g.isContextLost()) return g; } catch (e) {} } return null; };
