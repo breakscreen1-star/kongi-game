@@ -6,7 +6,7 @@ let t0 = Date.now(), on = 0, el = null, s0 = null, mv = 0, best = [];
 const dim = v => { try { window.KongiApp && KongiApp.dim && KongiApp.dim(!!v); } catch (e) {} };
 const esc = s => String(s).replace(/[<>&"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;'}[c]));
 const can = () => { const o = It.db.opt, m = o.sv === undefined ? 3 : o.sv; return m > 0 && G.auto && G.ch && G.mode === 'dun' && $('title').hidden && !(G.trial && G.trial.train) && !UI.cur() ? m * 60e3 : 0; };
-const place = () => { const e = $('mapn') || {}; return G.rift ? `균열 ${G.rift.n}단계` : G.trial ? '전직 시험' : G.pv ? '콜로세움' : `${D.ACT[G.act].n} ${G.fl === 3 ? '보스' : G.fl + 1 + '층'}`; };
+const place = () => { const e = $('mapn') || {}; return G.rift ? `균열 ${G.rift.n}단계` : G.rush ? `보스전 ${G.rush.n}단계` : G.trial ? '전직 시험' : G.pv ? '콜로세움' : `${D.ACT[G.act].n} ${G.fl === 3 ? '보스' : G.fl + 1 + '층'}`; };
 const show = () => { if (on) return; on = 1; UI.saver = 1; const c = G.ch; s0 = {t: Date.now(), k: c.kills, g: c.gold, lv: c.lv, sh: c.shard, bag: new Set(c.bag.concat(Object.values(c.eq)).filter(Boolean).map(i => i.id)), d: 0}; best = []; if (!el) { el = document.createElement('div'); el.id = 'svr'; document.body.append(el); el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); hide(); }); } el.innerHTML = '<div class="bx"><b class="ck"></b><p class="st"></p><div class="lv"><span></span><i><u></u></i></div><div class="hp"><i><u></u></i></div><div class="gr"></div><div class="lg"></div><small>화면을 누르면 돌아간다</small></div>'; el.hidden = false; E.skip = 1; dim(1); mv = 0; draw(); };
 const hide = () => { if (!on) return; on = 0; UI.saver = 0; el.hidden = true; E.skip = 0; dim(0); t0 = Date.now(); };
 dim(0); UI.saverOn = show; UI.saverOff = hide;

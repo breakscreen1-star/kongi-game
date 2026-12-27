@@ -3,7 +3,7 @@
 'use strict';
 const G = Game, E = Eng, It = Items, N = NET, KEY = 'kongi.run', $ = i => document.getElementById(i), get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, put = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
 const run = () => G.auto && G.ch && G.mode === 'dun' && !G.trial && !G.pv && !N.on && $('title').hidden;
-const spot = () => G.rift ? {rift: G.rift.n} : {d: G.diff, a: G.act, f: Math.min(3, G.fl)};
+const spot = () => G.rift ? {rift: G.rift.n} : G.rush ? {rush: G.rush.n} : {d: G.diff, a: G.act, f: Math.min(3, G.fl)};
 let dead = 0;
 /* 다시 시작. 짧은 사이에 거듭되면 처음 화면에서 멈춘다 */
 UI.rescue = why => { if (dead) return; dead = 1; const v = get(); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); if (KBOOT.err) v.err = KBOOT.err; v.go = run() && v.h.length < 5 ? {i: It.db.cur, o: spot()} : null; v.why = why; v.at = Date.now(); put(v); try { if (G.ch) It.save(); } catch (e) {} setTimeout(() => location.reload(), 60); };

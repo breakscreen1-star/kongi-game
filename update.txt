@@ -1,9 +1,9 @@
-qqKUcJhAYXOtjj61xqwf5ngwNt/g72bNBmKFPb3404b8oaG3PXV0N+URoiJvXdCzNU184u6By3Q0t13M8wukjenJXmX/EDqnkWFYUZdZqT10Z9I2LMH3+UDRtqhvQiJw8IEhmyHFehnceM4Ef5TQGCXcVoy5cinPp6Fg9+7f3T4Yijm3+ZcIcw7XUruUK67OhWwN1gTzp44kRoOO0xaBXTiCrs1RU49CM3ZHPArD1CqFHRlLjWuioHtAqkuXgVmwxehOGaVvwIJo3Z00hWYRn5lYwrw+9mQarrcO7SBx+7u6Hpg6Lgg8WX5wsIYB8prOJEBE9EGTzjEYGIe4EMRLXA==
-v=46
-name=1.13.2
-note=숫자 단위를 끝까지: k M B T aa ab ac
+nLxkakfri64PaGzPfZLSLcTtu48coaK0/SeOIJfjXh/4RhXuxn8/CfkMqKzLX0C+qkyRi8A1JjKgM3/peUXqP/8Tc0GJCgH92YzaTgJk8+5stb5Wu0KMt7Qb4cu1hrOe5BwIiVrAVjzBpYYKr/V9EAlxUv7GnJVx1PFCAMoH6lWG/+CJDaJpg3BUf/gb0BMhYfcwIM2k92Ypt8NUB0Z+f9Jwb3pInRBUSM73YGWlcF9u2Z92uL+ap7/ZRB524Zw5+2TCG/Tc7MKL9DbkuaOk9NDRw5atIXLwpceUf0XNDIiDULZIydGgOGGcuClwlimLjRk8PySTTWr/Q5BXm8s3Yw==
+v=48
+name=1.14.0
+note=끝없는 보스전: 보스만 나오는 무한 도전. 능력치 숫자 줄바꿈 수정
 shell=28
-zip=www-46.zip
-sha=5ff9422671b5af1de6a6c879d8266dbe231868af7d59703fff5aac9f629636ec
+zip=www-48.zip
+sha=3c58271bda848eae64ca33383bad71f28f7fef388c1f35a7942e14a8464c5ef0
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
