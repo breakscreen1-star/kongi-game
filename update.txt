@@ -1,9 +1,9 @@
-xfoM2Nf3lUbQNw1JZTKUElvb/kHRWHeEeSbmAFwvGdMPUc2UUmnChGWb8PRw213mUTN65BGCchfqzRSEAko2ZgVyyVWbZXthPz+rXI2UZQEtLtXxpV+lWO2vVfqwdH6GEioWObGtgEEa0ygRiOzSes3s/TUL/MXEFAkkkvHr+PPh6i7BMNebfayKLmtSWUu5Pg+Rounnv0/CZ4hXsGbenb7aQ78m67XYavoMDfPPWGeJs2vqDXU/jeFN/fw22CBuxIVLtNIs0fOOxreMUqUwkslM2X+nRwkpbC0c7rPwuAekPMSp725mko3HgYSVsXQV9EnRSbU/sC+Azw5cbHdwrQ==
-v=53
-name=1.15.2
-note=발열 더 줄이기: 계산량, 배속, 온도 감지
+lWSb8nbaXAGjPn35VRxjIB+lQgzLwxndH+M7ThSbz/Y0ZaGkvWC+BAGpdB87daoHEJSmkJfNZ7o1EIV/6Ij/TPLlXtroK4GBQNGCu+lOrcpWmqBYi8SbAHm+EpG6xZTbGZMucQtYKeNml+u1Ob9BsvYgLL+ZDQj8JsJOagsCAs0HAxHEkU3gu4+IA/ilyFIRUBucgiQW9txMOJRnutfxd6GHC1HURv2dK6Sq4ZAhKQEMsuUwregFyQNMr3hS2eFS237/UobjwsCi7g4kTtsgF/TQ/KapC8VU/K9VXhbv7F/+uU4mRipmEKrXLtbzALR9msW5YgLYQqPW2yNE3GSSgg==
+v=54
+name=1.15.3
+note=함께하기 중에도 전직 시험을 볼 수 있다
 shell=28
-zip=www-53.zip
-sha=de38060b6b5b9efdc23053175d13813451b314db5a47f9c36f6ef286415a9bbf
+zip=www-54.zip
+sha=f5f24bf9aee4dd3685d5128d901ddb7faf86fbb0f15abec21bc7e71a00ef056b
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
