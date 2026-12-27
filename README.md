@@ -6,3 +6,9 @@
 - `game-번호.gz`: 게임 파일
 
 콩이 마왕토벌의 파일은 `main` 갈래에 있습니다.
+
+## 설치 파일
+
+https://raw.githubusercontent.com/breakscreen1-star/kongi-game/daejakjeon/kongi-daejakjeon.apk
+
+`kongi-daejakjeon.apk`는 항상 가장 새로운 설치 파일입니다.
