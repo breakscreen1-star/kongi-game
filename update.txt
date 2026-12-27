@@ -1,9 +1,9 @@
-1PFRBhsHYKLS2WbyjIMMEGG9fiDu/Qj13FWOLcyHzTUbEvBjccwHc6ecxzYYy2X85h0sUkuTWDYt8ZF276Kqyt9VlckDSiQIfkqLfgHoFwySP5M5k+TIC86I9FH5Zbu2Vg6u+6q22JniwWGzKxn2GXaJT20wWJwAjpRRqYwgAl9pJrLsBA0zJjVmhAKGND17mN/ANwW6YRB/MYqEtI8bx41dUon+YQ0IE5Ge+L+LYSkCJjhYOzb66KTnK2kpJAgR8/UoAa/SQY/9AsOn6IH+aBGmy4C8k0SEB0dIQ7NWc/ixNkT1/abGy7NorWhVapJyrpnV4HkchExtwInQdaBfeA==
-v=49
-name=1.14.1
-note=보스전이 콩이와 함께 강해진다. 환생이 많아도 싸움이 성립한다
+iTtdDL+kPusvJpRtXQqtaCiHwTjjH5Za2a+FRzLwYreSN//fbvbp9LeGXwEgn9PjPR0Zh5R47CkbLpS/5yJkTrRGSUvAe5ZbVCjX/uPY6UncaYpe2vx2N+aWt31UfOfzaTS7F5zs0oQFzr5RoXI+X8wNJ6PDk5mXElEKb22QGpelIEGa3b4Npg9ZwXfaQYiBF5tmpJw++huzAGSbAA0kQAIPWCwLNUdmF1HuSJptvp9YFN/AWGA91gG35CtGuBr2G5c1NBnjlJ6ze/9+FVpyCez4g1ZOvwbAH5n8lXpDT5AfnPzcB2dbaIvhzjZx4vV7pM8RvWk2U7CT0LA+82wmhg==
+v=50
+name=1.14.2
+note=보스전 보스가 처음부터 강하게, 싸우다 각성. 자동 잠금 등급 고르기
 shell=28
-zip=www-49.zip
-sha=ef1ee5c2ae1ee9456ea663d7410dae9302a3c0eee0a62b3a52ff348ce3cd45bd
+zip=www-50.zip
+sha=0b2393fca5388ed9c678946252f372534ae392d4d86161aafeba34a612c1b042
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
