@@ -1,9 +1,9 @@
-DzHlHQL0RHJzbYBNZ4isvLhTWbQCzjXqP3QqVbZmMoKbhrv47M0FX2LEpsvVYWpRF+BRe03EFZ7yHBCP1qxGUaf5hJj36+bhzgtKB8cSa2kuevCiPRv1c5Uj/YQLY52yCjZSmBADna/bn5RXSnfFCOq4XaVpXGdsEgU9YMXrPhFlw3OLBK/6BMaJ5kqihx4xNlVTGcxLcanVTaM2LhZkHOlkw7KZTKA+lR9Rh7PtkKro2bACV026C3u1RdRCH+XKCSyqml41go4ilhmXzTQM7EHKRukoqQshj/NoJq4l2t/Wx6XrEJPu+lutMo0ZvlONz3jinhSsJXTdIVoowJp+2w==
+f39o90JnWVRSsGO5zNlgQsjGMgv39qlKbXD3QNsQf+xDZHZObKi5B+Maa8rw8TsnXpNw4eQbNyYDBTV0VRcpa3WLFPr8ApDdE2et4QpUqO9R8Fq/WS5lzTn1bu/1YVHQZYUYNw+COLo/1NbOMpjoAnxKNvxyBYJHtwa+/b+ebRD3l0VLoKHF33dhm1HQh5UHt8l9Z+T0xVjNf38KovPHAImBINnbDEB/AOHNKAsjuHc0OCAH8G7DYL+1sc3QmUh3sn0fJH7YRnREJ2oFfoXG9eQz2D30dKtvFrBPAzCUrLH/iQRFF+D6cjSC9PwUMBGB7EXHp0OsMGe746eFbbE/hQ==
 app=kr.kongi.cheonha
-v=12
-name=1.0.12
-note=착착 내정이 장수를 남기지 않게 고치고, 자원 상한을 크게 늘렸습니다
+v=13
+name=1.0.13
+note=이웃한 여러 성이 한 전투로 함께 공격하고, 총병력으로 승패가 갈립니다. 기술은 1,000단계까지 오릅니다
 shell=11
-zip=www-12.zip
-sha=db12d6feb56a6a7192e59c2f66b525cbbcfc89b63575cd87ebe8afbf0001befa
-size=77625
+zip=www-13.zip
+sha=fa6e304850ab189159949d3501a5eb8a1b35cbbb380960c8337050a1ef2f8c0f
+size=102151
