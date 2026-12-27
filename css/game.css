@@ -296,3 +296,6 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 #tl #xp span{font:800 9.5px/13px var(--T);color:#fff;text-align:center;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
 #mid{padding-bottom:9px}
 @media(orientation:portrait) and (max-width:560px){#pw em{display:none}#nm{font-size:14px;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tl #xp{position:absolute;left:1px;top:79px;width:114px;margin:0}#tl #mates{margin-top:30px}#tl #mates:empty{margin:22px 0 0}}
+/* 기술 창 윗줄: 한 줄에 담는다 */
+.trh1{gap:4px}.trh1 .btn{padding-left:3px!important;padding-right:3px!important;min-width:0!important;white-space:nowrap;font-size:12.5px}.trh1 b{white-space:nowrap}.trh1 .sp{min-width:0}
+@media(orientation:portrait) and (max-width:560px){.trh1 [data-a="auto"]{flex:1 0 100%}}
