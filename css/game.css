@@ -239,7 +239,6 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 @media(orientation:landscape){.col.mo:not(:has(.act)):not(.tip):not(.fg){-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}}
 .ml .wt{color:#8affc0;font-weight:700}.pc header{padding:3px 0}
 /* 전투 화면 */
-#hud.tw .sk,#hud.tw #ult,#hud.tw #form{display:none!important}
 #acts #form b{font-size:12px}#ult b{font-size:11px}#ult:not(.rdy),#acts #form:not(.rdy):not(.on){opacity:.88}
 #title .tap{bottom:7%;animation:none}#title .tap span{display:inline-block;padding:7px 64px 8px;background:linear-gradient(90deg,transparent,#0c0612c8 25% 75%,transparent);border-image:linear-gradient(90deg,transparent,var(--gold) 30% 70%,transparent) 1;border-width:1px 0;border-style:solid;animation:lw 1s infinite alternate}
 /* 세로 화면: 고른 장비는 아래에서 올라오는 판으로 */
@@ -254,3 +253,8 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 .flt:has(.fbx){flex-wrap:nowrap}.flt .fbx{position:absolute;left:0;right:0;top:100%;margin:0;z-index:5;box-shadow:0 0 0 1px #000,0 0 0 2.5px var(--gold),0 14px 30px #000d}.bagw:has(.flt .fbx){min-height:270px}
 @media(orientation:portrait){#rail button{min-height:50px}.body>.tip,.body>.fg:has(.anv){bottom:calc(50px + var(--sb))}}
 @media(orientation:landscape) and (max-width:700px){.flt .chips button,.row .chips button{padding:5px 6px;font-size:11.5px}.dif{gap:4px}.dif button{padding:4px 1px;font-size:14px;white-space:nowrap}.dif small{font-size:9.5px;overflow:hidden}}
+
+/* ══ 발열 줄이기: 쉬지 않고 도는 장식은 초당 몇 번만 움직이고, 가방 칸의 효과는 멈춘 그림으로 둔다 ══ */
+#auto.on::before{animation-timing-function:steps(40)}#prow button.a::before{animation:none}
+#acts #form.rdy,#ult.rdy,.qm,#tags .qm,#vig.low{animation-timing-function:steps(6)}
+.grid .it::before,.grid .it::after{animation:none!important}.it.q5::before,.it.q6::before,.it.q7::before,.it.e1::after,.it.e2::after,.it.e3::after,.it.e4::after{animation-timing-function:steps(12)}.pin.nw span::before{animation-timing-function:steps(48)}
