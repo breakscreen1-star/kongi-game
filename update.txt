@@ -1,9 +1,9 @@
-iTtdDL+kPusvJpRtXQqtaCiHwTjjH5Za2a+FRzLwYreSN//fbvbp9LeGXwEgn9PjPR0Zh5R47CkbLpS/5yJkTrRGSUvAe5ZbVCjX/uPY6UncaYpe2vx2N+aWt31UfOfzaTS7F5zs0oQFzr5RoXI+X8wNJ6PDk5mXElEKb22QGpelIEGa3b4Npg9ZwXfaQYiBF5tmpJw++huzAGSbAA0kQAIPWCwLNUdmF1HuSJptvp9YFN/AWGA91gG35CtGuBr2G5c1NBnjlJ6ze/9+FVpyCez4g1ZOvwbAH5n8lXpDT5AfnPzcB2dbaIvhzjZx4vV7pM8RvWk2U7CT0LA+82wmhg==
-v=50
-name=1.14.2
-note=보스전 보스가 처음부터 강하게, 싸우다 각성. 자동 잠금 등급 고르기
+x9P+yPHxlmWsjoy7ZKWW8mGxyDAaqhOOLpajBEYoknYrbMjVMeCEdyx8CmObGlu5Epn4nmu03tV+1veQdZSpSeQ1aWzHrk6R1BVcxpIfiCMHGNqAG8nE1c3PW+fJSvdmud9PG2XP35Rx5c6QYvka+uyhHkKuepX/RR26I41riSkS6omtKzQ2w9ix0cpL1RFk/3bWfCiO10r+7SZbrqYJZY9LY+e0SJvfkBaYWCf+re0nOGXFsyBb5B6Uf1skX0yDHFIztsRhlM3dcAtQF/6J3loAGI4PQ+fyoogjdC3eFNSjuQJZPP8qFPaP02QgT5btUL1pDgnfFN9yUeoiLY7nXA==
+v=51
+name=1.15.0
+note=화면 전체 새 단장: 장비 그림, 가방, 메뉴, 전투 화면
 shell=28
-zip=www-50.zip
-sha=0b2393fca5388ed9c678946252f372534ae392d4d86161aafeba34a612c1b042
+zip=www-51.zip
+sha=b3bbfa02f7d7a007f463657c8903a3021da739bf975711848f82c2037e741951
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

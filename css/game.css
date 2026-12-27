@@ -217,3 +217,40 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 .orr{border-color:#6a5a7a;background:#ffffff08}.orr span{display:block;color:#8a7a6a}.orr .on{color:#c8fff4}
 
 .alk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.alk .card{padding:7px 4px;text-align:center;color:var(--c);opacity:.6;cursor:pointer}.alk .card b{display:block;font-size:15px}.alk .card small{font-size:11px;color:#a89c90}.alk .card.on{opacity:1;border-color:var(--c);box-shadow:0 0 9px -2px var(--c),inset 0 0 14px -6px var(--c)}.alk .card.on small{color:#fff}
+
+/* ══ 1.15 화면 정리 ══ */
+.it img{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
+/* 왼쪽 메뉴 일곱 칸 */
+#rail button span{line-height:1.15}#rail canvas{width:29px;height:29px;transition:transform .15s}#rail .on canvas{transform:scale(1.12);filter:drop-shadow(0 0 6px #ffb04a)}#rail button{font-size:11.5px;gap:1px}#rail button+button{box-shadow:inset 0 1px 0 #ffffff0a}#rail em{right:7px;top:3px}
+@media(orientation:landscape){#rail{justify-content:stretch}#rail button{flex:1 1 0;max-height:72px;min-height:0}}
+@media(orientation:landscape) and (max-height:340px){#rail canvas{width:23px;height:23px}}
+/* 더보기 */
+.mor{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px;align-content:start}.mor button{display:flex;align-items:center;gap:11px;padding:11px 12px;text-align:left;min-height:68px;position:relative;overflow:hidden}.mor button::after{content:"›";margin-left:auto;font:800 22px var(--T);color:var(--gd)}.mor canvas{width:44px;height:44px;flex:none;padding:5px;border-radius:50%;background:radial-gradient(circle at 40% 28%,#5c4566,#170e1d 74%);box-shadow:0 0 0 1.5px var(--gold),0 0 0 3px #000}.mor b{display:block;font:800 15.5px/1.25 var(--T);color:var(--gl)}.mor small{font-size:12px;color:var(--dim);line-height:1.3}
+/* 가방 */
+.grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px}.grid .it{width:auto;height:auto;aspect-ratio:1}.grid .mw .it{display:block}
+.flt{flex-wrap:nowrap;position:sticky;top:0;z-index:4;background:#120b17;margin:0 0 5px;padding:0 0 4px}.flt:has(.fbx){flex-wrap:wrap}.flt .chips button{padding:5px 10px}.bcn{white-space:nowrap}.bpl{flex:none;width:32px;height:32px;border-radius:50%;font:800 20px/1 sans-serif;color:#e8f4ff;background:linear-gradient(#4f8ad0,#1c3c78);box-shadow:0 0 0 1px #000,0 0 0 2.5px var(--gd)}
+.bagw .act{flex-wrap:nowrap;margin:0}.bagw .act .btn{flex:1 1 auto}.bagw .act:has(>b){flex-wrap:wrap}
+.bst{display:grid;gap:7px;text-align:left}.bst .op span{font-size:14.5px;color:var(--gl)}.bst small{display:block;font-weight:500;font-size:12px;color:var(--dim)}
+/* 장비 정보 */
+.tip{position:relative}.tx{position:absolute;right:2px;top:0;width:36px;height:34px;z-index:4;font:700 15px sans-serif;color:var(--dim)}.eqm{display:flex;align-items:center;gap:6px;width:100%;padding:5px 9px;text-align:left;background:#0c0711;border-bottom:1px solid #4a3626;font-size:12px}.eqm small{color:var(--dim);white-space:nowrap}.eqm img{width:24px;height:24px}.eqm b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eqm i{font:800 17px var(--T);color:var(--gold)}
+.tip .hd .it{width:50px;height:50px}.tip .hd h3{font-size:15.5px}.tip .row{background:linear-gradient(transparent,#180f1d 26%);padding-top:14px}
+@media(orientation:landscape){.body>.tip:first-child{width:238px}.body:has(.tip:not(:first-child)) .npc{display:none}.tip:not(:first-child){width:236px}}
+/* 아래로 더 있음 */
+@media(orientation:landscape){.col.mo:not(:has(.act)):not(.tip):not(.fg){-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}}
+.ml .wt{color:#8affc0;font-weight:700}.pc header{padding:3px 0}
+/* 전투 화면 */
+#hud.tw .sk,#hud.tw #ult,#hud.tw #form{display:none!important}
+#acts #form b{font-size:12px}#ult b{font-size:11px}#ult:not(.rdy),#acts #form:not(.rdy):not(.on){opacity:.88}
+#title .tap{bottom:7%;animation:none}#title .tap span{display:inline-block;padding:7px 64px 8px;background:linear-gradient(90deg,transparent,#0c0612c8 25% 75%,transparent);border-image:linear-gradient(90deg,transparent,var(--gold) 30% 70%,transparent) 1;border-width:1px 0;border-style:solid;animation:lw 1s infinite alternate}
+/* 세로 화면: 고른 장비는 아래에서 올라오는 판으로 */
+@media(orientation:portrait){#rail button{flex:1 1 0;min-width:0;font-size:11px}#rail{overflow:hidden}
+.body>.tip,.body>.fg:has(.anv){position:fixed;left:0;right:0;bottom:calc(56px + var(--sb));z-index:6;max-height:54vh;overflow-y:auto!important;margin:0;box-shadow:0 -1px 0 #000,0 -3px 0 var(--k,var(--gold)),0 -16px 40px #000d;animation:shu .2s}.body>.fg:not(:has(.anv)){display:none}.body:has(>.tip),.body:has(>.fg .anv){padding-bottom:calc(54vh + 10px)}
+.body>.tip.eqd{display:none}@keyframes shu{0%{transform:translateY(30px);opacity:0}}.tip .hd,.tip .cap{padding-right:38px}.bagw .act{bottom:-9px}.mor{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}.bagw .act .btn{padding:0 2px}}
+#title.sea .tap,#title .tap{bottom:calc(3% + var(--sb))}@media(orientation:portrait){#title.sea .tap,#title .tap{bottom:9%}}
+.stt{grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:0 16px}.ml small{display:block;white-space:nowrap}
+.jn small{white-space:nowrap}@media(orientation:landscape) and (max-width:870px){.jn{gap:5px;padding:4px;font-size:12.5px}.jn span{width:30px;height:30px}.jn img{width:30px;height:30px}.jn small{font-size:9.5px}}
+@media(orientation:portrait){.body:has(>.tip) .bagw .act{display:none}.stg{grid-template-columns:1fr}.stg .card>div{min-width:0}}
+.grid .mw .it{display:block;width:calc(100% - 4px)}.fg{position:relative}.tip .hd{padding-right:36px}
+.flt:has(.fbx){flex-wrap:nowrap}.flt .fbx{position:absolute;left:0;right:0;top:100%;margin:0;z-index:5;box-shadow:0 0 0 1px #000,0 0 0 2.5px var(--gold),0 14px 30px #000d}.bagw:has(.flt .fbx){min-height:270px}
+@media(orientation:portrait){#rail button{min-height:50px}.body>.tip,.body>.fg:has(.anv){bottom:calc(50px + var(--sb))}}
+@media(orientation:landscape) and (max-width:700px){.flt .chips button,.row .chips button{padding:5px 6px;font-size:11.5px}.dif{gap:4px}.dif button{padding:4px 1px;font-size:14px;white-space:nowrap}.dif small{font-size:9.5px;overflow:hidden}}
