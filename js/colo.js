@@ -28,7 +28,7 @@ G.pvIn = d => { const p = G.pv, M = G.S.hp; if (p.lock || p.st !== 'fight') retu
 G.pvStun = (f, t) => { if (G.t < (f.si || 0)) return; f.si = G.t + 3.2; f.stun = Math.min(.7, t); if (f.ac && !f.ac.hard) f.ac = null; };
 G.pvTake = m => { const h = H(); if (!G.pv || h.dead || !(m.d > 0)) return; G.hurt(0, {pv: Math.min(.2, m.d)}); if (h.dead) return; if (m.w) h.slow = Math.max(h.slow || 0, .8); if (m.s && G.t > (h.siT || 0)) { h.siT = G.t + 3; h.slow = 1.1; h.hz = .32; } };
 /* ══ 그림자 투사의 두뇌 ══ */
-const shape = k => D.SK[k].ai || OA[k] || ['t', 8], act = (f, an, d, at, on, hard) => { f.ac = {an, d, at, on, t: 0, hard}; };
+const shape = G.pvShape = k => D.SK[k].ai || OA[k] || ['t', 8], act = (f, an, d, at, on, hard) => { f.ac = {an, d, at, on, t: 0, hard}; };
 const hurtMe = (f, q) => G.hurt(0, {f, pv: q * f.dk / adv(f)});
 G.pvShot = s => hurtMe(s.f, s.pvq);
 const Z = o => { o.src = o.f; return zone(o); }, CLK = c => ({kn: '#ffb45a', ma: '#7ab8ff', ni: '#b48aff', ne: '#7af0c0', bo: '#d8f08a', mo: '#ff8a4a', mm: '#ff8aa8', hm: '#e8b06a', hs: '#ff8ac0'}[c]);

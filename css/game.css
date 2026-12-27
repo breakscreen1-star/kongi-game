@@ -258,3 +258,6 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 #auto.on::before{animation-timing-function:steps(40)}#prow button.a::before{animation:none}
 #acts #form.rdy,#ult.rdy,.qm,#tags .qm,#vig.low{animation-timing-function:steps(6)}
 .grid .it::before,.grid .it::after{animation:none!important}.it.q5::before,.it.q6::before,.it.q7::before,.it.e1::after,.it.e2::after,.it.e3::after,.it.e4::after{animation-timing-function:steps(12)}.pin.nw span::before{animation-timing-function:steps(48)}
+
+/* 원정대 */
+.pals button::after{content:none!important}.pals button{min-height:84px}.pals canvas{width:62px;height:62px;padding:0;overflow:hidden}.pals .on{box-shadow:0 0 0 1px #000,0 0 0 3px var(--gold),0 0 12px #ffb04a88}.pals span{min-width:0;flex:1}.pals small{display:block}
