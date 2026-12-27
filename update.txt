@@ -1,9 +1,9 @@
-hw9SvCKtApyIbKh/POi81DsciMsjxEYiXBInGw5c33Vka9P/WL37hR1F6X2iTbX8Og7KYwwZ58uP3z7hT+gGaSN1OVDNku/YaH4jsF2ptMN769+YKxVpjExukKwP6EMmmyni3H8+e8DAjgaMXVrcxL60AvekombGJkgP4sRnF0P1jS4BPGqFDUcxdtIgtHr8lEuiCb1NhtGtnfOCIvHeH0KZ5rKFG9DniOvDIjCEI7FmSMw3+CjPwDJ3U5wL83LpLHoh7ln+gurLnjS3KGLenTd+OklijeHnp8uLwJ4tQBhnz1nqtohD/MNduSs+LDi9AxDp229v2lg6OjLQe7zUvw==
-v=57
-name=1.17.0
-note=원정대: 내 모험가들을 모두 데리고 함께 싸운다
+b+S6U6kTVB1Iei1D0WzH6s9QfAyok/pciy1n9F97at3X+VkpYCTzrIMpOmNGmTH0SRL4kWO4pYmRsNHZ0PYbEDTeeOMPhi/jnoLfBgJCOeXcciGJZMbFvW5eUTo4gxYfOICEwwhe01D6dfQELaQihgcdCnadB6WuyI/rL/Qw75//rNWQHIOQ+lx6L/oNWq/cbenlfLdRTDSNo+khmU6gnIb1V0wPQcOFTI6a0Wtvd/kRe83CUZ3+PTUiBTH5l61vnl8ZcYgyzVEkowHxUDoNHnoqekUm6hT1lN0m+8AzSZp5W70gUrnQ4XNadt/GQ6zW1a75Sn4LoFFsW1TXA3piHw==
+v=58
+name=1.18.0
+note=원정대가 흩어져 스스로 싸우고, 원정대 힘만큼 적도 강해진다
 shell=28
-zip=www-57.zip
-sha=1d2831d70eae47f38ca3e75c7c6fbf2fe5b88f3319824a2073cd0da67b2a9f9f
+zip=www-58.zip
+sha=25b91830d9b1a48299f7b8a2c77b27ee3cd0599350ff6f72a0d94dfda6ca26a5
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
