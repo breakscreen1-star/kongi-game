@@ -1,7 +1,7 @@
 /* 화면 보호: 자동 전투로 두고 한동안 손대지 않으면 그림을 멈추고 어두운 요약 화면만 띄운다. 싸움은 그대로 이어진다 */
 (function () {
 'use strict';
-const G = Game, E = Eng, D = Data, It = Items, N = NET, $ = i => document.getElementById(i), kr = n => { n = Math.floor(n); return n >= 1e8 ? (n / 1e8).toFixed(1) + '억' : n >= 1e4 ? (n / 1e4).toFixed(1) + '만' : n.toLocaleString('ko-KR'); };
+const G = Game, E = Eng, D = Data, It = Items, N = NET, $ = i => document.getElementById(i), kr = n => D.num(Math.floor(n));
 let t0 = Date.now(), on = 0, el = null, s0 = null, mv = 0, best = [];
 const dim = v => { try { window.KongiApp && KongiApp.dim && KongiApp.dim(!!v); } catch (e) {} };
 const esc = s => String(s).replace(/[<>&"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;'}[c]));
