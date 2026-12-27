@@ -9,11 +9,11 @@ class Mq {
   pk(h, body) { let n = body.length; const l = []; do { let d = n % 128; n = Math.floor(n / 128); if (n) d |= 128; l.push(d); } while (n); const o = new Uint8Array(1 + l.length + body.length); o[0] = h; o.set(l, 1); o.set(body, 1 + l.length); try { if (this.w.readyState === 1) this.w.send(o); } catch (e) {} }
   eat(up) { for (;;) { const b = this.buf; if (b.length < 2) return; let n = 0, m = 1, i = 1, d; do { if (i >= b.length) return; d = b[i++]; n += (d & 127) * m; m *= 128; } while (d & 128); if (b.length < i + n) return; const p = b.subarray(i, i + n), t = b[0] >> 4; this.buf = b.slice(i + n); if (t === 2) { if (p[1]) return this.close(1); this.ok = 1; clearTimeout(this.tm); this.pi = setInterval(() => { if (Date.now() - this.rx > 50000) return this.close(1); this.pk(0xC0, []); }, 20000); up(); } else if (t === 3) { const l = (p[0] << 8) + p[1]; this.on(dec.decode(p.subarray(2, 2 + l)), p.slice(2 + l)); } } }
   sub(t) { this.pk(0x82, [0, 1, ...this.st(t), 0]); }
-  pub(t, u8) { const a = this.st(t), o = new Uint8Array(a.length + u8.length); o.set(a); o.set(u8, a.length); this.pk(0x30, o); }
+  pub(t, u8, keep) { const a = this.st(t), o = new Uint8Array(a.length + u8.length); o.set(a); o.set(u8, a.length); this.pk(keep ? 0x31 : 0x30, o); }
   close(bad) { if (this.dead) return; this.dead = 1; clearTimeout(this.tm); clearInterval(this.pi); try { this.w.close(); } catch (e) {} if (bad) this.down(); }
 }
 const ICE = {iceServers: [{urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}, {urls: 'stun:stun.cloudflare.com:3478'}]};
-const O = window.Online = {can: () => !!(window.WebSocket && window.crypto && crypto.subtle), brokers: BR, relay: 0}; let L = [], key = null, nonce = '', dead0 = 0, lt = 0, gid = '', top = '', Q = [], P = new Map(), host = 0, cid = '', seq = Promise.resolve(), inq = Promise.resolve(), tk = 0, st = '', gen = 0, info = '';
+const O = window.Online = {can: () => !!(window.WebSocket && window.crypto && crypto.subtle), brokers: BR, Mq, relay: 0}; let L = [], key = null, nonce = '', dead0 = 0, lt = 0, gid = '', top = '', Q = [], P = new Map(), host = 0, cid = '', seq = Promise.resolve(), inq = Promise.resolve(), tk = 0, st = '', gen = 0, info = '';
 const push = (pid, s) => Q.push(pid + '\t' + s);
 const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, enc.encode(o))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); return u; }, open = async u => dec.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: u.subarray(0, 12)}, key, u.subarray(12)));
 /* 보낼 길: 상대가 말을 걸어온 중계 서버, 끊겼으면 살아 있는 아무 곳 */

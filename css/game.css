@@ -299,3 +299,8 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 /* 기술 창 윗줄: 한 줄에 담는다 */
 .trh1{gap:4px}.trh1 .btn{padding-left:3px!important;padding-right:3px!important;min-width:0!important;white-space:nowrap;font-size:12.5px}.trh1 b{white-space:nowrap}.trh1 .sp{min-width:0}
 @media(orientation:portrait) and (max-width:560px){.trh1 [data-a="auto"]{flex:1 0 100%}}
+/* 실행 기록 */
+#rns{padding:9px 11px}.rnh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rnh b{font:800 15px var(--T);color:var(--gl)}.rnh span{flex:1;font-size:12.5px;color:var(--dim)}.rnh em{font-style:normal;color:#8affc0;font-weight:800}
+.rnr{display:flex;align-items:center;gap:9px;width:100%;padding:7px 2px;text-align:left;border-top:1px solid #ffffff18;color:inherit;font:inherit}.rnr i{width:9px;height:9px;border-radius:50%;background:#665a66;flex:none}.rnr.on i{background:#5dffa0;box-shadow:0 0 6px #5dffa0}.rnr span{flex:1;min-width:0}.rnr small{color:var(--dim);font-size:12px}.rnr.on small:last-child{color:#a8ffd0}.rnr u{text-decoration:none;font-weight:800;color:#ffe6b0;white-space:nowrap}
+.rnd{padding:4px 8px 9px 20px;font-size:12.5px}.rnd p{margin:4px 0}.rnd div{display:flex;align-items:center;gap:7px;margin:3px 0}.rnd div span{width:38px;color:var(--dim)}.rnd s{height:8px;border-radius:4px;background:linear-gradient(90deg,#c88a2a,#ffd86a);min-width:3px}
+.rnt{flex:1;min-width:0}.rnt small{display:block;color:var(--dim);font-size:11.5px;line-height:1.35}.rnt+.seg{flex:none}@media(max-width:480px){.rnh span{order:3;flex:1 0 100%}.rnh b{flex:1}}

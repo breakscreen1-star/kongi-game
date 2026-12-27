@@ -1,9 +1,9 @@
-Kp2sgs5JPrKtM3qr6JnFbWhpsLF0smZdd08WuYMyuXz/V21RfTN3/qNG6VlJvU3MPd9HwRD2W94JPzY01IMO92qqkHnJZxEWg9cpEiizAJIudjd2IVKXq8woZRxXcX3jtdVaHigx2sFI6Xbt5Hi/4JSEwz0B+8t9ncrt+ij/MAIXcl5nXR5p7+1WFCp4HtwV97GH+rWynaw2FdRs1xxAscFkNWJsc3Mn/WnLXwP60X9pLLQwMhYcDQZ4cxjD2LxRSCU2cctBCCCajUb08OFA4PldG2QMmbLguYgtGRS1Qbokwk0HRCzyqlIRlhMVWL+dC4INjwdMP5xw5qPpt6NQgw==
-v=65
-name=1.21.2
-note=전직하면 기술 초기화, 전직한 직업에 맞는 추천, 기술 초기화 단추
+tKuo06CreAoxa2rVygRQ3DZeMdfbc+Qpe/aLn/zXX+3+8Px0ydVX/niOR0fk+exkI2BIvgvj6FOHvdd3QCKj+g6ADX30c4CPOOP6QGWMVpao/IYz6nlrvLvfMTFgZ4KBhToUbEsAfDUDZ/SmhIR29G9LXdwvFz26jD/6vWqq/pjYUCFH9W+d5Wv8DSlpH5q8exhJzoyfu9lXLKXOyJ2GstAdjL61cld7djZTFG4ui+ztnJ8W2QJm5NMaS4lA2hS4CAXsF1DuIZNQhrrPJLM/s2WnT47zzlJEor/KUtweHXNGhcAU3H1riJ2ANzxJXHz7ZCds17gFbWpYQiHvvAGJzA==
+v=66
+name=1.22.0
+note=실행한 사람, 온라인 상태, 플레이 시간 보기
 shell=28
-zip=www-65.zip
-sha=c0f3d3f7b48506d34e579c9e413c4e85d1cf5fc79fb6f631f91f3b4f76762076
+zip=www-66.zip
+sha=b9a87550e5291aa5bade97ce50610759c449f4b3a7a1f7ecad35359d2ac6ab16
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
