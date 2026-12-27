@@ -2,12 +2,12 @@
 (function () {
 'use strict';
 const G = Game, E = Eng, N = NET, o = Items.db.opt, H = .05; let ex = 0, act = 1, w = 0, wr = 0, ws = 0, sh = '';
-const F = UI.fast = {L: [1, 2, 3, 5, 10, 20, 30, 50], on: () => (o.spd || 1) > 1 && !o.spdOff && !N.on,
+const F = UI.fast = {L: [1, 2, 3, 5, 10, 20, 30, 50], /* 함께할 때는 방장이 고른 배속을 모두가 쓴다. 3배까지 */ on: () => N.cli ? (N.spd || 1) > 1 && !G.pv : (o.spd || 1) > 1 && !o.spdOff && !(N.on && G.pv),
   /* 지금 쓰는 배수. 마을에서는 다니기 쉽게 3배까지만 */
-  n: () => !F.on() ? 1 : G.mode === 'town' && !G.nav ? Math.min(3, o.spd) : o.spd, real: () => act};
+  n: () => !F.on() ? 1 : N.on ? Math.min(3, N.cli ? N.spd : o.spd) : G.mode === 'town' && !G.nav ? Math.min(3, o.spd) : o.spd, real: () => act};
 const el = document.createElement('button'); el.id = 'spd'; el.setAttribute('aria-label', '배속 켜고 끄기'); el.hidden = true; document.getElementById('acts').append(el);
-el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (N.on) return UI.toast('함께하기 중에는 모두 1배속이다'); o.spdOff = o.spdOff ? 0 : 1; Snd.play('ui'); Items.save(); show(); });
-const show = () => { const v = (o.spd || 1) > 1 && !N.on && G.mode !== 'title', n = F.n(), t = n > 1 ? `×${n}` : '×1', s = v ? t + (n > 1 && act < n * .85 ? `<i>실제 ×${act < 10 ? act.toFixed(1) : Math.round(act)}</i>` : '') : ''; if (s === sh) return; sh = s; el.hidden = !v; el.innerHTML = `<span>${s}</span>`; el.classList.toggle('on', n > 1); };
+el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (N.cli) return UI.toast('함께할 때 빠르기는 방장이 정한다'); o.spdOff = o.spdOff ? 0 : 1; Snd.play('ui'); Items.save(); show(); });
+const show = () => { const v = (N.cli ? N.spd > 1 : (o.spd || 1) > 1) && G.mode !== 'title', n = F.n(), t = n > 1 ? `×${n}` : '×1', s = v ? t + (n > 1 && act < n * .85 ? `<i>실제 ×${act < 10 ? act.toFixed(1) : Math.round(act)}</i>` : '') : ''; if (s === sh) return; sh = s; el.hidden = !v; el.innerHTML = `<span>${s}</span>`; el.classList.toggle('on', n > 1); };
 F.show = show;
 const s0 = UI.step; UI.step = (raw, real) => {
   const n = F.n(), dt = Math.min(.05, raw / 1000); let done = 0;

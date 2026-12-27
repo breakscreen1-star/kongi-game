@@ -1,9 +1,9 @@
-lWSb8nbaXAGjPn35VRxjIB+lQgzLwxndH+M7ThSbz/Y0ZaGkvWC+BAGpdB87daoHEJSmkJfNZ7o1EIV/6Ij/TPLlXtroK4GBQNGCu+lOrcpWmqBYi8SbAHm+EpG6xZTbGZMucQtYKeNml+u1Ob9BsvYgLL+ZDQj8JsJOagsCAs0HAxHEkU3gu4+IA/ilyFIRUBucgiQW9txMOJRnutfxd6GHC1HURv2dK6Sq4ZAhKQEMsuUwregFyQNMr3hS2eFS237/UobjwsCi7g4kTtsgF/TQ/KapC8VU/K9VXhbv7F/+uU4mRipmEKrXLtbzALR9msW5YgLYQqPW2yNE3GSSgg==
-v=54
-name=1.15.3
-note=함께하기 중에도 전직 시험을 볼 수 있다
+rcIcvCVSRGn/rbNfEG03mb+8H+D9AOoCYiR1AVaQJX2bZV5O2jWQY/N7374M3dFXF6NDRkfXSyMPxr4TB83V3NOKzP3juV9116tAB1b1qg5pY3TLRkIuckm6b7y2PZ/xB8nxTJv/3FgB7+dzXlBvC0acQcxPN8QsUhiAmvRvz12tztTtGvhmh9FVG3NCGIuEGqBX6Qm7vACgm4Pr9Qy+PAnRmol+ErnjXCQplUt6h9jOX1Ps1jGS90DIUBFDSnBw+z6UCZEPu4qESdWB+Ryin8xLJ/FjE50a6GnGp56KoQZ6H8Ok5AicMqH8msm73opVfe0Ojy0VndRXQdjmLX6/iw==
+v=55
+name=1.16.0
+note=함께하기: 누구나 길을 고르고, 깬 층이 모두에게 남는다. 보스전도 함께. 기술 설명과 효과를 맞췄다
 shell=28
-zip=www-54.zip
-sha=f5f24bf9aee4dd3685d5128d901ddb7faf86fbb0f15abec21bc7e71a00ef056b
+zip=www-55.zip
+sha=559d0fc4749ce148124f8282826182c72f0ff791632555be424e9cfe68b4c84f
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
