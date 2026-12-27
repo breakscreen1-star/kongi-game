@@ -1,9 +1,9 @@
-RfGIN4+cli/NSyihB1iK5LhO+ymALnJE4+8CMMvon1MH8vwh3XDAtt4/MLNAx+Ls7lHJC11+iqSvJYi7Ib63KM6opWzrCW6/hyJ16RLeb+ANdV7YhxkZQUFsuoJB6RfzmEw6Wi7OrKEW4RO1p2QR8fga1P0eHAGUhoSXufHoi+pwHiWHYm32tOGXRS/lJr5SgFstj1NPUqSvledL3TMqgFQUJl8aiydHaJqpeE3hwGvWByZFAPtGA8QmmAgnFAQusOBMpyMzYksLs1qRJbC4uTQFaj9FR771eylUg1KfTmxxb9Hjr7nOJ+uxzKb6ZaMQ/zRkku7+O5KHmn8Nh0RZ2w==
-v=52
-name=1.15.1
-note=발열 줄이기, 마을 기술 단추와 기술 창 고침
+xfoM2Nf3lUbQNw1JZTKUElvb/kHRWHeEeSbmAFwvGdMPUc2UUmnChGWb8PRw213mUTN65BGCchfqzRSEAko2ZgVyyVWbZXthPz+rXI2UZQEtLtXxpV+lWO2vVfqwdH6GEioWObGtgEEa0ygRiOzSes3s/TUL/MXEFAkkkvHr+PPh6i7BMNebfayKLmtSWUu5Pg+Rounnv0/CZ4hXsGbenb7aQ78m67XYavoMDfPPWGeJs2vqDXU/jeFN/fw22CBuxIVLtNIs0fOOxreMUqUwkslM2X+nRwkpbC0c7rPwuAekPMSp725mko3HgYSVsXQV9EnRSbU/sC+Azw5cbHdwrQ==
+v=53
+name=1.15.2
+note=발열 더 줄이기: 계산량, 배속, 온도 감지
 shell=28
-zip=www-52.zip
-sha=9cb411b40dde40f986ef36cd3649c21de603cd4984d05fe0f1e4c6c73ef15edc
+zip=www-53.zip
+sha=de38060b6b5b9efdc23053175d13813451b314db5a47f9c36f6ef286415a9bbf
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

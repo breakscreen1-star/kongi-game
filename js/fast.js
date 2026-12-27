@@ -12,7 +12,7 @@ F.show = show;
 const s0 = UI.step; UI.step = (raw, real) => {
   const n = F.n(), dt = Math.min(.05, raw / 1000); let done = 0;
   if (n > 1 && !G.pause && G.ch && G.H && !G.H.dead && !E.lost && G.mode !== 'title') {
-    ex = Math.min(ex + dt * (n - 1), .05 * n); const t0 = performance.now(), lim = n >= 30 ? 45 : n >= 10 ? 30 : 20, m = G.mode, ch = G.ch, sk = E.skip, q = G.inp && G.inp.atk; E.skip = 1; E.mute = 1; /* 그리기는 건너뛰고 계산만 한다 */
+    ex = Math.min(ex + dt * (n - 1), .05 * n); const t0 = performance.now(), lim = UI.eco() || UI.hot() > 1 ? n >= 30 ? 16 : 12 : UI.hot() ? 20 : n >= 30 ? 45 : n >= 10 ? 30 : 20, /* 손을 떼고 있거나 뜨거우면 쉬는 틈을 둔다 */ m = G.mode, ch = G.ch, sk = E.skip, q = G.inp && G.inp.atk; E.skip = 1; E.mute = 1; /* 그리기는 건너뛰고 계산만 한다 */
     try { while (ex > .004) { const h = Math.min(H, ex); G.update(h); if (G.pause || G.mode !== m || G.ch !== ch) { ex = 0; break; } G.draw(h); E.render(h, G.H.x, G.H.z); ex -= h; done += h; if (G.H.dead) { ex = 0; break; } if (performance.now() - t0 > lim) { ex = 0; break; } } } finally { E.skip = sk; E.mute = 0; }
     ws += done + dt; wr += (real || raw) / 1000; w += raw; if (w > 700) { act = Math.max(1, ws / Math.max(.01, wr)); w = wr = ws = 0; }
   } else { ex = 0; act = 1; w = wr = ws = 0; }
