@@ -1,4 +1,4 @@
-/* 귀환권: 던전에서 마을로 돌아오고, 마을에 열린 푸른 문으로 그 층에 다시 간다. 물약 옆 단추로 쓴다 */
+/* 귀환권: 던전에서 마을로 돌아오고, 마을에 열린 푸른 문으로 그 층에 다시 간다. 주머니 단추에서 쓴다 */
 (function () {
 'use strict';
 const G = Game, E = Eng, W = World, D = Data, F = Fx, It = Items, N = NET, K = G.K, {act, later, zone} = K, S = k => Snd.play(k), Q = E.quad, CE = E.CELL, $ = i => document.getElementById(i), TC = 1.6;
