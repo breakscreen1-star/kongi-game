@@ -84,7 +84,7 @@ G.palBrain = (a, dt, {swing, basic, path, top}) => { const H = G.H, town = G.mod
   if (d > R + .25 || !see) { if (tough && see && d < 7) { const q = f.rd + R; return go(f.x + cos(a.dir) * q, f.z + sin(a.dir) * q, 1.3, .3, face); } return go(f.x, f.z, 1.3, .2, face); }
   a.ot = (a.ot || 0) - dt; if (a.ot <= 0) { a.ot = .6 + r() * .8; a.orb = r() < .5 ? -1 : 1; } const s = tough && Math.abs(dd) > .3 ? Math.sign(dd) * 4 : a.orb * 2.4, b = d < R * .6 ? -1.6 : 0; return [cos(y) * s + sin(y) * b, -sin(y) * s + cos(y) * b, y]; };
 /* ── 머리 위 막대와 기운 ── */
-G.palDraw = (a, dt) => { const k = E.C(a.pk), Q = E.quad, C = E.CELL; Q(C.glow, a.x, .04, a.z, 1.7, 1.7, 0, 1, k[0], k[1], k[2], .16, 1); if (a.sh > 0) Q(C.bub, a.x, 1, a.z, 2.4, 2.4, 0, 0, k[0], k[1], k[2], .35, 1); if (!(a.down > 0) && E.heat < .5 && D.job(a.ch).t > 1 && a.n < 2) { a.buff = null; G.aura(a, D.job(a.ch), {}, D.jobC(a.ch)); }
+G.palDraw = (a, dt) => { const k = E.C(a.pk), Q = E.quad, C = E.CELL; Q(C.glow, a.x, .04, a.z, 1.7, 1.7, 0, 1, k[0], k[1], k[2], .16, 1); if (a.sh > 0) Q(C.bub, a.x, 1, a.z, 2.4, 2.4, 0, 0, k[0], k[1], k[2], .35, 1); if (!(a.down > 0) && E.heat < .5 && D.job(a.ch).t > 1 && a.n < 2 && !(a.ch.cs && G.mode === 'town')) { a.buff = null; G.aura(a, D.job(a.ch), {}, D.jobC(a.ch)); }
   if (a.hp < a.st.hp && !(a.down > 0) && G.mode === 'dun') { const q = a.hp / a.st.hp; Q(C.solid, a.x, 2.35, a.z, 1.1, .17, 0, 3, .03, .01, .03, .8, 0); Q(C.solid, a.x, 2.35, a.z, q, .1, 0, 3, k[0] * .8, k[1] * .8, k[2] * .8, 1, 0, -(1 - q) / 2, 0); } };
 /* 맞는 피해: 지금 모험가가 맞는 셈을 따르고 한 번에 많아도 생명력의 22%까지 */
 G.palHurt = (a, v) => Math.max(1, Math.round(Math.min(a.st.hp * .22, v * .5 * (.88 + r() * .24) * (1 - a.st.red(G.lv)) * (1 - a.st.dr / 100))));

@@ -1,9 +1,9 @@
-b+S6U6kTVB1Iei1D0WzH6s9QfAyok/pciy1n9F97at3X+VkpYCTzrIMpOmNGmTH0SRL4kWO4pYmRsNHZ0PYbEDTeeOMPhi/jnoLfBgJCOeXcciGJZMbFvW5eUTo4gxYfOICEwwhe01D6dfQELaQihgcdCnadB6WuyI/rL/Qw75//rNWQHIOQ+lx6L/oNWq/cbenlfLdRTDSNo+khmU6gnIb1V0wPQcOFTI6a0Wtvd/kRe83CUZ3+PTUiBTH5l61vnl8ZcYgyzVEkowHxUDoNHnoqekUm6hT1lN0m+8AzSZp5W70gUrnQ4XNadt/GQ6zW1a75Sn4LoFFsW1TXA3piHw==
-v=58
-name=1.18.0
-note=원정대가 흩어져 스스로 싸우고, 원정대 힘만큼 적도 강해진다
+mlhbUHz+uZKA6wKwuxWPRmfHIgE3Qkk6F6AJ3VmS3DnUoX2E+yF8+E7eHDFfkWWSwj2P7V53AOOH1E1PGcmDaCMkz6SOzYL2e+HVhcLsecotkFiPuDw5YQd8nkPsxjG4TPPc/X6QMtPXf/rr3CVib9xxrgpcuCDM8AhgjLn90apcl4xeuKW7NVGyDwks8wlSs2A+fjsrXKLrSWs4WEcCp5odh5eZyPHhT0pWVETJrt8dP4PbS6aMOLGT/IMYBTjf77/LGmUgUhbUbyRpA9SwXpZ4XY53+O3QUxA3HmBnYne5TPr97jbPGtF0zq00AQcbsU51xJFN3iAC56or5ROIaw==
+v=59
+name=1.19.0
+note=코스튬 상인 리본: 명절마다 새 옷 11벌. 첫 벌은 선물
 shell=28
-zip=www-58.zip
-sha=25b91830d9b1a48299f7b8a2c77b27ee3cd0599350ff6f72a0d94dfda6ca26a5
+zip=www-59.zip
+sha=c7748640da4435034ca59e23652d9f887a44e59ef304da4db7db477137ef1d56
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

@@ -261,3 +261,9 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 
 /* 원정대 */
 .pals button::after{content:none!important}.pals button{min-height:84px}.pals canvas{width:62px;height:62px;padding:0;overflow:hidden}.pals .on{box-shadow:0 0 0 1px #000,0 0 0 3px var(--gold),0 0 12px #ffb04a88}.pals span{min-width:0;flex:1}.pals small{display:block}
+
+/* 코스튬 */
+.csv{width:216px;flex:none;padding:9px 10px;text-align:center;align-items:center;display:flex;flex-direction:column;gap:4px;overflow-y:auto}.csv canvas{width:176px;height:200px;flex:none;touch-action:none;border-radius:8px;background:radial-gradient(ellipse at 50% 88%,#6a4470,#160f1e 68%)}.csv h3{font-size:18px;line-height:1.2;margin:2px 0 0}.csv small{color:var(--dim)}.csv p{font-size:12.5px;margin:2px 0 4px;line-height:1.45}.csv .btn{width:100%;flex:none}
+.csg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.csg button{position:relative;padding:5px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.csg canvas{width:75px;height:88px;border-radius:8px;background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--c) 45%,#2a1c30),#1a1220 72%)}.csg b{font-size:12.5px;line-height:1.2}.csg small{font-size:11px;color:var(--dim)}.csg .on{box-shadow:0 0 0 1px #000,0 0 0 3px var(--gold),0 0 12px #ffb04a88}.csg em{position:absolute;right:5px;top:5px;font-style:normal;font-size:10.5px;font-weight:800;color:#2a1208;background:#ffd86a;border-radius:7px;padding:1px 6px}
+@media(orientation:portrait){.csv{width:auto;display:grid;grid-template-columns:132px 1fr;column-gap:10px;text-align:left;align-items:start;overflow:visible}.csv canvas{grid-row:1/7;width:132px;height:158px}}
+@media(max-height:400px) and (orientation:landscape){.csv canvas{height:138px;width:150px}}
