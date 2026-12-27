@@ -283,3 +283,9 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 #use{bottom:calc(76px*var(--us) + var(--sb))}
 @media(orientation:portrait){#orbs{bottom:calc(196px*var(--us) + var(--sb))}#use{bottom:calc(272px*var(--us) + var(--sb))}#acts #form{right:184px;bottom:141px}#acts #spd{right:183px;bottom:8px}.mxi{flex-wrap:wrap;gap:6px 10px}.mxz{bottom:calc(112px + var(--sb))}}
 @media (max-height:335px) and (orientation:landscape){#orbs,#use{left:46%}}
+
+/* 거래 */
+.trt{font:800 15px var(--T);color:var(--gl);margin:4px 2px 7px}.trh{width:200px;flex:none;padding:11px 12px}.trw{padding:6px 9px;margin-bottom:6px;transition:box-shadow .2s}.trw.on{box-shadow:0 0 0 2px #8affc0}.trw .th{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.trw .th b{font:800 13.5px var(--T);color:var(--gl)}.trw .th em{font:700 11.5px var(--T);color:var(--dim)}.trw.on .th em{color:#8affc0}.trw .th i{font:700 12.5px sans-serif;color:#ffe6b0}.trw .sp{flex:1}.trw .tc{display:flex;gap:3px;overflow-x:auto;min-height:48px;align-items:center;touch-action:pan-x}.trw .tc .it{flex:none;width:44px;height:44px}.trb .btn{flex:1}.trb{position:sticky;top:0;z-index:3}#tgi{width:100%;padding:10px;border-radius:8px;border:1.5px solid #a8803c;background:#0c0711;color:#fff;font:700 17px sans-serif;text-align:center}
+.rl .card .btn{margin-left:8px}@media(orientation:portrait){.trh{display:none}}
+@media(orientation:landscape){.trs{display:flex;gap:6px}.trs .trw{flex:1;min-width:0}.trw .th b{flex-basis:auto}.trw .th .btn{min-height:30px;padding:0 9px;font-size:12px}.trb .btn{min-height:34px}.trb{margin-bottom:5px}.trh{width:184px}}
+@media(orientation:landscape){.trs .th .sp{flex:1 0 100%;height:0}}

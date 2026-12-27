@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const D = Data, r = Math.random, ri = (a, b) => a + Math.floor(r() * (b - a + 1)), pick = a => a[Math.floor(r() * a.length)];
-const It = window.Items = {}; let uid = Date.now() % 1e9;
+const It = window.Items = {}; let uid = Date.now() % 1e9; It.nid = () => ++uid;
 const isRing = s => s === 'r1' || s === 'r2'; It.slotOf = t => t === 'rg' ? ['r1', 'r2'] : [t];
 const AB = {ar: [10, 4], hd: [6, 2.4], gl: [4, 1.8], bt: [4, 1.8]}, RM = [1, 1.1, 1.2, 1.36, 1.32, 1.36, 1.36, 1.36], IP = ['am', 'rg'];
 const roll = (k, lv) => { const a = D.AF[k], v = (a[1] + r() * (a[2] - a[1]) + a[3] * lv) * (.9 + r() * .2); return a[5] === '%' ? Math.round(v * 10) / 10 : k === 'mreg' ? Math.round(v * 10) / 10 : Math.max(1, Math.round(v)); };
