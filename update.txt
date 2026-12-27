@@ -1,9 +1,9 @@
-nLxkakfri64PaGzPfZLSLcTtu48coaK0/SeOIJfjXh/4RhXuxn8/CfkMqKzLX0C+qkyRi8A1JjKgM3/peUXqP/8Tc0GJCgH92YzaTgJk8+5stb5Wu0KMt7Qb4cu1hrOe5BwIiVrAVjzBpYYKr/V9EAlxUv7GnJVx1PFCAMoH6lWG/+CJDaJpg3BUf/gb0BMhYfcwIM2k92Ypt8NUB0Z+f9Jwb3pInRBUSM73YGWlcF9u2Z92uL+ap7/ZRB524Zw5+2TCG/Tc7MKL9DbkuaOk9NDRw5atIXLwpceUf0XNDIiDULZIydGgOGGcuClwlimLjRk8PySTTWr/Q5BXm8s3Yw==
-v=48
-name=1.14.0
-note=끝없는 보스전: 보스만 나오는 무한 도전. 능력치 숫자 줄바꿈 수정
+1PFRBhsHYKLS2WbyjIMMEGG9fiDu/Qj13FWOLcyHzTUbEvBjccwHc6ecxzYYy2X85h0sUkuTWDYt8ZF276Kqyt9VlckDSiQIfkqLfgHoFwySP5M5k+TIC86I9FH5Zbu2Vg6u+6q22JniwWGzKxn2GXaJT20wWJwAjpRRqYwgAl9pJrLsBA0zJjVmhAKGND17mN/ANwW6YRB/MYqEtI8bx41dUon+YQ0IE5Ge+L+LYSkCJjhYOzb66KTnK2kpJAgR8/UoAa/SQY/9AsOn6IH+aBGmy4C8k0SEB0dIQ7NWc/ixNkT1/abGy7NorWhVapJyrpnV4HkchExtwInQdaBfeA==
+v=49
+name=1.14.1
+note=보스전이 콩이와 함께 강해진다. 환생이 많아도 싸움이 성립한다
 shell=28
-zip=www-48.zip
-sha=3c58271bda848eae64ca33383bad71f28f7fef388c1f35a7942e14a8464c5ef0
+zip=www-49.zip
+sha=ef1ee5c2ae1ee9456ea663d7410dae9302a3c0eee0a62b3a52ff348ce3cd45bd
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
