@@ -289,3 +289,10 @@ body:has(#title:not([hidden])) #ulc{z-index:33}body:has(#title:not([hidden])) #u
 .rl .card .btn{margin-left:8px}@media(orientation:portrait){.trh{display:none}}
 @media(orientation:landscape){.trs{display:flex;gap:6px}.trs .trw{flex:1;min-width:0}.trw .th b{flex-basis:auto}.trw .th .btn{min-height:30px;padding:0 9px;font-size:12px}.trb .btn{min-height:34px}.trb{margin-bottom:5px}.trh{width:184px}}
 @media(orientation:landscape){.trs .th .sp{flex:1 0 100%;height:0}}
+
+/* 경험치 막대: 이름과 전투력 바로 아래. 세로 화면은 이름 옆이 좁아 얼굴 밑에 둔다 */
+#pw{display:block}#pw em{font-style:normal}#tl #xp{width:114px;height:13px;margin:4px 0 3px;border-radius:7px;background:linear-gradient(#0a0610,#22152a);box-shadow:0 0 0 1px #000,0 0 0 2px var(--gd),0 2px 5px #000a}
+#tl #xp i{border-radius:7px;background:linear-gradient(#fff3b8,#f0b63c 45%,#b86a14)}#tl #xp i::after{content:"";position:absolute;left:0;right:0;top:2px;height:3px;border-radius:2px;background:#fff8}
+#tl #xp span{font:800 9.5px/13px var(--T);color:#fff;text-align:center;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
+#mid{padding-bottom:9px}
+@media(orientation:portrait) and (max-width:560px){#pw em{display:none}#nm{font-size:14px;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tl #xp{position:absolute;left:1px;top:79px;width:114px;margin:0}#tl #mates{margin-top:30px}#tl #mates:empty{margin:22px 0 0}}
