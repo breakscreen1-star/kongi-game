@@ -1,9 +1,9 @@
-f39o90JnWVRSsGO5zNlgQsjGMgv39qlKbXD3QNsQf+xDZHZObKi5B+Maa8rw8TsnXpNw4eQbNyYDBTV0VRcpa3WLFPr8ApDdE2et4QpUqO9R8Fq/WS5lzTn1bu/1YVHQZYUYNw+COLo/1NbOMpjoAnxKNvxyBYJHtwa+/b+ebRD3l0VLoKHF33dhm1HQh5UHt8l9Z+T0xVjNf38KovPHAImBINnbDEB/AOHNKAsjuHc0OCAH8G7DYL+1sc3QmUh3sn0fJH7YRnREJ2oFfoXG9eQz2D30dKtvFrBPAzCUrLH/iQRFF+D6cjSC9PwUMBGB7EXHp0OsMGe746eFbbE/hQ==
+tsozPFOaU6sdeLjIzaW+m4/cqdAjXC31Ujqa6Eq3lGlUIQcJLiMiB5fR9CWMc9Mz9d2hfFeiNLywG0KN8FnAeTIASmiTmo8kayzeABFjgF3PJUSxrDr5EgfWQM87/hQtzTD7LjNzrac68obJpNK4mKPVuCCABp3TlKlhLsJvp/le2+y2EXTuZB8JHmokdYbBYBF6QBdL4V3DqwGNNN/GaGGwDW18SYuxow1FnI46o7rtxDZEmQZhYXfVMqlzgXQRHdxHgWiMndhbGbskVj8asIjE4eQwOH3a2Oq/iiFGuRyozL7Kinyao3k0y9ZGnbDEifZiNtFj2RSPhjAS1sSqvw==
 app=kr.kongi.cheonha
-v=13
-name=1.0.13
-note=이웃한 여러 성이 한 전투로 함께 공격하고, 총병력으로 승패가 갈립니다. 기술은 1,000단계까지 오릅니다
+v=14
+name=1.0.14
+note=착착 내정이 후방 병사를 다른 나라와 맞닿은 성으로 보냅니다
 shell=11
-zip=www-13.zip
-sha=fa6e304850ab189159949d3501a5eb8a1b35cbbb380960c8337050a1ef2f8c0f
-size=102151
+zip=www-14.zip
+sha=24d97a86dfb535a6dbe08f21b0c21f2961e0c13fda881e843739800ec9113812
+size=103312
