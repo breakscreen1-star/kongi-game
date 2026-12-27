@@ -1,0 +1,7 @@
+2kJRkrvZDwWEEuUDD7TYq1PSfph/fpw44ap42HtGGtUmtu5iEJhRycql6rr7h0n/XnFQhQpnLKQwlsnH9/4rE9TCYnnZAkUelx71TS1jeE/TLI/kt6jlyE+vTk0JAdeloopTlgu8PzkpAwBGg1fiEuZXbMUvkswaW5GRbEaMm+gwzWvJqA9G6MLVb/PkryCXYPJU8syIwQn17CVOhbl7ayzfCunx5nKlu5ruvj4RE8CReES10rsPw9i5Y05+qZfuCCKgDCSf1uewoEyISAkDUPQ6OWsYxwG8aGXdpwyQy5vuegOyIDy6Ln5ctzh9v9gpQ+1sjFJqGTuZz869R+A5Tw==
+v=1000056
+name=1.16.1
+note=발열을 줄이는 기능(화면 60Hz, 온도 감지)이 들어간 앱이다.
+shell=56
+apk=kongi-56.apk
+apksha=459b287c5ec237e52e5c674617781c87c330461f250ac9fff95f1f3f470fee96
