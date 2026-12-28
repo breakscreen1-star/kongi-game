@@ -56,7 +56,7 @@ D.KEY = {
   ni: [['reaper', '죽음의 그림자', '치명타 피해 +80%, 치명타 +12%. 생명력이 30% 아래인 적은 피해를 두 배로 받는다.', {cdmg: 80, crit: 12}], ['plagued', '역병의 주인', '기술 피해 +45%. 쓰러진 적에게서 독이 터져 주변을 중독시킨다.', {area: 45}], ['legion', '천 개의 그림자', '모든 피해 +20%, 재사용 시간 -20%. 분신이 둘 더 나오고 위력이 1.5배가 된다.', {dmgP: 20, cdr: 20}]]
 };
 D.pathOf = (ch, i) => { let n = 0; for (const k in ch.sk) if (D.SK[k] && D.SK[k].p === i) n += ch.sk[k]; D.PA[ch.c].forEach((p, j) => { if (Math.floor(j / 3) === i) n += ch.pa[p[0]] || 0; }); return n; };
-D.main = ch => { let b = -1, n = 0; for (let i = 0; i < 3; i++) { const v = D.pathOf(ch, i); if (v > n) { n = v; b = i; } } return n < 5 ? -1 : b; };
+D.main = ch => { if (ch.job && ch.job.t) return ch.job.p; let b = -1, n = 0; for (let i = 0; i < 3; i++) { const v = D.pathOf(ch, i); if (v > n) { n = v; b = i; } } return n < 5 ? -1 : b; };
 /* ── 환생: 별의 힘 ── */
 /* 환생은 끝이 없다. 곱으로 불어나면 균형이 깨지는 것(경험치·금화·발견)은 서서히 차오르게 하고, 피해·생명력·방어력은 끝없이 오른다. 적은 G.power가 그만큼 따라 세진다 */
 D.soft = (n, one, max) => max * n / (n + max / one - 1 || 1);
@@ -64,10 +64,15 @@ D.need50 = reb => Math.min(90, 50 + Math.floor((reb || 0) / 2)); D.REB = 50; D.s
 D.STAR = [['claw', '별의 발톱', n => `모든 피해 +${n * 6}%`, 'p_fist', n => ({dmgP: n * 6})], ['life', '별의 심장', n => `최대 생명력 +${n * 6}%`, 'p_heart', n => ({hpP: n * 6})], ['fur', '별의 털가죽', n => `방어력 +${n * 10}%`, 'p_shield', n => ({armP: n * 10})], ['eye', '별의 눈', n => `치명타 피해 +${n * 10}%`, 'p_eye', n => ({cdmg: n * 10})], ['luck', '별의 행운', n => `좋은 장비 발견 +${Math.round(D.soft(n, 15, 300))}%`, 'orb1', n => ({mf: D.soft(n, 15, 300)})], ['gold', '별의 금고', n => `금화 획득 +${Math.round(D.soft(n, 25, 500))}%`, 'orb0', n => ({gf: D.soft(n, 25, 500)})], ['wise', '별의 지혜', n => `경험치 +${Math.round(D.soft(n, 20, 250))}%`, 'm_skill', () => ({})], ['mem', '별의 기억', n => `환생할 때 기술 점수 +${n * 2}`, 'light', () => ({})], ['bond', '별의 인연', n => `용병의 피해와 생명력 +${n * 8}%`, 'm_net', () => ({})]];
 /* 환생할수록 기술 등급의 끝도 올라간다 */
 D.skMax = ch => 15 + Math.floor((ch.reb || 0) / 3);
-/* ── 기술 점수 ── 3차 전직(45레벨)에 이르면 그 계열을 남김없이 채운다.
-   한 계열에 드는 점수: 기술 7개 × 15등급 + 단련 3개 × 10등급 = 135(처음 아는 기술이 다른 계열이면 그 1점은 보탬이 안 된다). 45레벨까지 44번 오르므로 한 번에 3점(132)에 전직 레벨(10, 25, 45)의 1점씩을 더해 꼭 135다.
-   45레벨 뒤로는 1점씩 받아 다른 계열에 쓴다(99레벨 189점). 환생은 한 번에 2점이되, 세 번마다 7개의 최고 등급이 하나씩 오르는 만큼은 채워 준다 */
-D.spLv = l => l < 2 ? 0 : l <= 45 ? 3 + (l === 10 || l === 25 || l === 45 ? 1 : 0) : 1; D.spTo = l => { l = Math.max(1, Math.min(99, l)); return Math.min(l - 1, 44) * 3 + Math.max(0, l - 45) + (l >= 10 ? 1 : 0) + (l >= 25 ? 1 : 0) + (l >= 45 ? 1 : 0); }; D.spReb = r => Math.max(r * 2, 7 * Math.floor(r / 3));
+/* ── 기술 트리 열기 ── 전직할 때마다 하나씩: 전직 전에는 고른 하나(job.w), 1차 주 계열(job.p), 2차에 고른 둘째(job.q), 3차면 셋 다.
+   이름, 전직 특성, 계열 위력 보너스는 주 계열만 */
+D.trees = ch => { const j = ch.job || {p: -1, t: 0}, f = D.SK[D.SK0[ch.c]].p; if (!j.t) return [j.w >= 0 ? j.w : f]; if (j.t > 2) return [j.p, ...[0, 1, 2].filter(i => i !== j.p)]; return j.t < 2 ? [j.p] : [j.p, j.q >= 0 && j.q !== j.p ? j.q : (j.p + 1) % 3]; };
+/* ── 기술 점수 ── 99레벨에 세 트리를 남김없이 채운다. 한 트리 135점(기술 7개 × 15등급 + 단련 3개 × 10등급), 셋이면 405점. 처음 아는 기술 1점을 빼면 404점이고,
+   98번 오르며 4점씩(392) 받고 전직 레벨(10, 25, 45)에 4점씩(12) 더 받아 꼭 맞는다. 45레벨에는 188점이라 주 계열은 3차 전직 때 다 찬다.
+   환생은 한 번에 2점이되, 세 번마다 21개의 최고 등급이 하나씩 오르는 만큼은 채워 준다 */
+D.spLv = l => l < 2 ? 0 : 4 + (D.JLV.includes(l) ? 4 : 0); D.spTo = l => { l = Math.max(1, Math.min(99, l)); return (l - 1) * 4 + D.JLV.filter(q => l >= q).length * 4; }; D.spReb = r => Math.max(r * 2, 21 * Math.floor(r / 3));
+/* 1.31까지 받던 점수(저장 옮기기에만 쓴다) */
+D.sp31 = (l, r) => { l = Math.max(1, Math.min(99, l)); return Math.min(l - 1, 44) * 3 + Math.max(0, l - 45) + D.JLV.filter(q => l >= q).length + Math.max(r * 2, 7 * Math.floor(r / 3)); };
 /* 한 계열에 n점을 쓴 모험가의 기술 세기(센 기술 다섯의 평균 배율, 계열 점수로 오르는 위력). 점수가 늘어난 몫을 적이 90% 따라오게 하는 데 쓴다 */
 const GS = [[0, 1], [9, 1.07], [15, 1.15], [24, 1.29], [34, 1.53], [44, 1.65], [59, 1.94], [74, 2.23], [98, 2.48], [135, 2.82]]; D.skS = n => { if (n >= 135) return 1 + ((n - 30) / 7 - 1) * .13; const i = GS.findIndex(q => q[0] > n), a = GS[i - 1], b = GS[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); };
 D.skP = ch => { const r = ch.reb || 0, m = ((ch.sg || {}).mem || 0) * 2, full = 135 + 7 * Math.floor(r / 3), a = Math.min(full, ch.lv - 1 + r * 2 + m), b = Math.max(a, Math.min(full, D.pathOf(ch, D.pathMain(ch)))); return [D.skS(b) / D.skS(a), (1 + b * .01) / (1 + a * .01)]; };
