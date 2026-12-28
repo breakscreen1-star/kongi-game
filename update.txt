@@ -1,9 +1,9 @@
-PHMn6osWS9QOjvJa9UsKGN75OFLWvCqZnbn7cEmL7gnteiYTOZ8YiCxTT1hTbSjkMKD+PasHJufkyo/g+9PjH21p9TztWWqKK//f87AYPV2nyrfPkluwfS5FWIcpoc5nfUs4pOiIfU07u4XpPFFmr+HCmH/ukczHBiqBN97HnsUZwBqEdBZd+LHExTiVOm0jqX7rA6cBRrzfXDnUHnApAcc7CM+Nqtl6PZmB+TklZdnV/5oRNC7+eXtnw0p3jK3ZM8iNCjqLYCwuFU4CxHvy+xMOE1NeAyI569XgpQ3Us95a00o+2I+0SR0ECpg6rMIeI8WX9VyxCH06TWfv9bTEKg==
-v=76
-name=1.28.0
-note=던전이 밝아지고 보통 화질이 더 선명해졌다냥
+ebC0eC346gDBQ+V6DbqTSsVQyStnbR1vMPOxoNnDJdU4fpSO0geCQEmAcBod08DsQxxovlZYyiX8ld2bf5qieexKdJhKz3TQmQABwQbtTTUYL1L0/6GCWbzEkeY91O10Dg3PIvIFxtPfLMIxgexLKcMdNY1yfmdUM5t3o4mXPiH6FS/xAKIMiCgSHJAvEmcfm4iHmgXbu4wEJ9oMeZ+tCnkR7XKIl7xuu8kCuaVva/EprGwvj0jNXhEZvLvJNGeXFuJyYK0+JE/MrfSUX1TfcJhQyqCZ+EvkqTYiPkBT38Etg5jwVze7Mv36TtcOVzACpiZhdvrA3azUJcxN5EskYQ==
+v=77
+name=1.29.0
+note=새 직업 검도인! 진짜 검도 기술과 진검 궁극기 대도의 본, 열 명까지 함께
 shell=28
-zip=www-76.zip
-sha=29e0d09d12c4a9502d3b9eb294837edf262b9396504a578a0304e39729fa46f9
+zip=www-77.zip
+sha=fbd121d454aa3a1f69129ca6a0c6da24390e96fb96c9dce7a03575fb902d8c7c
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

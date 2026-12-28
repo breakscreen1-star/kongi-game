@@ -5,12 +5,12 @@
 const G = Game, E = Eng, W = World, D = Data, F = Fx, It = Items, N = NET, K = G.K, {hit, nearFoes, alive, later, shot, dst, yawTo, ang} = K, r = Math.random, S = k => Snd.play(k), sin = Math.sin, cos = Math.cos, hyp = Math.hypot;
 /* 한 명(전투력 비율 1)마다 H 적 생명력, A 적 공격, C 몰려오는 수, R 경험치와 금화, F 좋은 장비 확률, W 함께할 때 용병 몇 명 몫인가, X 나눠 받는 경험치 */
 const P = D.PAL = {H: .36, A: .07, C: .08, R: .05, F: 6, W: 2.6, X: .4, M: 4.2};
-const CO = [8, 8, 4, 2, 2, 1, 1, 1, 1], CLK = {kn: '#ffb45a', ma: '#7ab8ff', ni: '#b48aff', ne: '#7af0c0', bo: '#d8f08a', mo: '#ff8a4a', mm: '#ff8aa8', hm: '#e8b06a', hs: '#ff8ac0'};
+const CO = [8, 8, 4, 2, 2, 1, 1, 1, 1, 1], CLK = {kn: '#ffb45a', ma: '#7ab8ff', ni: '#b48aff', ne: '#7af0c0', bo: '#d8f08a', mo: '#ff8a4a', mm: '#ff8aa8', hm: '#e8b06a', hs: '#ff8ac0', kd: '#8ab4ff'};
 const SAY = ['같이 가자!', '맡겨 둬!', '내가 갈게!', '간다!', '이쪽은 걱정 마!', '우리가 왔다!'], pick = a => a[Math.floor(r() * a.length)];
 G.bod = a => a.merc || a.pal; G.palId = c => `pal:${c.c}:${It.heroLook(c)}`;
 /* 데려갈 수 있는 모험가 / 지금 데려가는 모험가 */
 const rest = () => It.db.ch.map((c, i) => c && c !== G.ch && i !== It.db.cur ? i : -1).filter(i => i >= 0);
-G.palRest = rest; G.palMax = () => N.on ? CO[Math.min(8, Math.max(0, N.n - 1))] : It.SN - 1;
+G.palRest = rest; G.palMax = () => N.on ? CO[Math.min(CO.length - 1, Math.max(0, N.n - 1))] : It.SN - 1;
 G.pals = () => { const c = G.ch, L = c && c.pal || []; return rest().filter(i => L.includes(i)).slice(0, G.palMax()); };
 /* 모델은 한 번에 하나씩 만든다. 아직 없는 사람은 만들어지는 대로 달려온다 */
 G.palIds = () => G.pals().map(i => G.palId(It.db.ch[i])).filter(id => Mdl.cache.has(id));
@@ -20,7 +20,7 @@ setInterval(() => { if (todo) make(); }, 220);
 const QV = new Map(); G.palSum = () => { let s = 0; for (const i of G.pals()) { const c = It.db.ch[i]; if (!QV.has(c)) stat(c); s += QV.get(c) || 1; } return s; };
 const stat = c => { const s = G.S; let p = 1; try { p = It.calc(c).pow; } catch (e) {} const q = Math.max(.65, Math.min(1.6, Math.pow(Math.max(1, p) / Math.max(1, s.pow), .2))); QV.set(c, q); return {q, hp: Math.round(s.hp * Math.min(1.2, q) * .9), dodge: s.dodge, dr: s.dr, red: s.red, aspd: 0}; };
 /* 자리 채우기. 이미 있는 사람은 그대로 둔다 */
-const sync = () => { const old = G.ally.filter(a => a.pal); G.ally = G.ally.filter(a => !a.pal); if (!G.ch || !G.H || G.pv || G.trial) return; const H = G.H; todo = 0; G.pals().forEach((i, n) => { const c = It.db.ch[i]; if (!Mdl.cache.has(G.palId(c))) { todo = 1; return; } const o = old.find(a => a.ch === c), far = D.far(c.c), st = stat(c), e = n * 6.283 / 8 + .4, s = o ? [o.x, o.z] : W.snap(H.x + cos(e) * 1.7, H.z + sin(e) * 1.7), id = G.palId(c);
+const sync = () => { const old = G.ally.filter(a => a.pal); G.ally = G.ally.filter(a => !a.pal); if (!G.ch || !G.H || G.pv || G.trial) return; const H = G.H; todo = 0; G.pals().forEach((i, n) => { const c = It.db.ch[i]; if (!Mdl.cache.has(G.palId(c))) { todo = 1; return; } const o = old.find(a => a.ch === c), far = D.far(c.c), st = stat(c), e = n * 6.283 / 9 + .4, s = o ? [o.x, o.z] : W.snap(H.x + cos(e) * 1.7, H.z + sin(e) * 1.7), id = G.palId(c);
   const a = o || {pal: 1, ch: c, n: n, yaw: H.yaw, vyaw: H.yaw, vx: 0, vz: 0, an: 'idle', t: r(), hp: st.hp, down: 0, cd: .3 + r() * .5, sk: 2 + r() * 3, ck: {}, rl: 0, lit: [0, 0, 0], s: 1, orb: r() < .5 ? -1 : 1, hurtT: -9, x: s[0], z: s[1]}; if (o) a.hp = Math.max(1, Math.min(st.hp, a.hp / a.st.hp * st.hp));
   a.st = st; a.id = id; a.q = {lv: c.lv, eq: c.eq}; a.pk = CLK[c.c]; a.M = {n: c.n, sp: 7.2, iv: far ? .8 : .6, r: 7.5, shot: far ? a.pk : 0}; a.side = n % 2 ? 1 : -1; a.slot = (n >> 1) + 1; const k = E.C(a.pk); a.rim = [k[0], k[1], k[2], .45]; G.ally.push(a); }); };
 const m0 = G.setMerc; G.setMerc = () => { m0(); sync(); };
@@ -41,7 +41,7 @@ G.palAct = (a, f, d, swing) => { if (a.sk > 0) return 0; const c = a.ch, crowd =
 /* ══ 저마다의 두뇌 ══
    성격(ROLE)마다 노리는 적이 다르고, 서로 맡은 쪽(dir)으로 흩어져 스스로 찾아가 싸운다. 콩이에게 매이지 않지만 위급하면 돌아와 지킨다.
    guard 위협받는 사람 곁, rush 적 무리로 먼저 돌격, hunt 정예와 활잡이 사냥, snipe 먼 적, area 가장 많이 모인 곳, care 다친 사람과 쓰러진 사람 */
-const ROLE = {kn: 'guard', mm: 'guard', mo: 'rush', ni: 'hunt', bo: 'snipe', ma: 'area', ne: 'area', hs: 'hunt', hm: 'care'}, TAU = Math.PI * 2, LEASH = 11.5;
+const ROLE = {kn: 'guard', mm: 'guard', mo: 'rush', ni: 'hunt', bo: 'snipe', ma: 'area', ne: 'area', hs: 'hunt', kd: 'rush', hm: 'care'}, TAU = Math.PI * 2, LEASH = 11.5;
 let gT = -1, grid = new Map(), base = r() * TAU; const gk = (x, z) => Math.round(x / 3) * 1000 + Math.round(z / 3);
 /* 적이 어디에 모여 있는지 0.25초에 한 번만 센다 */
 const count = (x, z) => { if (G.t > gT + .25 || G.t < gT) { gT = G.t; grid.clear(); const H = G.H; for (const f of G.foesIn(H.x, H.z, 20)) if (alive(f)) { const k = gk(f.x, f.z); grid.set(k, (grid.get(k) || 0) + 1); } } return grid.get(gk(x, z)) || 0; };

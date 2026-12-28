@@ -65,7 +65,7 @@ function props() {
 }
 /* ── 쉬는 자리: 동작, 자리, 몸 방향, 높이, 직업 ── */
 const SPOT = [
-  {k: 'lay', u: -5.6, v: 1.7, yaw: .3, y: .34, c: 'kn', n: '낮잠'}, {k: 'read', u: 4.9, v: -.35, yaw: -.5, y: .32, c: 'ma', n: '독서'}, {k: 'ham', u: 8.05, v: 2.6, yaw: 1.73, y: .98, c: 'ni', n: '해먹'}, {k: 'rod', u: -2.2, v: 5.2, yaw: -1.05, y: .82, c: 'bo', n: '낚시'}, {k: 'tube', u: 3.2, v: 7.6, yaw: .5, y: .3, c: 'mo', n: '물놀이'}, {k: 'sit', u: -3.2, v: -.4, yaw: .35, y: 0, c: 'mm', n: '수박'}, {k: 'sit', u: 2.6, v: -.7, yaw: .75, y: 0, c: 'ne', n: '모닥불'}, {k: 'sit', u: -4.35, v: -1.75, yaw: .55, y: 0, c: 'hm', n: '부채질'}, {k: 'sit', u: 6.3, v: -2.1, yaw: -.35, y: 0, c: 'hs', n: '조개 줍기'}];
+  {k: 'lay', u: -5.6, v: 1.7, yaw: .3, y: .34, c: 'kn', n: '낮잠'}, {k: 'read', u: 4.9, v: -.35, yaw: -.5, y: .32, c: 'ma', n: '독서'}, {k: 'ham', u: 8.05, v: 2.6, yaw: 1.73, y: .98, c: 'ni', n: '해먹'}, {k: 'rod', u: -2.2, v: 5.2, yaw: -1.05, y: .82, c: 'bo', n: '낚시'}, {k: 'tube', u: 3.2, v: 7.6, yaw: .5, y: .3, c: 'mo', n: '물놀이'}, {k: 'sit', u: -3.2, v: -.4, yaw: .35, y: 0, c: 'mm', n: '수박'}, {k: 'sit', u: 2.6, v: -.7, yaw: .75, y: 0, c: 'ne', n: '모닥불'}, {k: 'sit', u: -4.35, v: -1.75, yaw: .55, y: 0, c: 'hm', n: '부채질'}, {k: 'sit', u: 6.3, v: -2.1, yaw: -.35, y: 0, c: 'hs', n: '조개 줍기'}, {k: 'sit', u: -.35, v: -1.25, yaw: .1, y: 0, c: 'kd', n: '묵상'}];
  let A = [], ex = [], cand = null, tm = 0, cam = null, act = null, stg = [0, 0], clock = 0, vtall = null;
 const idOf = c => `hero:${c.c}:${G.tier(c)}`;
 const place = a => { const s = a.sp; a.u = s.u * K(); a.v = s.v; a.y = s.y; a.yaw = FACE + s.yaw; a.pitch = s.k === 'lay' || s.k === 'ham' || s.k === 'tube' ? -1.42 : 0; a.roll = 0; a.an = s.k === 'ham' || s.k === 'tube' ? 'lay' : s.k; };
