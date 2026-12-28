@@ -1,9 +1,9 @@
-eXJNIKfTAPHAyBk/J2lUdT3TjTLxQwXqthaznk2xXjLvxSjCR5Zmzzrz5BvIxJpa4hPE9a2laSUU3H2EpBc00WjlhfsBUnadYjnFAaJO8QIGhRyhHU8n4X5IDflPTgl+HfJVn/le8eYIPxt0K5i5336sh7EaooB55nkCZhyFiuGZZtlIN2Jp7smLjQPH+63EBELTvBJPemNpr05QP3fMfOBz1oxWSP+b0ir2MzN5wmoLF+3Fq9OVfVbDcgsb/YmyClMlIeJpGZBSaxsNCNN5nIMqhmI4DwpJ5WUmVdWAMYKE6rwZMkFTl0x9f1rBnXs5+KdUnkbURhsMefCMAhV5lA==
-v=75
-name=1.27.0
-note=모두 더 귀여워졌다! 반짝이는 큰 눈과 볼터치, 새로 빚은 몹과 보스, 참치 검과 발바닥 장갑
+PHMn6osWS9QOjvJa9UsKGN75OFLWvCqZnbn7cEmL7gnteiYTOZ8YiCxTT1hTbSjkMKD+PasHJufkyo/g+9PjH21p9TztWWqKK//f87AYPV2nyrfPkluwfS5FWIcpoc5nfUs4pOiIfU07u4XpPFFmr+HCmH/ukczHBiqBN97HnsUZwBqEdBZd+LHExTiVOm0jqX7rA6cBRrzfXDnUHnApAcc7CM+Nqtl6PZmB+TklZdnV/5oRNC7+eXtnw0p3jK3ZM8iNCjqLYCwuFU4CxHvy+xMOE1NeAyI569XgpQ3Us95a00o+2I+0SR0ECpg6rMIeI8WX9VyxCH06TWfv9bTEKg==
+v=76
+name=1.28.0
+note=던전이 밝아지고 보통 화질이 더 선명해졌다냥
 shell=28
-zip=www-75.zip
-sha=1e6a7ffb8127be3d062362d50d392b4cdbeb478bf0e953f56caee1462330eae5
+zip=www-76.zip
+sha=29e0d09d12c4a9502d3b9eb294837edf262b9396504a578a0304e39729fa46f9
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

@@ -2,7 +2,12 @@
 (function () {
 'use strict';
 const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z), rnd = Math.random, TAU = Math.PI * 2;
-const E = window.Eng = {}; let R, scene, cam, sun, hemi, lamps = [], cv;
+const E = window.Eng = {};
+/* 화소 셈 줄이기: 꺼져 있거나 닿지 않는 점조명은 건너뛰고, 그림자는 네 귀퉁이가 같으면 거기서 끝낸다. 보이는 결과는 같다 */
+{ const K = T.ShaderChunk, sub = (k, a, b) => { const s = K[k].replace(a, b); if (s === K[k]) console.warn('셰이더 고침 실패', k); K[k] = s; };
+  sub('lights_fragment_begin', /(getPointLightInfo\( pointLight[\s\S]*?)(RE_Direct\( directLight[^;]*;)/, '$1if ( directLight.visible ) { $2 }');
+  sub('shadowmap_pars_fragment', /shadow = \(\s*texture2DCompare\( shadowMap, shadowCoord\.xy \+ vec2\( dx0, dy0 \)[\s\S]*?\) \* \( 1\.0 \/ 17\.0 \);/, m => { const L = m.match(/texture2DCompare\([\s\S]*?shadowCoord\.z \)/g), c = [0, 2, 14, 16].filter(i => L[i]); return `float c4 = ${c.map(i => L[i]).join(' + ')}; if ( c4 < .5 || c4 > 3.5 ) shadow = c4 * .25; else shadow = ( c4 + ${L.filter((q, i) => !c.includes(i)).join(' + ')} ) / 17.0;`; }); }
+let R, scene, cam, sun, hemi, lamps = [], cv;
 const U = E.uni = {uHero: {value: V3(0, 0, 0)}, uDark: {value: new T.Vector3(9, 20, .06)}, uTime: {value: 0}, uFog: {value: new T.Color('#0a0810')}, uRim: {value: new T.Color('#6a7aa8')}};
 E.init = c => {
   cv = c; R = E.R = new T.WebGLRenderer({canvas: c, antialias: true, powerPreference: 'high-performance', stencil: false}); R.debug.checkShaderErrors = false; R.setClearColor('#07050c'); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.info.autoReset = false;
@@ -12,12 +17,12 @@ E.init = c => {
   /* 연결이 돌아오면 three가 그림을 모두 다시 올린다. 다시 켜지 않고 하던 자리에서 잇는다 */
   c.addEventListener('webglcontextrestored', () => { R.shadowMap.needsUpdate = true; E.lost = false; E.size(); KBOOT.hide(); });
 };
-E.mood = m => { hemi.color.set(m.sky); hemi.groundColor.set(m.gnd); hemi.intensity = m.hi; sun.color.set(m.sun); sun.intensity = m.si; U.uFog.value.set(m.fog); R.setClearColor(m.fog); U.uDark.value.set(...m.dark); U.uRim.value.set(m.rim); E.lamp = m.lamp; };
+const LIFT = E.LIFT = [1.5, 1.1, .6]; E.mood = m => { hemi.color.set(m.sky); hemi.groundColor.set(m.gnd); { /* 어두운 방일수록 많이 올린다. 등불 둘레만 밝고 나머지가 까맣던 것을 고르게 편다 */ const dk = m.dark[0] < 900, k = dk ? 1 : 0; hemi.intensity = m.hi + k * LIFT[0] * Math.max(.4, 1.25 - m.hi); } sun.color.set(m.sun); sun.intensity = m.si + (m.dark[0] < 900 ? LIFT[1] * Math.max(.3, 1.8 - m.si) : 0); U.uFog.value.set(m.fog); R.setClearColor(new T.Color(m.fog).multiplyScalar(m.dark[0] < 900 ? 1.7 : 1)); if (m.dark[0] < 900) U.uFog.value.offsetHSL(0, 0, .03); U.uDark.value.set(...m.dark); if (m.dark[0] < 900) { U.uDark.value.y += 4; U.uDark.value.z = Math.max(m.dark[2], LIFT[2]); } U.uRim.value.set(m.rim); E.lamp = m.lamp; };
 /* 화면 크기와 화질 */
-let pr = 1.6, W = 1, H = 1; E.q = 1;
-E.size = () => { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(pr, window.devicePixelRatio || 1)); R.setSize(W, H, false); cam.aspect = W / H; const tall = H > W; cam.fov = tall ? 44 : 31; cam.updateProjectionMatrix(); E.dist = tall ? 19 : 17.4; };
+let pr = 1.6, W = 1, H = 1; E.q = 1; E.px = 2.6;
+E.size = () => { W = innerWidth; H = innerHeight; /* 접는 폰이나 태블릿처럼 넓은 화면은 화소 수로 한 번 더 묶는다 */ R.setPixelRatio(Math.min(pr, window.devicePixelRatio || 1, Math.max(1, Math.sqrt(E.px * 1e6 / (W * H))))); R.setSize(W, H, false); cam.aspect = W / H; const tall = H > W; cam.fov = tall ? 44 : 31; cam.updateProjectionMatrix(); E.dist = tall ? 19 : 17.4; };
 E.setPR = v => { v = Math.max(.8, Math.min(2.4, v)); if (Math.abs(v - pr) > .04) { pr = v; E.size(); } }; E.getPR = () => pr;
-/* 화소마다 셈하는 점조명 수: 화질 낮음 2, 보통 3, 높음 4 */
+/* 화소마다 셈하는 점조명 수: 켜고 끄면 밝기가 달라지므로 어느 화질이든 넷 */
 E.lamps = n => lamps.forEach((p, i) => { p.visible = i < n; });
 E.shadow = q => { sun.castShadow = q > 0; const s = q > 1 ? 1024 : 768; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } };
 /* 카메라: 45도로 내려다본다 */
@@ -85,8 +90,11 @@ function patch(m, bones, gh) {
  #if NUM_POINT_LIGHTS > 0
  { vec3 ld=pointLights[0].position+vViewPosition; vec3 hv=normalize(normalize(ld)+Vd); outgoingLight+=pointLights[0].color*.05*pow(max(dot(normal,hv),0.),30.)*vI.y; }
  #endif
+ #ifdef BONES
+ /* 털과 얼굴이 하얗게 날아가지 않게 아주 밝은 곳만 색을 지키며 누른다 */ { float mx=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)); if(mx>.5) outgoingLight*=(.5+.42*(1.-exp(-(mx-.5)/.42)))/mx; }
+ #endif
  float rm=pow(1.-nv,3.); outgoingLight+=rm*(uRim*.35*(dc+.15)+vRi.rgb*vRi.w);
- outgoingLight=mix(outgoingLight,vec3(1.3,1.2,1.1),vI.w*.6)+edge*vec3(3.,1.1,.25);
+ outgoingLight=mix(outgoingLight,vec3(1.3,1.2,1.1),vI.w*.36)+edge*vec3(3.,1.1,.25);
  outgoingLight=mix(uFog*.35,outgoingLight,vDk);
  #ifdef GHOST
  outgoingLight=vRi.rgb*(rm*.9+.1);
@@ -110,7 +118,7 @@ class Crowd {
     /* 동작이 바뀌면 방금 자세에서 새 자세로 부드럽게 넘어간다 */
     if (o._an !== o.an || o._t > o.t + .5 && !a[2]) { if (o._c && o._id === this.id) { if (!(o._bw > .55)) o._p = o._c; o._bd = o._bt = o.bl || BL[o.an] || .15; } else o._bt = 0; o._an = o.an; } o._id = this.id; o._t = o.t; let w = 0; if (o._bt > 0) { w = o._bt / o._bd; w = w * w * (3 - 2 * w); o._bt -= E.dt; } o._bw = w; const c = o._c = [A, B, k], p = o._p; w > 0 && p ? this.Pv.setXYZW(i, p[0], p[1], p[2], w) : this.Pv.setXYZW(i, 0, 0, 0, 0);
     this.A.setXYZW(i, A, B, k, o.flash || 0); const t = o.tint; t ? this.Ti.setXYZW(i, t[0], t[1], t[2], o.diss || 0) : this.Ti.setXYZW(i, 1, 1, 1, o.diss || 0); const l = o.lit; l ? this.L.setXYZW(i, l[0], l[1], l[2], 0) : this.L.setXYZW(i, 0, 0, 0, 0); const r = o.rim; r ? this.Rm.setXYZW(i, r[0], r[1], r[2], r[3]) : this.Rm.setXYZW(i, 0, 0, 0, 0); }
-  end() { if (!this.gh) { if (this.pal) this.m.castShadow = E.q0 > 2 && E.heat < .3; const l = this.g.userData.lv[E.view || E.big || E.fine && E.heat < .6 && this.id === E.me ? 0 : this.herd && this.n > 5 && E.q0 < 3 ? 3 : 1]; if (this.g.drawRange.start !== l[0]) this.g.setDrawRange(l[0], l[1]); } this.m.count = this.n; this.m.visible = this.n > 0; if (this.n) for (const a of [this.A, this.Pv, this.Ti, this.L, this.Rm, this.m.instanceMatrix]) { a.clearUpdateRanges ? (a.clearUpdateRanges(), a.addUpdateRange(0, this.n * a.itemSize)) : 0; a.needsUpdate = true; } this.n = 0; }
+  end() { if (!this.gh) { if (this.pal) this.m.castShadow = E.q0 > 1 && E.heat < .3; const l = this.g.userData.lv[E.view || E.big || E.fine && E.heat < .6 && this.id === E.me ? 0 : this.herd && this.n > (E.q0 > 1 ? 12 : 5) && E.q0 < 3 ? 3 : 1]; if (this.g.drawRange.start !== l[0]) this.g.setDrawRange(l[0], l[1]); } this.m.count = this.n; this.m.visible = this.n > 0; if (this.n) for (const a of [this.A, this.Pv, this.Ti, this.L, this.Rm, this.m.instanceMatrix]) { a.clearUpdateRanges ? (a.clearUpdateRanges(), a.addUpdateRange(0, this.n * a.itemSize)) : 0; a.needsUpdate = true; } this.n = 0; }
   free() { scene.remove(this.m); if (this.gh) { for (const k of Object.keys(this.g.attributes)) this.g.deleteAttribute(k); this.g.setIndex(null); this.g.dispose(); } else for (const k of ['iA', 'iP', 'iT', 'iL', 'iR']) this.b.geo.deleteAttribute(k); this.m.material.dispose(); this.m.customDepthMaterial.dispose(); this.m.dispose(); }
 }
 E.cr = () => [...crowds.values()]; E.crowd = (id, cap) => { let c = crowds.get(id); if (!c) crowds.set(id, c = new Crowd(id, cap || (id.startsWith('foe') ? 64 : id === 'paw' ? 6 : 24))); return c; };
@@ -172,15 +180,16 @@ FXB.init = () => {
   const tx = (i, s, z) => at(i, () => { x.font = `900 ${z}px Bagel,"Noto Sans KR",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = z * .17; x.strokeStyle = '#120810'; x.strokeText(s, 0, 4); x.fillText(s, 0, 4); }); [...GL].forEach((g, i) => tx(32 + i, g, 104)); for (let i = 0; i < 26; i++) tx(64 + i, String.fromCharCode(97 + i), 100); WORD.forEach((w, i) => tx(wC(i), w, w.length > 5 ? 24 : w.length > 3 ? 34 : 50));
   const t = FXB.tex = new T.CanvasTexture(c); t.anisotropy = 1; t.premultiplyAlpha = true;
   const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); const at4 = k => { const a = new T.InstancedBufferAttribute(new Float32Array(FXB.cap * 4), 4); a.setUsage(T.DynamicDrawUsage); g.setAttribute(k, a); return a; }; FXB.P = at4('iP'); FXB.S = at4('iS'); FXB.C = at4('iC'); FXB.D = at4('iD');
-  const mat = new T.ShaderMaterial({uniforms: {tx: {value: t}}, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation, side: T.DoubleSide,
+  const mat = new T.ShaderMaterial({uniforms: {tx: {value: t}, uK: {value: .55}}, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendEquation: T.AddEquation, side: T.DoubleSide,
     vertexShader: `attribute vec4 iP,iS,iC,iD; varying vec2 u; varying vec4 c; void main(){ float cell=iP.w; vec2 q=position.xy; vec2 cu=vec2(mod(cell,8.),floor(cell/8.)); u=(cu+vec2(q.x+.5,.5-q.y)*.97+.015)/vec2(8.,12.); u.y=1.-u.y; c=iC; float s=sin(iS.z),k=cos(iS.z); vec2 r=vec2(q.x*iS.x,q.y*iS.y); vec4 p;
  if(iS.w<.5){ r=vec2(r.x*k-r.y*s,r.x*s+r.y*k); p=viewMatrix*vec4(iP.xyz,1.); p.xy+=r; p.xyz*=1.-min(.6,.02+iS.x*.55/max(1.,-p.z)); }
  else if(iS.w<1.5){ r=vec2(r.x*k-r.y*s,r.x*s+r.y*k); p=viewMatrix*vec4(iP.x+r.x,iP.y,iP.z-r.y,1.); }
  else if(iS.w<2.5){ vec3 a=iP.xyz,b=iD.xyz; vec3 m=mix(a,b,q.y+.5); vec3 cd=normalize(cross(b-a,cameraPosition-m)); p=viewMatrix*vec4(m+cd*r.x,1.); }
  else { p=viewMatrix*vec4(iP.xyz,1.); p.xy+=iD.xy+r; p.xyz*=.8; }
- gl_Position=projectionMatrix*p; }`, fragmentShader: `uniform sampler2D tx; varying vec2 u; varying vec4 c; void main(){ vec4 t=texture2D(tx,u); if(t.a<.004) discard; gl_FragColor=vec4(t.rgb*c.rgb,t.a*c.a);
+ gl_Position=projectionMatrix*p; }`, fragmentShader: `uniform sampler2D tx; uniform float uK; varying vec2 u; varying vec4 c; void main(){ vec4 t=texture2D(tx,u); if(t.a<.004) discard; gl_FragColor=vec4(t.rgb*c.rgb,t.a*c.a);
 #include <colorspace_fragment>
- }`}); mat.toneMapped = false; const m = FXB.m = new T.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 10; scene.add(m); g.instanceCount = 0; FXB.g = g;
+ /* 빛이 겹겹이 쌓여도 하얗게 날아가지 않고 제 색에 머문다 */ gl_FragColor.a=max(gl_FragColor.a,uK*min(1.,max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b))));
+ }`}); E.fxK = mat.uniforms.uK; mat.toneMapped = false; const m = FXB.m = new T.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 10; scene.add(m); g.instanceCount = 0; FXB.g = g;
 };
 /* add=1이면 빛처럼 더해지고 0이면 덮는다 */
 E.quad = (cell, x, y, z, w, h, rot, type, r, g, b, a, add, dx, dy, dz) => { if (E.mute || FXB.n >= FXB.cap) return; if (add) a *= FXB.k; const i = FXB.n++; FXB.P.setXYZW(i, x, y, z, cell); FXB.S.setXYZW(i, w, h, rot, type); FXB.C.setXYZW(i, r * a, g * a, b * a, add ? 0 : a); FXB.D.setXYZW(i, dx || 0, dy || 0, dz || 0, 0); };
@@ -205,7 +214,7 @@ const steady = []; E.light = (x, y, z, c, i) => { if (steady.length < 3) steady.
 const FQ = []; E.gq = () => FQ.length; E.gj = 0; E.gs = 0; const jam = () => { const g = R.getContext(), n = performance.now(); if (E.lost || !g.fenceSync) { FQ.length = 0; return 0; } while (FQ.length) { const s = g.clientWaitSync(FQ[0][0], 0, 0); if (s === g.TIMEOUT_EXPIRED && n - FQ[0][1] < 10000) break; g.deleteSync(FQ.shift()[0]); } if (FQ.length) E.gj = Math.max(E.gj, n - FQ[0][1]); if (FQ.length < 2) return 0; E.gs++; return 1; }, sent = () => { const g = R.getContext(); if (E.lost || !g.fenceSync) return; const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); if (s) { FQ.push([s, performance.now()]); g.flush(); } };
 E.render = (dt, hx, hz) => {
   E.dt = dt; U.uTime.value += dt; U.uHero.value.set(hx, 0, hz); sun.position.set(look.x - 9, 22, look.z + 3); sun.target.position.set(look.x - 1.5, 0, look.z - 1.5); if (E.view) { const v = E.view, o = v.o || [0, 0]; sun.position.set(o[0] + v.sun[0], v.sun[1], o[1] + v.sun[2]); sun.target.position.set(o[0], 0, o[1]); }
-  const L = E.lamp || ['#ffb870', 26, 11]; lamps[0].color.set(L[0]); lamps[0].intensity = L[1] * (1 + Math.sin(U.uTime.value * 9) * .04); lamps[0].distance = L[2]; lamps[0].position.set(hx + 1, 3.1, hz + 1); let k = 1; for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i]; f.t -= dt; if (f.t <= 0) { fl.splice(i, 1); continue; } if (k < 4) { const p = lamps[k++]; p.color.set(f.c); p.intensity = f.i * f.t / f.l; p.distance = 13; p.position.set(f.x, f.y, f.z); } } for (const s of steady) if (k < 4) { const p = lamps[k++]; p.color.set(s.c); p.intensity = s.i; p.distance = 10; p.position.set(s.x, s.y, s.z); } steady.length = 0; while (k < 4) lamps[k++].intensity = 0;
+  const L = E.lamp || ['#ffb870', 26, 11]; lamps[0].color.set(L[0]); lamps[0].intensity = L[1] * (E.view ? 1 : .82) * (1 + Math.sin(U.uTime.value * 9) * .04); lamps[0].distance = L[2]; lamps[0].position.set(hx + 1, 3.1, hz + 1); let k = 1; for (let i = fl.length - 1; i >= 0; i--) { const f = fl[i]; f.t -= dt; if (f.t <= 0) { fl.splice(i, 1); continue; } if (k < 4) { const p = lamps[k++]; p.color.set(f.c); p.intensity = f.i * f.t / f.l; p.distance = 13; p.position.set(f.x, f.y, f.z); } } for (const s of steady) if (k < 4) { const p = lamps[k++]; p.color.set(s.c); p.intensity = s.i; p.distance = 10; p.position.set(s.x, s.y, s.z); } steady.length = 0; while (k < 4) lamps[k++].intensity = 0;
   /* 많이 밀리면 그림자는 두 장에 한 번만 새로 그린다 */ { const S = R.shadowMap; S.autoUpdate = false; E.shN = (E.shN || 0) + 1; if (E.view || E.shEv && E.heat < .3 || E.shN % 2 || E.shF) { S.needsUpdate = true; E.shF = 0; } }
   step(dt); drawNums(dt); if (E.skip || !E.view && jam()) { FXB.n = 0; for (const c of crowds.values()) c.n = 0; return; } for (const c of crowds.values()) c.end(); FXB.g.instanceCount = FXB.n; for (const a of [FXB.P, FXB.S, FXB.C, FXB.D]) { a.clearUpdateRanges(); a.addUpdateRange(0, FXB.n * 4); a.needsUpdate = true; } /* 빛이 겹겹이 쌓이면 하얗게 날아가지 않게 전체를 누른다 */ { const t = Math.max(.2, Math.min(1, 1.08 - FXB.n / 470)); FXB.k += (t - FXB.k) * .25; } FXB.n = 0; if (E.skip) { for (const c of crowds.values()) c.n = 0; return; } cull(); R.info.reset(); R.render(scene, cam); if (!E.view) sent();
 };
