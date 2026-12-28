@@ -1,9 +1,9 @@
-ebC0eC346gDBQ+V6DbqTSsVQyStnbR1vMPOxoNnDJdU4fpSO0geCQEmAcBod08DsQxxovlZYyiX8ld2bf5qieexKdJhKz3TQmQABwQbtTTUYL1L0/6GCWbzEkeY91O10Dg3PIvIFxtPfLMIxgexLKcMdNY1yfmdUM5t3o4mXPiH6FS/xAKIMiCgSHJAvEmcfm4iHmgXbu4wEJ9oMeZ+tCnkR7XKIl7xuu8kCuaVva/EprGwvj0jNXhEZvLvJNGeXFuJyYK0+JE/MrfSUX1TfcJhQyqCZ+EvkqTYiPkBT38Etg5jwVze7Mv36TtcOVzACpiZhdvrA3azUJcxN5EskYQ==
-v=77
-name=1.29.0
-note=새 직업 검도인! 진짜 검도 기술과 진검 궁극기 대도의 본, 열 명까지 함께
+1Qpf4pAjA7nw+SfVAJZ3eJ8KXTj1+2qfZMYiVRxxrDCxow8DZ9XQCCk//VLUd3qQLrXGyBx/HbIGOYYCCysZGWAqkFwI2s8BwC6XkfJZUOKzQ2lZSupoVhcp6R2l5G6fQ0UAnSUEJU/mgdXNFvKPc49lLKGcsJe/6trL40qrVpjJRLKfRYi32216H/RenwVyLFVdVN3sKCc8L52NeOUx3mj7RvZPKf9W1LiJvOhBG62O0g4GtbMtun7ql1nZvOC0fjEpwitJaBL0taEkRbyinykI+OpPtXAEMeqCjl8EylSeFyQ6Xy/bHDAA3ZDd9AQ15lewSOetKSfLKdL10vrWIg==
+v=78
+name=1.30.0
+note=금테 다크 화면, 더 화려한 궁극기, 기술 단추 전환
 shell=28
-zip=www-77.zip
-sha=fbd121d454aa3a1f69129ca6a0c6da24390e96fb96c9dce7a03575fb902d8c7c
+zip=www-78.zip
+sha=45ab3f175509e6985656616048455a9157541bd657bf7a742d2cd99bf15d5f19
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf

@@ -472,3 +472,9 @@ input,textarea{background:#fffdf7;border:2px solid #dcb48a;border-radius:12px;co
 /* 방과 저장 목록: 넓이를 다 쓰고 글자가 세로로 꺾이지 않는다 */
 .rls{width:100%}.rls>.card,.rls>button,.rls>div{flex:none;box-sizing:border-box;width:100%}.rls .r,.rls .btn{white-space:nowrap;flex:none}.rls small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rls .r+.btn{margin-left:4px}
 .rls>.card{padding:5px 12px}.rls>.card .btn{min-height:40px;padding:4px 14px}
+
+/* 기술 묶음 전환 단추 */
+#acts #swp{right:182px;bottom:30px;width:42px;height:42px;background:#fffaf0;color:#7a4a2c;font:11.5px/1 var(--N);touch-action:none}#swp::after{content:"";position:absolute;inset:-2px;background:var(--ring) center/100% 100%;pointer-events:none}#swp span{position:relative;top:1px}#swp b{position:absolute;right:-5px;top:-5px;min-width:18px;border-radius:9px;background:#ffd257;color:#5a3a2c;box-shadow:0 0 0 2px var(--co);font:400 12px/18px var(--N);z-index:1}#swp.p1 b{background:#ff8b98;color:#fff}#swp i{position:absolute;left:-2px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#56c79e;box-shadow:0 0 0 2px var(--co);z-index:1;opacity:0;transition:opacity .2s}#swp.hot i{opacity:1}#acts.dim #swp{opacity:.42}#acts.mini #swp{display:none}
+#acts.skt .sk{animation:swk .24s}@keyframes swk{0%{transform:rotateY(90deg)}100%{transform:none}}
+@media(orientation:portrait){#acts #swp{right:150px;bottom:98px}}
+.bg{display:flex;align-items:center;gap:7px;margin:5px 0}.bg>b{flex:none;font-size:11.5px;color:var(--gl);width:34px;line-height:1.15;word-break:keep-all}.bg .bars{flex:1;margin:0}.bars .me{outline:2.5px solid #ef8a3c;outline-offset:1px}
