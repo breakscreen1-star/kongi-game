@@ -48,7 +48,7 @@ setInterval(() => { if (!G.ch || !G.H || G.mode !== 'town' && G.mode !== 'dun') 
 
 /* 가방의 [버리기] */
 const said = () => `${G.mode === 'town' ? '이 자리에 놓이고, 다시 주울 때까지 마을에 남는다.' : '이 자리에 놓이고 다시 주울 수 있다. <b>이 층을 떠나면 사라진다.</b>'}${N.on ? ' 친구도 주울 수 있다.' : ''}`;
-UI.dropAsk = (l, done) => { const no = G.dropNo(); if (no) { S('no'); UI.toast(no); return; } l = l.filter(i => !i.lk); if (!l.length) return UI.toast('잠근 장비는 버릴 수 없다냥'); const go = () => { const n = G.dropIt(l); done && done(n); redraw(); if (n) UI.toast(n > 1 ? `장비 ${n}개를 바닥에 내려놓았다` : `${l[0].n}, 바닥에 내려놓았다`); }; ask('버리기', `${l.length > 1 ? `장비 <b>${l.length}개</b>를` : `<b style="color:${D.RAR[l[0].r].c}">${esc(l[0].n)}</b>${jo(l[0].n.slice(-1)).slice(1)}`} 버린다. ${said()}`, '버리기', go, l.some(i => i.r > 2) && G.mode !== 'town'); };
+UI.dropAsk = (l, done) => { const no = G.dropNo(); if (no) { S('no'); UI.toast(no); return; } l = l.filter(i => !i.lk); if (!l.length) return UI.toast('잠근 장비는 버릴 수 없다냥'); const go = () => { const n = G.dropIt(l); done && done(n); redraw(); if (n) UI.toast(n > 1 ? `장비 ${n}개를 바닥에 내려놓았다` : `${l[0].n}, 바닥에 내려놓았다`); }; ask('버리기', `${l.length > 1 ? `장비 <b>${l.length}개</b>를` : `<b style="color:${Ink(D.RAR[l[0].r].c)}">${esc(l[0].n)}</b>${jo(l[0].n.slice(-1)).slice(1)}`} 버린다. ${said()}`, '버리기', go, l.some(i => i.r > 2) && G.mode !== 'town'); };
 
 /* ══ 거래 ══ */
 let TR = null, own = null, look = null, side = 0, asks = null;
@@ -59,7 +59,7 @@ const stop = (msg, q) => { if (!TR) return; if (!q) say('x'); back(); if (msg) U
 const open = (pid, id, lead) => { TR = {pid, id, lead, n: pn(pid), ch: G.ch, me: {it: [], g: 0, s: 0}, you: {it: [], g: 0, s: 0}, rv: 0, yrv: 0, ok: 0, yok: 0, st: 'open', hb: Date.now(), hs: 0}; TR.ch.tre = TR.me; own = null; look = null; document.querySelectorAll('.dlg').forEach(e => e.remove()); UI.open('trade'); S('up'); };
 const sent = () => { TR.rv++; TR.ok = TR.yok = 0; say('set', {rv: TR.rv, it: TR.me.it, g: TR.me.g, s: TR.me.s}); It.save(); };
 const finish = () => { const t = TR, c = t.ch; TR = null; look = null; delete c.tre; for (const i of t.you.it) put(c, i); c.gold += t.you.g; c.shard += t.you.s; It.save(); S('gold'); S('up'); redraw(); K.bar(); done(t.n, t.you); };
-const sum = q => [...q.it.map(i => `<span style="color:${D.RAR[i.r].c}">${esc(i.n)}${i.up ? ' +' + i.up : ''}</span>`), q.g ? `금화 ${num(q.g)}` : '', q.s ? `조각 ${num(q.s)}` : ''].filter(Boolean).join(', ') || '없음';
+const sum = q => [...q.it.map(i => `<span style="color:${Ink(D.RAR[i.r].c)}">${esc(i.n)}${i.up ? ' +' + i.up : ''}</span>`), q.g ? `금화 ${num(q.g)}` : '', q.s ? `조각 ${num(q.s)}` : ''].filter(Boolean).join(', ') || '없음';
 const done = (n, q) => dlg(`<h2>거래를 마쳤다</h2><div class="rule"></div><p>받은 것: ${sum(q)}</p><div class="row"><button class="btn g" data-k="x">확인</button></div>`);
 const lead = () => { if (TR && TR.lead && TR.ok && TR.yok && TR.st === 'open') { TR.st = 'do'; TR.t = Date.now(); say('do'); redraw(); } };
 function deal(m, id) { const mine = TR && TR.pid === id && TR.id === m.id, rep = (o, q) => tx(Object.assign({a: 'tr', t: id, id: m.id, o}, q));

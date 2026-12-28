@@ -1,9 +1,9 @@
-S8oC/G1J6kfvkBeZiNMxvW85h3Z2N1QJhoLa9J1oF4hI+FMOydNFyY6FR58s+HzLDD8A+vjBHFtRBHw4TwvYWFqN0mYD/GNiaLCgyKz3ItUbG50f8TzKvF4/hs0zQd/+VXO3R9SUOPrxJEA5eWRJkbH598rCEzhrhzH4yABSQmEb9WrnaJM91f0DKhL0OBcrpXdEcRcW5zJm72n7K9fbGae3ikVdIj89o58+BbvKOFvFPcpNjvGzRrzgNdURKyV8op/crpa480Kjfw/h4bFl8K3tBirie5Gq8VlQi2X3GpsgnldGopHR7MAP7y/BOJQTpU0PeGn5oQBZWs7+PfyD7w==
-v=73
-name=1.25.1
-note=화려해진 궁극기, 장비창에서 바로 강화
+o6fXbggX+x7QBce/kV22yDvRUvuAyMYY1dOVk5A4nu6Mxn5yxfoExwX04rdW0baClZs57EFRnWSBVRb55TjSyyXWH2QWvRtALbriZbLIjET9FpArymIV5Tckipopn+C2m1hUrMGx9O2+z8S/w3IQASbOM3su7GAxBz9/stZQXwEyhezm/qfkMNq4eU6G0th1FwNXoF0KKuAKr76JHTbX/hQZclfAK1RQunG9g7EVCs5ZBioGh4TYSa7PnR8W0Klwa1Cc4xIy3YFCJji6E6MHeecD5dFtatCD7rD2kRk04FFUaT3dOhALloBVfOffMIK0zq5bERImMZQNW568UQw/JQ==
+v=74
+name=1.26.0
+note=화면이 귀여운 골판지 상자집으로 바뀌었다! 표정 있는 고양이 구슬, 냥펀치 단추, 생선 보스 막대
 shell=28
-zip=www-73.zip
-sha=0c86d64003c800d6a9ece819625f312f22ce5deaa3f65b8329843c6d182cc856
+zip=www-74.zip
+sha=6ad846d571c253caf32617184e48b071f40f41e9f1a48ae8fea50f59252e8b48
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
