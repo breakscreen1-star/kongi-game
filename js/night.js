@@ -6,7 +6,9 @@ const run = () => G.auto && G.ch && G.mode === 'dun' && !G.trial && !G.pv && !N.
 const spot = () => G.rift ? {rift: G.rift.n} : G.rush ? {rush: G.rush.n} : {d: G.diff, a: G.act, f: Math.min(3, G.fl)};
 let dead = 0;
 /* 다시 시작. 짧은 사이에 거듭되면 처음 화면에서 멈춘다 */
-UI.rescue = why => { if (dead) return; dead = 1; KERR('멈춰서 저절로 다시 켰다', why); const v = get(); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); if (KBOOT.err) v.err = KBOOT.err; v.go = run() && v.h.length < 5 ? {i: It.db.cur, o: spot()} : null; v.why = why; v.at = Date.now(); put(v); try { if (G.ch) It.save(); } catch (e) {} setTimeout(() => location.reload(), 60); };
+UI.rescue = why => { if (dead) return; dead = 1; KERR('멈춰서 저절로 다시 켰다', why); const v = get(); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); if (KBOOT.err) v.err = KBOOT.err; v.go = run() && v.h.length < 5 ? {i: It.db.cur, o: spot()} : null; v.why = why; v.at = Date.now(); put(v); try { if (G.ch) It.save(); } catch (e) {} setTimeout(() => location.reload(), 60);
+  /* 다시 켜기가 듣지 않으면(앱 화면 담당이 멈춤) 앱을 통째로 다시 켠다. 옛 본체는 앱에게 화면을 다시 띄우라고 하고, 그래도 안 되면 1분 뒤 또 해 본다 */
+  setTimeout(() => { KERR('다시 켜기가 듣지 않았다', why); const u = get(); u.at = Date.now(); put(u); const A = window.KongiApp; try { if (!(A && A.reborn && A.reborn(why + ' 멈춤')) && window.KongiUp && !window.KongiWeb) KongiUp.apply(); } catch (e) {} setTimeout(() => { dead = 0; }, 60e3); }, 8000); };
 /* 시작할 때: 멈춰서 다시 켜진 것이면 하던 곳으로 */
 const t = setInterval(() => { if (!UI.ready) return; clearInterval(t); const v = get(), gone = location.hash === '#r', q = v.go && Date.now() - v.at < 60e3 ? v.go : gone && v.live && Date.now() - v.lt < 120e3 ? v.live : null; if (gone) { history.replaceState(null, '', location.pathname); v.h = (v.h || []).filter(t => Date.now() - t < 600e3); v.h.push(Date.now()); } v.go = v.live = null; put(v); if (!q || !It.db.ch[q.i] || (v.h || []).length > 4) return; UI.begin(q.i, q.o); setTimeout(() => UI.toast('게임이 멈춰서 하던 곳에서 다시 시작했다'), 2500); }, 100);
 /* 지켜보기 */
