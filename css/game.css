@@ -482,3 +482,13 @@ input,textarea{background:#fffdf7;border:2px solid #dcb48a;border-radius:12px;co
 .pc.shut{position:relative}.pc.shut .tr{opacity:.38;filter:saturate(.35)}.pc.shut header b{opacity:.75}.pc>.opn{color:#a34e22;font-weight:700;min-height:0}.pc.shut>.btn{display:block;margin:0 auto 6px;font-size:11.5px;padding:5px 7px}.pc>p b{color:#a34e22}
 #swp.p2 b{background:#7fd6ee;color:#234}#swp.p3 b{background:#b99af0;color:#fff}
 .pc.shut>.btn{white-space:nowrap;min-height:0}
+
+/* 전직마다 고르는 새 구조(마도사 시험판) */
+.nws h4{font:800 13px var(--N);margin:8px 2px 4px;color:#5a3a2c}.nwg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px 2px;align-items:start;opacity:1!important;padding:4px 0!important}.nwg .nd{width:auto}.nwg .nd.evo span{box-shadow:0 0 0 3px var(--pc),0 0 12px var(--pc)}.nww{width:100%;margin-top:6px;white-space:normal}
+.evc{margin:6px 0;padding:7px 9px;border-radius:10px;background:#fff6e1;box-shadow:0 0 0 1.5px #e2bd93;font-size:12.5px;color:#5a3a2c}.evc.on{box-shadow:0 0 0 2px var(--pc)}.evc b{color:#a34e22}.evc small{color:#8a6a56}
+.stg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.stg span{font:700 11.5px var(--N);padding:2px 7px;border-radius:8px;background:#fff5de;color:#8a6a56;box-shadow:0 0 0 1px #e2bd93}.stg .on{background:#ffe0a0;color:#5a3a2c}
+.nw2{display:flex;gap:4px}.nw2 .jn{flex:1;min-width:0;margin-top:2px;padding:4px 2px;font-size:11.5px;word-break:keep-all}.nwt{display:block;margin:7px 2px 1px;font:600 10.5px var(--N);color:#8a6a56;text-align:center}
+.nw2 .jn{flex-direction:column;text-align:center;gap:2px;line-height:1.2}.nwg::before,.nwg::after{display:none!important}
+/* 가로로 짧은 화면: 전직 창에서 3차 갈래까지 한눈에 보이게 */
+@media(orientation:landscape) and (max-height:480px){.nwj>.up{margin:1px 0;font-size:11.5px}.nwj .pc{padding:2px 3px 4px}.nwj .nwt{margin:3px 2px 0;font-size:9.5px;line-height:1.2}.nwj .nw2 .jn{padding:3px 1px;margin-top:1px;font-size:11px;line-height:1.12;gap:1px}.nwj .jn span,.nwj .jn img{width:24px;height:24px}.nwj .nw2 .jn:only-child{flex-direction:row;justify-content:center;gap:6px}}
+.nwj+.jd .jv canvas{width:88px;height:102px}

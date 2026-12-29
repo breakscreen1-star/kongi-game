@@ -68,5 +68,6 @@ G.keyKill = f => { kk(f); if (!G.S || G.S.tr !== 'heartn') return; const t = G.S
 G.cast = (k, a) => { const v = gc(k, a); if (!v || !D.SK[k]) return v; const h = H(); if (G.S.key === 'besty' && G.t > (G.stT || 0)) { G.stT = G.t + .25; for (const e of [-.6, .6]) msg(h.x, h.z, h.yaw + e, 1.4, {proc: 1, n: 0, k: pick(MC)}); } else if (G.S.key === 'cramm' && r() < .12) { h.cd[k] = .1; E.p({c: 'star', x: h.x, y: 2.6, z: h.z, vy: 1.6, s: 1.4, s1: .3, l: .6, k: YL}); F.ring(h.x, h.z, 1.6, YL, .35, 1.6); S('up'); } return v; };
 /* 기본 공격: 샤프심을 튕긴다. 셋째는 굵은 심 */
 G.leadB = (o, y, cb, own, m) => shot(o, y, 19, .62, Object.assign({own: 1, k: cb ? YL : '#ffffff', home: 2.4, dr: s => { lead(s); if (!cb) Q(CE.star, s.x, s.y, s.z, 1.1, 1.1, G.t * 6, 0, 1, .9, .4, .8, 1); }}, cb === 0 ? {hit: []} : {}, own ? {m} : {ghost: 1}));
+G.X.hs = {penv, lead, eras, note, bubb, bung, pball, bagv, stk, bits, pop, say, steer, sweep: rush, ST, MC};
 Object.assign(G.X, {penv, stamp, ink, bits, pball, bubb});
 })();
