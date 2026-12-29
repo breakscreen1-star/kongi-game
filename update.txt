@@ -1,9 +1,9 @@
-PdsvwKbn6SzVNwaSOmLWpAr8SjPmXKXjpDZSgzrlM457nm2jWg+vBDHFwo8yGgKSvYGIQfiIKFzhViRnl551v6jPtxgOg5m0b5Buj/M0aAE5v3JJEEKOptr8q/eMaTciNey9w4Uq2WpqS6Xat907u1dwmXfE/Tfurm9dsZJpYWBCLQ3lrtg+BlZtwxNaoV9NqAL1jyfu8aDcbwnDk1Vt9JNASr56HDBaS431kX9nQcNXkyRXOf0P3d3k5oCdQYhCyoOqb3k83E/sIyvoYRbzE8ve7FldGOD5mYqhBH3JRWlF7lTr0LMQ2/4mSXO254aKm969UzpS7Ixw3UiR0J6gFA==
-v=83
-name=1.33.2
-note=환생 화면에서 글자가 세로로 깨지던 것을 고쳤다. 거래소, 용병, 설정, 모험 화면의 잘리거나 꺾인 글자도 바로잡았다.
+Wu7he08tbkh090qRVRpFNNEzhyxTgRekEzSV9t9O422RDGYAToZ3YZlXKs5sYoQWFkHTiNjuXdJA3WZh/R3q19sOeThvEAPnDJYZjFOycGwhCQhAiJNL+LTjRTygBFEXCvo1eBM4ryhgXuLs5gnF92gXSbpHtZ91pbP3HHET1o+wLMQqOKTQL58RddsrESasPiHZCXIGOH+a+bgFQcOnn6D6HTF9CBK/u06PUB2Ud6nR3sci5ky1fJTLhty5QEQ6prDqrkSxOa40k9NvOvXfAkwylu0e9Uba0g1NQZfbOvYFlcU143W/84OLPvbw8cHhpsu9J+iA1dgU7Ur8PUcJ7g==
+v=84
+name=1.34.0
+note=화면 스타일에 클래식을 더했다. 설정에서 고르면 예전의 금테 화면과 강철 장비 모습으로 바로 바뀐다.
 shell=28
-zip=www-83.zip
-sha=a13512d346cf2eaaa4e4939ba15fa54ef91f113fe1acfda013e4c3405dea38de
+zip=www-84.zip
+sha=36081f27d7efb07c445e0847c39f6f51557c678dbb3178d1d3b3d30ccbd78017
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
