@@ -1,9 +1,9 @@
-tG+LXlza6NAqtF0UDcKL6Xppz+tJLOzmLBB0uV5ekK3hOwj5AOelFUF7A7wnPndn7dM2nfKp+4ibsL95gvQeB1IKHfM77EvmS8rT1sStiVxEtEYGegMo6VML6J123zy18xd15UMwZOWLco/V68Gvotmc3vi2FsbVpTfOtDqjdesEqb+zKk3Rt9zNOKZZtDWd39xUN0u3hJ9IJ/N3b/oGql3RQv6uSfudn1WBgWs21G70RyS6B2lBiiiAI8O3sY3WBcRCsq+D5XziJ70HXLXr35NU1gAbKCZm20ylhktSZiaby17ll2SW54oXoqYQ8tOA20UkeZZ8hkkaMwun94vPvw==
-v=81
-name=1.33.0
-note=전직이 새로워졌다! 전직할 때마다 길과 갈래를 고르고 기술이 진화한다. 앱 아이콘은 해적 콩이로. 함께하기는 모두 업데이트해야 한다.
+dgb3iup39C9g/nAF7L6rWD6Qq+bw/7Gqmi1MD57X6R2FLDsHXaKM6GfkDVWyxrcC2XK5QuIwUdIS7Gcjmj9w/CKyOHEWQDlecHG7m8Lu9fB+ZdxdvyS2BBYz7RjyvRsPlG0EHARsMutsRzUSQAHQ6IjPNS51oTy1wDUNwHTlFa4WzUCC0yJ0Bx7S7Zy3AL4His8cHIefoD2jXXWpq0yprTVUpsES5EzAjEO/9Yotf5JSmpv2FXFJeYjFvsapTLmNK2qhN7EOpKmiOxdozXFRbuJswkJcF9b00ruK4YmCnD4ITRtg/iGtzddlHymqd0nO/RNyrn7OSwzhDz2/iJMMLg==
+v=82
+name=1.33.1
+note=처음 화면에서 고른 캐릭터가 앞사람에게 가려지던 것을 고쳤다. 아이폰에서 소리가 거절되면 다시 켠다.
 shell=28
-zip=www-81.zip
-sha=6005184000806dbad6ecb19bf2e14ae345cb43a94934692c55c4a58833b987db
+zip=www-82.zip
+sha=3917f89559d4bdb9387af7c0e09e028f0d41c0b974635dd4164b9b56b8ce25f2
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
