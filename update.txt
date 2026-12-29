@@ -1,9 +1,9 @@
-dgb3iup39C9g/nAF7L6rWD6Qq+bw/7Gqmi1MD57X6R2FLDsHXaKM6GfkDVWyxrcC2XK5QuIwUdIS7Gcjmj9w/CKyOHEWQDlecHG7m8Lu9fB+ZdxdvyS2BBYz7RjyvRsPlG0EHARsMutsRzUSQAHQ6IjPNS51oTy1wDUNwHTlFa4WzUCC0yJ0Bx7S7Zy3AL4His8cHIefoD2jXXWpq0yprTVUpsES5EzAjEO/9Yotf5JSmpv2FXFJeYjFvsapTLmNK2qhN7EOpKmiOxdozXFRbuJswkJcF9b00ruK4YmCnD4ITRtg/iGtzddlHymqd0nO/RNyrn7OSwzhDz2/iJMMLg==
-v=82
-name=1.33.1
-note=처음 화면에서 고른 캐릭터가 앞사람에게 가려지던 것을 고쳤다. 아이폰에서 소리가 거절되면 다시 켠다.
+PdsvwKbn6SzVNwaSOmLWpAr8SjPmXKXjpDZSgzrlM457nm2jWg+vBDHFwo8yGgKSvYGIQfiIKFzhViRnl551v6jPtxgOg5m0b5Buj/M0aAE5v3JJEEKOptr8q/eMaTciNey9w4Uq2WpqS6Xat907u1dwmXfE/Tfurm9dsZJpYWBCLQ3lrtg+BlZtwxNaoV9NqAL1jyfu8aDcbwnDk1Vt9JNASr56HDBaS431kX9nQcNXkyRXOf0P3d3k5oCdQYhCyoOqb3k83E/sIyvoYRbzE8ve7FldGOD5mYqhBH3JRWlF7lTr0LMQ2/4mSXO254aKm969UzpS7Ixw3UiR0J6gFA==
+v=83
+name=1.33.2
+note=환생 화면에서 글자가 세로로 깨지던 것을 고쳤다. 거래소, 용병, 설정, 모험 화면의 잘리거나 꺾인 글자도 바로잡았다.
 shell=28
-zip=www-82.zip
-sha=3917f89559d4bdb9387af7c0e09e028f0d41c0b974635dd4164b9b56b8ce25f2
+zip=www-83.zip
+sha=a13512d346cf2eaaa4e4939ba15fa54ef91f113fe1acfda013e4c3405dea38de
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
