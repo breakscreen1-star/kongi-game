@@ -498,3 +498,6 @@ input,textarea{background:#fffdf7;border:2px solid #dcb48a;border-radius:12px;co
 #camz{position:absolute;left:50%;top:calc(var(--st) + 23%);transform:translateX(-50%);padding:7px 15px;border:0;border-radius:18px;background:#4a261ad0;color:#fff3dc;font:800 12.5px/1.2 var(--N);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}#camz.on{opacity:1;visibility:visible}#gl{touch-action:none}
 /* 이름을 비우고 시작을 누르면 이름 칸을 짚어 준다 */
 #nin::placeholder{color:currentColor;opacity:.5}#nin.no{border-color:#e0302a;animation:ninno .3s}@keyframes ninno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* 관리자 기능: 좁은 화면에서는 고르는 줄을 이름 아래로 내린다 */
+.adjl .op{flex-wrap:wrap}.adjl .op .seg{max-width:100%;margin-left:auto!important}@media(orientation:portrait){.adjl .op .sp8{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.adjl .sp8 button{padding:7px 2px}}
+.rnd .rnl{display:block;max-height:220px;overflow:auto;padding-right:4px}.rnd .rnl p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.22);white-space:nowrap}.rnd .rnl p span{width:auto;overflow:hidden;text-overflow:ellipsis}
