@@ -3,7 +3,8 @@
 'use strict';
 const G = Game, E = Eng, W = World, D = Data, F = Fx, It = Items, N = NET, K = G.K, {act, later, zone} = K, S = k => Snd.play(k), Q = E.quad, CE = E.CELL, $ = i => document.getElementById(i), TC = 1.6;
 D.TPMAX = 99; D.tpCost = c => 200 + c.lv * 20;
-const name = b => b.rift ? `균열 ${b.rift}단계` : b.rush ? `보스전 ${b.rush}단계` : `${D.ACT[b.a].n} ${b.f === 3 ? '보스 방' : b.f + 1 + '층'}`;
+/* 함께하기 손님이 혼자 마을로 오면 돌아갈 층 대신 친구들 곁으로 간다. 그때는 bk가 비어 있다 */
+const name = b => N.cli ? '친구들 곁' : !b ? '던전' : b.rift ? `균열 ${b.rift}단계` : b.rush ? `보스전 ${b.rush}단계` : `${D.ACT[b.a].n} ${b.f === 3 ? '보스 방' : b.f + 1 + '층'}`;
 const l0 = G.load; G.load = c => { const r = l0(c), h = G.ch; if (h.tp === undefined) h.tp = 3; return r; };
 let busy = 0;
 G.recall = () => { const c = G.ch, h = G.H, no = t => { S('no'); UI.toast(t); return false; }; if (!c || h.dead || busy) return false; if (G.mode === 'town') return no('이미 마을이다냥'); if (G.pv) return no('콜로세움에서는 쓸 수 없다냥'); if (G.trial) return no('시험을 치르는 동안에는 쓸 수 없다냥'); if (!(c.tp > 0)) return no('귀환권이 없다. 마을 잡화 상점에서 살 수 있다냥');
