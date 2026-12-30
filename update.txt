@@ -1,9 +1,9 @@
-bVoCwVA/lmCwUFVUCwbreMDry1WgDaIDY4QGwx9qi7ATft2cxg1FkZU3Q1T9wpBdrd0LMArJq7+seXh0IrzCxfI6bzGN2HRxrYAY4gvDpow9OTQfHm4uZ2hJJ8ny0ckutJxxHkm3IvBN2ft6mgOLMZOs9+pSkRV4Pnlvaib2x6X1cYtoh9C0FUzpph+EJSxBDWiiG4X9EdIDskF9SJlBwLDbC547689TvABuTTCuiEcpq27tHlRcc2yC8Yn+wnygU6eo6i3z6AeU9Lp3zqqlkePS4K4RAg9GoT2OeaXTLm6a1oNXnEO91mWgI8NMnx/iHlvVuLsgcqZoOPIA2rOncw==
-v=85
-name=1.35.0
-note=자동 전투가 벽이나 빈 곳을 치던 것을 고쳤다. 자동으로 쓰는 기술에 맞춰 기술 묶음이 넘어간다. 설정에서 카메라 위치를 맞출 수 있다.
+ZboB/pHDarHIxR61lu86wEygI+a2zy9W4Ha96zOg+wtTYjPqT63NlusZ2/olQ8SUvrfWw68G1a7Tq2+FOgJKGPkQJKzBGin2yZ/k+fLOOQeb+lIlMQyjT6jF/uisxI6cBQK6Qb55Ac2ybMvl9WgwQ/9htf5B1D47JCEgc646FHyj1FQ1A4bzkAyJaHjvmPWuwLJ1DeYEWmxvqtjYNnt+xTiIxGn7OcIK7gi+s/dodlejIKcW/2TpfnJGlSXC5T9CxShxseOcmtTwEct7bhbPltEKLrcQCD2F7vw/gscVLPVXiDEYK220w5h1N535QTLvgQ3PZDE5wVcfq6/o7sjI8A==
+v=86
+name=1.36.0
+note=화면을 손가락으로 밀고 벌려 시점을 바꾼다. 기본 화면은 클래식
 shell=28
-zip=www-85.zip
-sha=dfb2ef7b40548a609bfb3e34a3f0c472e482bf753a2cc9b17f6f644af1d171f6
+zip=www-86.zip
+sha=8bd8813215636b66697f5bf5653520ef0f064c9c08f3f37935ded564a2b2650c
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
