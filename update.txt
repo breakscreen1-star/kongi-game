@@ -1,9 +1,9 @@
-wY2tQrb82+owXYVWV47Oqfr4FZyL8kWmMlWfaO8cHvtWm7KIH1u+Hesv+rZGsBHgYvUsqpr8dp1Lw7pt15u4yCxcIUdTX9HdgWrMCbAjip3U5cphR3FKuY3mAHdvg+Xr9YViorD5U6NJ1xv+o0Ls5sYwQenu9NaeZ6UPxNMdSSGIWoBX70w3PHCN18E0CgReSPS8T7u5paFuEYsWCKkeYQ0YCm5I+c0dyO4LCwsLpVj3KMhs7QiLVxj++dI3fuyrOwaBC/gM61a7Mg0ZfapoPOlyyQE6vYT7ilKKpedD23GhKAs29ui9YlimqEtNIASVGJJsUqwoAS+mbTiyycZO8g==
-v=90
-name=1.38.2
-note=함께하기에서 귀환권을 쓰면 게임이 다시 켜지던 문제를 고쳤다
+A5100xwzMRnUXD14N8DXWQVUM+Xik4+tkT8w3kty/U6SaktHej6JO19w7WOGas5MKatM1fxtUHIxKoF9xAVY55GWOEvMjFifpfdydIm+iDS4bDYJEi1Jp3fDKm/LJua/Jvew/IU/Pgc5Jk1XreRgD639lAkrrmf2UvYGSC5v0oEvw3ndL2dDCQr91U1DykGigJS1MZF+R0KvYoZpwEs542JTwU5VBqZGu80/CEtG5TjYxzscBgMTnwWtioK/bASZUnMsa8J4kz9ud+7eXZovhHwmE2EWpiiwnRlR0czTy2M1UsWpgn56Dns4jJN3nm03KSTPVeviY72EndyvN/64Vg==
+v=91
+name=1.39.0
+note=순간이동 날개는 이제 한 번에 60걸음까지 간다. 지도에 갈 수 있는 테두리가 보인다
 shell=28
-zip=www-90.zip
-sha=b62b9e9090e88df53488e0ac9b3e47dd2a9e936aa23932620b8e7c98814da547
+zip=www-91.zip
+sha=838d9cae33f3343dd6db8cb27830defbccc1be93e4601f88ece83cca08919ce6
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
