@@ -12,7 +12,7 @@ const hide = () => { if (!on) return; on = 0; UI.saver = 0; el.hidden = true; E.
 dim(0); UI.saverOn = show; UI.saverOff = hide;
 const draw = () => { const c = G.ch, h = G.H; if (!c || !h) return hide(); const d = new Date(), q = s => el.querySelector(s), m = Math.floor((Date.now() - s0.t) / 60e3); q('.ck').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const bad = h.dead ? N.on ? '쓰러졌다. 곧 친구 곁에서 일어난다' : '콩이가 쓰러졌다! 눌러서 확인하자' : !G.auto ? '자동 전투가 멈췄다. 눌러서 확인하자' : G.mode === 'town' ? '야영지에서 쉬는 중' : ''; const st = q('.st'); st.className = 'st' + (h.dead || !G.auto ? ' bad' : ''); st.textContent = bad || `${place()} · 자동 전투 ${m < 1 ? '중' : m < 60 ? m + '분째' : Math.floor(m / 60) + '시간 ' + m % 60 + '분째'}`;
-  q('.lv span').textContent = `${c.n} · 레벨 ${c.lv}${c.lv > s0.lv ? ` (+${c.lv - s0.lv})` : ''}`; q('.lv u').style.width = Math.min(100, c.xp / D.need(c.lv) * 100) + '%'; q('.hp u').style.width = Math.max(0, Math.min(100, h.hp / G.S.hp * 100)) + '%';
+  q('.lv span').textContent = `${c.n} · 레벨 ${c.lv}${c.lv > s0.lv ? ` (+${c.lv - s0.lv})` : ''}`; q('.lv u').style.width = Math.min(100, c.xp / D.xpBar(c) * 100) + '%'; q('.hp u').style.width = Math.max(0, Math.min(100, h.hp / G.S.hp * 100)) + '%';
   for (const i of c.bag.concat(Object.values(c.eq))) if (i && !s0.bag.has(i.id)) { s0.bag.add(i.id); s0.d++; if (i.r > 2) best.unshift(i); }
   q('.gr').innerHTML = [['처치', kr(c.kills - s0.k)], ['금화', (c.gold >= s0.g ? '+' : '-') + kr(Math.abs(c.gold - s0.g))], ['장비', kr(s0.d)], ['전투력', kr(G.S.pow)]].map(v => `<div><b>${v[1]}</b>${v[0]}</div>`).join(''); q('.lg').innerHTML = best.slice(0, 3).map(i => `<span style="color:${D.RAR[i.r].c}">${esc(i.n)}</span>`).join('');
   /* 번인을 막으려고 자리를 조금씩 옮긴다 */

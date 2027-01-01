@@ -1,9 +1,9 @@
-A5100xwzMRnUXD14N8DXWQVUM+Xik4+tkT8w3kty/U6SaktHej6JO19w7WOGas5MKatM1fxtUHIxKoF9xAVY55GWOEvMjFifpfdydIm+iDS4bDYJEi1Jp3fDKm/LJua/Jvew/IU/Pgc5Jk1XreRgD639lAkrrmf2UvYGSC5v0oEvw3ndL2dDCQr91U1DykGigJS1MZF+R0KvYoZpwEs542JTwU5VBqZGu80/CEtG5TjYxzscBgMTnwWtioK/bASZUnMsa8J4kz9ud+7eXZovhHwmE2EWpiiwnRlR0czTy2M1UsWpgn56Dns4jJN3nm03KSTPVeviY72EndyvN/64Vg==
-v=91
-name=1.39.0
-note=순간이동 날개는 이제 한 번에 60걸음까지 간다. 지도에 갈 수 있는 테두리가 보인다
+YAqkkWcd+iELuhQuuSFJGgt//pAnuMa1es6oGpP3ZfCmiaGfC4m52r62UZgzl7rS/M+s2wsi1n1fB8uM0sK47nns2Qrxhe8XbRckM2Joe87RQ5/AA+Y5UauKJiI2of02r2sG6ciwJ31Zyk5vui5+s7swHJHueNJ6DnaccroPowKrCJkQ+9HjWoHW6MkKDOOxC+3Fh0vo6Rfa5Frd1Tx1ipb3E/AsIm+xtCS5/DtH1rh7+KmAppJWQ3RIoy7VqeZT0qbuSwlnCfwFnpSRGs3ZynHNFJb1hzQ3n60yzxhRuwyOal37jp4GzS5XYPU9NCPex+YU5hjW16a7gmFXuDUHAA==
+v=92
+name=1.40.0
+note=레벨 99부터는 경험치가 가득 찰 때마다 별의 힘 1점을 얻는다. 그동안 쌓은 경험치도 별의 힘으로 바꿔 준다(최대 30점)
 shell=28
-zip=www-91.zip
-sha=838d9cae33f3343dd6db8cb27830defbccc1be93e4601f88ece83cca08919ce6
+zip=www-92.zip
+sha=8ff060f84966ddad91287dfa8cbed8e25f251091bb1116f460e5876fceb929f6
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
