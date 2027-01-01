@@ -1,9 +1,9 @@
-iuFYYF4QZ0Up06pmCKX9+odCubC9wz1/VvYg8V0Tvh6hrxLdirpsXP/9lQPcWCp9qZincduScWz/xUJB8Dmv1wp7C+fB9Rom1kDTeYpP1vuEE4IVzFL0Doduy1jL5/k9ScvfnTMxmEf8+oqbgmM3GAifVT71uOdH/6AWOZQLqJ3nlB+bf0VXaRWODYMAODvQ8jBpNdWV2SE6ppR0KfJIo2ufUty4ZaAlRNCyTfR3izVLMr5j6bRQSkU8fchRGJ1hWkt/Mwo6NAsKyS65CZfbNGRsSVEVtR/qbtxBg8nWNX0GmuwctTY+rzqjzlVxrXdLUZtN2RYg1D9d7F3k+Pe+lA==
+SrkcZ41LxXhsAXRfIIGgLv4OGSeeaF7g/O1CmZhWVaF9Vimusu+1SsOSF+zixO0C3fsYCMvu0WNcPv5hXC9RMUHgA74K/pafZhrcyHvQNpUVnVYct19TYmOkknWm1v32BuGQGKjJm27svMottf315ixf4BRR0tWtdrenDZ2wm2PEWJEwQmjldsFZ1QjZDNVCvKZenaYCJQDZjrX6A7YI5wd7oPrrXNUwGvZy4dLh9f2VmEMVhhc/VW84ecWlABOskwJN1RFNbywlh3gBz79OtWYx7wHL95ngXzLYItQkyoPGHJqQ7pjOMgOXKa1zIAp5FhDux4ediP+Vr674iRYF1g==
 app=kr.kongi.cheonha
-v=22
-name=1.0.22
-note=착착 내정이 미사일을 종류별로 계속 만듭니다. 지도를 확대해도 미사일이 발사됩니다. 싸우고 살아남은 부대는 레벨이 오릅니다
+v=23
+name=1.0.23
+note=장수가 일을 마쳤는지, 쉬는지, 부대를 이끄는지 표시됩니다. 지도에서 도시에 있는 부대의 병사 수도 보입니다
 shell=11
-zip=www-22.zip
-sha=99436f688c931dbf9471bfc75f198a7f67f21bb8dc48971847d64cbdbdcd720c
-size=374497
+zip=www-23.zip
+sha=8d377695593f9216ba6c776820ef521cfeeb3aea5b8cbb8d9cf2181f82aa2f9e
+size=375708
