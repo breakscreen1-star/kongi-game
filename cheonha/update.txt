@@ -1,9 +1,9 @@
-iiJ6zO0zlF2ZAz3XXeVvU5HR1Qwji1EN9I5Yaux56BKqwxY9zN7dlPitbE73Rhc6HhLWG6RqKhh4g7sS0AX0V6PRiOx6sWKug99BaUmwK1xaq+qQLo6Ht+v4heEn9oFlkY6iLu1XGNa13UHm4jxV/2lNXLvEQA2JwMSr/N1CDDaQnXICvDC7kSxCUBpG7HjplB6pgDw2JoeGzcpcqN6ZPwQEVre/96a5HazunF45uL8bwGuLMylhwB2vXfE/cSQYl3mHQwlb4Fo8i7Iuy6Q5A+okCxMFpOGytwsZg2A/F7VFUfdEE19FH6qCBM8v/fUyMJz1DnPsLt4624j6Z0LNFw==
+keHOztM9Aen32tkDuJyDhCaERiI17Yve7LB/vhxBXge3/SIYx3ko2LPeX/Sy65poXQEjq38oBDhv8xUWSmd4R/GSEWlRNUUN9tTGGiU6e5PR2PDahGqldu3wgyR531uUsdPZcwK5UBZdaW70MOP6KOpntZ6aDNApT8OoYD+NcjkxSs7V68LcdaCWeLCPYr4E9hA5eSe1VqW324HK0KowswaI6FaMU3ia1HnYEj0cO6NdyopWFV0UxS++40Smq0ztptWz7qrdinzlIOfRVJ80VmoqjIlvhbVs5Zba0HRtu3W0/58QpxUbT/hvSRPQV1vq1oeUKhgj1se5/uEHAZuzAQ==
 app=kr.kongi.cheonha
-v=25
-name=1.0.25
-note=육군, 공군, 해군에게 한꺼번에 출진, 방어, 공격, 점령, 복귀를 명령합니다. AI 나라가 난이도에 맞게 강해졌습니다. 지도의 부대가 작아졌습니다
+v=26
+name=1.0.26
+note=다른 나라 도시를 누르고 미사일 공격을 고르면 우리 모든 도시에서 센 미사일부터 이어서 쏩니다
 shell=11
-zip=www-25.zip
-sha=29b68b4c0a500594831d1259cb655bd4c2ba0569143e2f3899f053e54259003d
-size=381565
+zip=www-26.zip
+sha=56ab974a384ad5604a7d0eadfc0c0d157e5a93c2e845125b19a4f8c4d2da5fb0
+size=384167
