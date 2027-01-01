@@ -1,9 +1,9 @@
-tsozPFOaU6sdeLjIzaW+m4/cqdAjXC31Ujqa6Eq3lGlUIQcJLiMiB5fR9CWMc9Mz9d2hfFeiNLywG0KN8FnAeTIASmiTmo8kayzeABFjgF3PJUSxrDr5EgfWQM87/hQtzTD7LjNzrac68obJpNK4mKPVuCCABp3TlKlhLsJvp/le2+y2EXTuZB8JHmokdYbBYBF6QBdL4V3DqwGNNN/GaGGwDW18SYuxow1FnI46o7rtxDZEmQZhYXfVMqlzgXQRHdxHgWiMndhbGbskVj8asIjE4eQwOH3a2Oq/iiFGuRyozL7Kinyao3k0y9ZGnbDEifZiNtFj2RSPhjAS1sSqvw==
+p8Iz222YaFzX6x2EcL+NVCLyf/zAgNxT5Y7xVe+S0O9yITXF69cHYCPCbWAfmflV+HzL7vrDN1OalfDQpEJuKUhiggrMtCZfhuMZOINntZ+XXeON9/07kW9+JR7p5MFskF8RBoyVNpVyIRU4IMbrCrAfvCS8x6sJeRvAnzWshHqGYgv2UUL6phe1Rpajrpe+KsWgNmW5zije/CdfWJuInzctZvu2h3TSXA/Ls5v7s/lLoEyqzmlGGkRDP1SC+n5EejoH3scN0XRfoq7DHLJSUQrF8mfo1JfpWdYgSWbXqbtRWdSgml7wJZF4qB9dsutHAIh1ZMXvOYgLLnVRI5qhyA==
 app=kr.kongi.cheonha
-v=14
-name=1.0.14
-note=착착 내정이 후방 병사를 다른 나라와 맞닿은 성으로 보냅니다
+v=15
+name=1.0.15
+note=전쟁이 현대전으로 바뀌었습니다. 도시에서 전차, 전투기, 군함, 항공모함을 만들어 세계지도로 출격시키고, 미사일과 방어체계를 개발하세요
 shell=11
-zip=www-14.zip
-sha=24d97a86dfb535a6dbe08f21b0c21f2961e0c13fda881e843739800ec9113812
-size=103312
+zip=www-15.zip
+sha=961140ad341808cb4255c970693bfc2c0e92ee525f01204b7a85aace7948d26c
+size=364898
