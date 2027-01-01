@@ -1,9 +1,9 @@
-YAqkkWcd+iELuhQuuSFJGgt//pAnuMa1es6oGpP3ZfCmiaGfC4m52r62UZgzl7rS/M+s2wsi1n1fB8uM0sK47nns2Qrxhe8XbRckM2Joe87RQ5/AA+Y5UauKJiI2of02r2sG6ciwJ31Zyk5vui5+s7swHJHueNJ6DnaccroPowKrCJkQ+9HjWoHW6MkKDOOxC+3Fh0vo6Rfa5Frd1Tx1ipb3E/AsIm+xtCS5/DtH1rh7+KmAppJWQ3RIoy7VqeZT0qbuSwlnCfwFnpSRGs3ZynHNFJb1hzQ3n60yzxhRuwyOal37jp4GzS5XYPU9NCPex+YU5hjW16a7gmFXuDUHAA==
-v=92
-name=1.40.0
-note=레벨 99부터는 경험치가 가득 찰 때마다 별의 힘 1점을 얻는다. 그동안 쌓은 경험치도 별의 힘으로 바꿔 준다(최대 30점)
+uk3bkch7tTyY68TQP6HfDfgyHlxpcO5PuQRPxpUsGg+CJ/0YmtdZCXeq68U4UQo0MLs5pYdaUK4/yfZlblb8Bdw1k5PUEoW01bKd1rrUHZ/n7sYWU1K+UOr7g3PUKnjh3xyj2I+6ny89uyR2sunTZvNmB9vk9xihZQxSRLsYiYyMbaCxA1OPzu1LXMnFozrBzuMR2MVxWWo1p8CmRBDlq0Xv2Fzw73BTzetdCgAv4LEpTBY096qvNiDbicxuRKBGNsvM0gjcmiBrfANz9Zq6GaYyFGSlQSqQK0aB7dd0+zO3ADua2NBWUgZcqT+ktRqn0PeH5vto3wRAuXO+Nn0GcA==
+v=93
+name=1.41.0
+note=환생해도 직업이 그대로 남는다. 이미 환생해 잃은 3차 직업도 한 번 되찾아 준다. 갈래는 전직 창에서 고르자
 shell=28
-zip=www-92.zip
-sha=8ff060f84966ddad91287dfa8cbed8e25f251091bb1116f460e5876fceb929f6
+zip=www-93.zip
+sha=1425b5782133bdabd7bba87f7b878fd74a5fb7daacccce64a6623648daf52fc2
 apk=kongi-28.apk
 apksha=7db537cdc49df38f8d7c349b498acbf72b38f3118febc1fe9ca68abb62dcc1cf
