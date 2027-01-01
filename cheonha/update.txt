@@ -1,9 +1,9 @@
-p8Iz222YaFzX6x2EcL+NVCLyf/zAgNxT5Y7xVe+S0O9yITXF69cHYCPCbWAfmflV+HzL7vrDN1OalfDQpEJuKUhiggrMtCZfhuMZOINntZ+XXeON9/07kW9+JR7p5MFskF8RBoyVNpVyIRU4IMbrCrAfvCS8x6sJeRvAnzWshHqGYgv2UUL6phe1Rpajrpe+KsWgNmW5zije/CdfWJuInzctZvu2h3TSXA/Ls5v7s/lLoEyqzmlGGkRDP1SC+n5EejoH3scN0XRfoq7DHLJSUQrF8mfo1JfpWdYgSWbXqbtRWdSgml7wJZF4qB9dsutHAIh1ZMXvOYgLLnVRI5qhyA==
+dsd3lNOXQ7AWCKSPRi7hjyfB5ZRdqkzuA2v1icNkjWRXwForMXbWnoxECenrEpRHon0xfdv7jwHEYonmEa5TWjgu8jrnydDKeN7bTE9oB5PYpsiD48sKhIkPGrWfEo+FKdHF2swKh2e60pdSAOtFYM49Oxnty5aII1+mkW1IyUdxaetE/NMHqvw67JnjARVc7eX7KW1RC9p3SSwPceZb7uklyZ206kA/bro+lsjpt6pl7m7vasNH6NlBpCNaZObPQXJx7cnZIPaLnUBYZojvCOUCgTgemIKxDSims19jj8b/QxJz1qiv9SbWPiXJQG2ARp6SaPPxSaT2rvI5DJlZUA==
 app=kr.kongi.cheonha
-v=15
-name=1.0.15
-note=전쟁이 현대전으로 바뀌었습니다. 도시에서 전차, 전투기, 군함, 항공모함을 만들어 세계지도로 출격시키고, 미사일과 방어체계를 개발하세요
+v=16
+name=1.0.16
+note=착착 내정이 부대 생산과 보충까지 해 줍니다
 shell=11
-zip=www-15.zip
-sha=961140ad341808cb4255c970693bfc2c0e92ee525f01204b7a85aace7948d26c
-size=364898
+zip=www-16.zip
+sha=560ed08dbfe458f352cdc08c1057a5044c9da286c60bd5d6ad6a71045532a100
+size=366392
