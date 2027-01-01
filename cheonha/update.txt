@@ -1,9 +1,9 @@
-dsd3lNOXQ7AWCKSPRi7hjyfB5ZRdqkzuA2v1icNkjWRXwForMXbWnoxECenrEpRHon0xfdv7jwHEYonmEa5TWjgu8jrnydDKeN7bTE9oB5PYpsiD48sKhIkPGrWfEo+FKdHF2swKh2e60pdSAOtFYM49Oxnty5aII1+mkW1IyUdxaetE/NMHqvw67JnjARVc7eX7KW1RC9p3SSwPceZb7uklyZ206kA/bro+lsjpt6pl7m7vasNH6NlBpCNaZObPQXJx7cnZIPaLnUBYZojvCOUCgTgemIKxDSims19jj8b/QxJz1qiv9SbWPiXJQG2ARp6SaPPxSaT2rvI5DJlZUA==
+gAcT41q3euS5bYaulfHNQuRuOtGvM0TLLBijBzHfLvE16m6ARckzLu3VpKA+JuLVxWwQVSh7qDAtUKXchGsjKKnIn5am2ly4qj7dRZ474JVa8ElL3K/HX7AZj2CV47omvKnsEbAv03wAfRH3lcv3HjmsmB4kq8s2aAKGokdxNR+L3fc0QUhjtAgPXw9KqPf8OCdJWvCV2vDM7l9xb6/Wlw5Z+6rp9hyIpVSMGCL0ixuy9EQRPQ8YC9ZWLtGGwU3e2wNvNFV5gJBW7+YuxoKxxO+nhS30b0B5lJE5dmwrZggc2EI31yQbUafUIkMDU/cnFJcBEPJn+rsxUPfX/Gks9A==
 app=kr.kongi.cheonha
-v=16
-name=1.0.16
-note=착착 내정이 부대 생산과 보충까지 해 줍니다
+v=17
+name=1.0.17
+note=부대 명령에 완료 단추가 생겼습니다. 명령을 내린 뒤 다른 도시를 바로 고를 수 있습니다
 shell=11
-zip=www-16.zip
-sha=560ed08dbfe458f352cdc08c1057a5044c9da286c60bd5d6ad6a71045532a100
-size=366392
+zip=www-17.zip
+sha=404f525ec2bce9ae87568143eb69b6973b615f71909f02b3cb7197d3c467bc63
+size=366569
