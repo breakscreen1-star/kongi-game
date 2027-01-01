@@ -1,9 +1,9 @@
-keHOztM9Aen32tkDuJyDhCaERiI17Yve7LB/vhxBXge3/SIYx3ko2LPeX/Sy65poXQEjq38oBDhv8xUWSmd4R/GSEWlRNUUN9tTGGiU6e5PR2PDahGqldu3wgyR531uUsdPZcwK5UBZdaW70MOP6KOpntZ6aDNApT8OoYD+NcjkxSs7V68LcdaCWeLCPYr4E9hA5eSe1VqW324HK0KowswaI6FaMU3ia1HnYEj0cO6NdyopWFV0UxS++40Smq0ztptWz7qrdinzlIOfRVJ80VmoqjIlvhbVs5Zba0HRtu3W0/58QpxUbT/hvSRPQV1vq1oeUKhgj1se5/uEHAZuzAQ==
+KI4oKxCO5teD1YxwCA+DPXsozsz0KAoz50IjUtMU8z9+OQM7oaLvfROC4uMIGKFPwrBpFcg6NEdHuC15K7st36eX5JqYRjZt5qAkY/Rukx8dRhnNiqtDAtbU+wpFgsDM6dfLW5Z9KCz+k0lhX9uXKOYi9aFQOtmoHEWJYMuB+CjLQEQ3w6BxN/44t6FZ7eZ2TpkN+PlDHDsxVblyARgDVSPyeo+GQWxZtR8maViYWy63FpXV3V/97ERH9sgz17JTNi9FzoKUf+3E61IompdeCUmG9aDI1RZj7AK5AtDc6E1RsRQR2Sq9D5rPe/Hu63ZvoZCycOiLPM+Jm7Xbl7elEQ==
 app=kr.kongi.cheonha
-v=26
-name=1.0.26
-note=다른 나라 도시를 누르고 미사일 공격을 고르면 우리 모든 도시에서 센 미사일부터 이어서 쏩니다
+v=27
+name=1.0.27
+note=화면 스타일에 클래식(마왕토벌 모양)을 추가했습니다. 첫 화면 왼쪽 위나 설정에서 바꿀 수 있습니다
 shell=11
-zip=www-26.zip
-sha=56ab974a384ad5604a7d0eadfc0c0d157e5a93c2e845125b19a4f8c4d2da5fb0
-size=384167
+zip=www-27.zip
+sha=d58c831ea0222220eb1ee86dbc6cdaad9f16d20c02aa1efda1ec7813fd826002
+size=611147
