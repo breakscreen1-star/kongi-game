@@ -1,9 +1,9 @@
-g6m18uLTUX3zob+bWsow34IpAGYJncWnl3SQMSo1EA+gsVWUYUC1tP5V69TCCgm/J8BaENl/yfVhXw/N2DtZhZwoiD/oXa8CTT7/gqSDfGOfYI5BE5Fc4D6YUVg9FyzKZTAqt6F8u1VN8dTjiB/qRSbyI6ecFeI8LZF6Dyh0c/tQHfkNU0y5Afvj/AAZwojYHe4E8bTVtw9fquzjMVP17CT0eATl7W2BQJHTohCXPTQOahv8UXkPh0C1Vah9tPoJwLFh1kBooM1WBqbrR3O9BA3IAd5l0HQQ32r2rY8s3+pPDHrchTmp46FK68Qw9FSAizK8E6npJaJhDtrLllF3wQ==
+n63ZXZHyVscr41PKGiVe5MIbG5BM3HmXXaciMtwECgK+RWC1Pjg1c5wS+YaYNeD+Vmf1dT0trdYmH/cg27qJ0oRS1A7e+EH68o1EphZdoA2FDLjxOLZgHq9JRb0lTuU3M7KivcXty0TnHvw2GmBoroRua2HyzpYJW9OHSeWdapZ9OE4Pyog4kia54688N32yBxZlHsPqKiCPuEXzxQytev8gf2Ft8z+JG/qcVQM3N2v4IlxPFsh8fxBkKbhsaos00wkbacI0w0Lx+M0YQ6pBizsMj5quBaT8ft5GtkBnVXUtANlp3x7avsG6KMmEVsDfxktreOZnKKkuyhk6q6JkdA==
 app=kr.kongi.cheonha
-v=18
-name=1.0.18
-note=AI가 나라를 키우고 형세를 보며 싸웁니다. 착착 내정이 부대 병력을 채웁니다. 도시마다 모든 병종을 하나씩 만들 수 있고 해군은 바닷가 도시에서만 만듭니다
+v=19
+name=1.0.19
+note=부대가 다른 도시로 들어가면 같은 병종끼리 합쳐지고, 원래 도시는 다시 생산할 수 있습니다. 착착 내정이 부대를 최전방으로 보냅니다
 shell=11
-zip=www-18.zip
-sha=a70686727ba22745aaa1a694dce26ecf0a8e8e54daa396d0cd9964e9c32e61ef
-size=371093
+zip=www-19.zip
+sha=13c662ac5395474b83ded5913b1937f547d24c1ed6c77c584902dc4abcedb77f
+size=372533
