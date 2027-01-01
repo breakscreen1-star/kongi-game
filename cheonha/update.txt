@@ -1,9 +1,9 @@
-oWR/54UI5BAWb7fln3R18XTNG69ugjklIGxDuQDqhVZUAfzz5rUkv/z1ZruGOH6WkcWwDGGOFdxZw7tufA36YhDWdPLlQyoNVXOpjmaAT0SbH/GDNhsxw2YlfZ2fB9VKt4znH2NWv86/n3IdhjD4qnMzOpIEY+B2Ccj/yUDzdNnKH5eLxN0/q+ALXPO4bQxJPeflIUCLkQXuqUyIXMNqh8tn1vxNfy45dKexW3cXCf7nrho2G0SCuFuyTwar5Nm1jilQ+O1I3X45z7vN/QyKqKRCauDI9Op37OdsIfhOVuNYQlOOk3kjOPK1Oq5j3Ke6mCCNXb/Azesxx9JASHWqmg==
+iiJ6zO0zlF2ZAz3XXeVvU5HR1Qwji1EN9I5Yaux56BKqwxY9zN7dlPitbE73Rhc6HhLWG6RqKhh4g7sS0AX0V6PRiOx6sWKug99BaUmwK1xaq+qQLo6Ht+v4heEn9oFlkY6iLu1XGNa13UHm4jxV/2lNXLvEQA2JwMSr/N1CDDaQnXICvDC7kSxCUBpG7HjplB6pgDw2JoeGzcpcqN6ZPwQEVre/96a5HazunF45uL8bwGuLMylhwB2vXfE/cSQYl3mHQwlb4Fo8i7Iuy6Q5A+okCxMFpOGytwsZg2A/F7VFUfdEE19FH6qCBM8v/fUyMJz1DnPsLt4624j6Z0LNFw==
 app=kr.kongi.cheonha
-v=24
-name=1.0.24
-note=도시에 떨어진 미사일이 그 안에 있는 부대에도 피해를 줍니다
+v=25
+name=1.0.25
+note=육군, 공군, 해군에게 한꺼번에 출진, 방어, 공격, 점령, 복귀를 명령합니다. AI 나라가 난이도에 맞게 강해졌습니다. 지도의 부대가 작아졌습니다
 shell=11
-zip=www-24.zip
-sha=68fe3f469e97aa43e6cbed1aeb049c8fca827b8f39acbed7283b5267969bbc4d
-size=376059
+zip=www-25.zip
+sha=29b68b4c0a500594831d1259cb655bd4c2ba0569143e2f3899f053e54259003d
+size=381565
