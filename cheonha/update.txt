@@ -1,9 +1,9 @@
-gAcT41q3euS5bYaulfHNQuRuOtGvM0TLLBijBzHfLvE16m6ARckzLu3VpKA+JuLVxWwQVSh7qDAtUKXchGsjKKnIn5am2ly4qj7dRZ474JVa8ElL3K/HX7AZj2CV47omvKnsEbAv03wAfRH3lcv3HjmsmB4kq8s2aAKGokdxNR+L3fc0QUhjtAgPXw9KqPf8OCdJWvCV2vDM7l9xb6/Wlw5Z+6rp9hyIpVSMGCL0ixuy9EQRPQ8YC9ZWLtGGwU3e2wNvNFV5gJBW7+YuxoKxxO+nhS30b0B5lJE5dmwrZggc2EI31yQbUafUIkMDU/cnFJcBEPJn+rsxUPfX/Gks9A==
+g6m18uLTUX3zob+bWsow34IpAGYJncWnl3SQMSo1EA+gsVWUYUC1tP5V69TCCgm/J8BaENl/yfVhXw/N2DtZhZwoiD/oXa8CTT7/gqSDfGOfYI5BE5Fc4D6YUVg9FyzKZTAqt6F8u1VN8dTjiB/qRSbyI6ecFeI8LZF6Dyh0c/tQHfkNU0y5Afvj/AAZwojYHe4E8bTVtw9fquzjMVP17CT0eATl7W2BQJHTohCXPTQOahv8UXkPh0C1Vah9tPoJwLFh1kBooM1WBqbrR3O9BA3IAd5l0HQQ32r2rY8s3+pPDHrchTmp46FK68Qw9FSAizK8E6npJaJhDtrLllF3wQ==
 app=kr.kongi.cheonha
-v=17
-name=1.0.17
-note=부대 명령에 완료 단추가 생겼습니다. 명령을 내린 뒤 다른 도시를 바로 고를 수 있습니다
+v=18
+name=1.0.18
+note=AI가 나라를 키우고 형세를 보며 싸웁니다. 착착 내정이 부대 병력을 채웁니다. 도시마다 모든 병종을 하나씩 만들 수 있고 해군은 바닷가 도시에서만 만듭니다
 shell=11
-zip=www-17.zip
-sha=404f525ec2bce9ae87568143eb69b6973b615f71909f02b3cb7197d3c467bc63
-size=366569
+zip=www-18.zip
+sha=a70686727ba22745aaa1a694dce26ecf0a8e8e54daa396d0cd9964e9c32e61ef
+size=371093
