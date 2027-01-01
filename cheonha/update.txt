@@ -1,9 +1,9 @@
-bwhpxy+HQ0x0ql/na4nbUkEW62THwiND3dft5ttiREcqhQJpIya6g6pjwKS8b0nqGxArBqUdczSArnkTlSuYZtVX1L+QXPHTbgnqaZ6WfiZ74/EjBZrD3DSzOFeej96bLSxm56F264bCTh7TSMuufr0K0oJgj8QTOHdO7XbDN88XrAcuF+Byubx0H/RUvDkCUREadp1l5UdJRjRr0lGhgYCCu4f1kUs4XSFmzTndG1wnnxXH9cCFqwVvn9zja6ryanpHTS2F8RRfVXbkdfRhDBgwXlm7X9uLBEdvHwwtXeIYwQzC9p4gIOLSXT4jHK9o05U16WdKiYVcrT+BuZpl7A==
+TgPQhKIZ0lqHDwXEaIo1cgkR+O09uPa5fg+hVojRFSolMKpChUNRcPImsReuKrsZRVH7Wq/m+6O+G7BuysM3gEWuoTVSfYIJ4k0zoRaLWJGpAB0Uevh+yf9mpY268zAXiTndDsTthfAW+geZTcAXq6uSaC87yQJ/2ka0tw27cm/wccSJN8n44+Ah6NlhSzY7xFni26rgI4MoN89C4p62siGcV8M/bbCPaOD8tHHSOh2AGPqpY96eMqdSU+g0uY1M2qWOySFGVczl4eZNonXe1Bd5nYdR6yIiNFGDT374xJtXN2zww3B2I5vEpLbmdMwdlv/PILaOF2k/Q0Y5QjfQfA==
 app=kr.kongi.cheonha
-v=20
-name=1.0.20
-note=부대를 상대 나라와 맞닿은 도시들에 고르게 나눕니다. 착착 내정이 한 번에 모두 끝납니다
+v=21
+name=1.0.21
+note=착착 내정이 장수를 모든 도시에 고르게 나눕니다. 떨어진 도시에도 보내고, 옮긴 장수도 그 달에 일합니다
 shell=11
-zip=www-20.zip
-sha=0dbf62ae586f7b433fc8cd881640b9d5f6098f83a53c7e9c2385241ed6e8f165
-size=373053
+zip=www-21.zip
+sha=72391b057ca2ec9832b232e06ae6f4f995e0153d14445d9e5b43a18f43de5b0a
+size=373152
