@@ -1,9 +1,9 @@
-TgPQhKIZ0lqHDwXEaIo1cgkR+O09uPa5fg+hVojRFSolMKpChUNRcPImsReuKrsZRVH7Wq/m+6O+G7BuysM3gEWuoTVSfYIJ4k0zoRaLWJGpAB0Uevh+yf9mpY268zAXiTndDsTthfAW+geZTcAXq6uSaC87yQJ/2ka0tw27cm/wccSJN8n44+Ah6NlhSzY7xFni26rgI4MoN89C4p62siGcV8M/bbCPaOD8tHHSOh2AGPqpY96eMqdSU+g0uY1M2qWOySFGVczl4eZNonXe1Bd5nYdR6yIiNFGDT374xJtXN2zww3B2I5vEpLbmdMwdlv/PILaOF2k/Q0Y5QjfQfA==
+iuFYYF4QZ0Up06pmCKX9+odCubC9wz1/VvYg8V0Tvh6hrxLdirpsXP/9lQPcWCp9qZincduScWz/xUJB8Dmv1wp7C+fB9Rom1kDTeYpP1vuEE4IVzFL0Doduy1jL5/k9ScvfnTMxmEf8+oqbgmM3GAifVT71uOdH/6AWOZQLqJ3nlB+bf0VXaRWODYMAODvQ8jBpNdWV2SE6ppR0KfJIo2ufUty4ZaAlRNCyTfR3izVLMr5j6bRQSkU8fchRGJ1hWkt/Mwo6NAsKyS65CZfbNGRsSVEVtR/qbtxBg8nWNX0GmuwctTY+rzqjzlVxrXdLUZtN2RYg1D9d7F3k+Pe+lA==
 app=kr.kongi.cheonha
-v=21
-name=1.0.21
-note=착착 내정이 장수를 모든 도시에 고르게 나눕니다. 떨어진 도시에도 보내고, 옮긴 장수도 그 달에 일합니다
+v=22
+name=1.0.22
+note=착착 내정이 미사일을 종류별로 계속 만듭니다. 지도를 확대해도 미사일이 발사됩니다. 싸우고 살아남은 부대는 레벨이 오릅니다
 shell=11
-zip=www-21.zip
-sha=72391b057ca2ec9832b232e06ae6f4f995e0153d14445d9e5b43a18f43de5b0a
-size=373152
+zip=www-22.zip
+sha=99436f688c931dbf9471bfc75f198a7f67f21bb8dc48971847d64cbdbdcd720c
+size=374497
