@@ -1,9 +1,9 @@
-n63ZXZHyVscr41PKGiVe5MIbG5BM3HmXXaciMtwECgK+RWC1Pjg1c5wS+YaYNeD+Vmf1dT0trdYmH/cg27qJ0oRS1A7e+EH68o1EphZdoA2FDLjxOLZgHq9JRb0lTuU3M7KivcXty0TnHvw2GmBoroRua2HyzpYJW9OHSeWdapZ9OE4Pyog4kia54688N32yBxZlHsPqKiCPuEXzxQytev8gf2Ft8z+JG/qcVQM3N2v4IlxPFsh8fxBkKbhsaos00wkbacI0w0Lx+M0YQ6pBizsMj5quBaT8ft5GtkBnVXUtANlp3x7avsG6KMmEVsDfxktreOZnKKkuyhk6q6JkdA==
+bwhpxy+HQ0x0ql/na4nbUkEW62THwiND3dft5ttiREcqhQJpIya6g6pjwKS8b0nqGxArBqUdczSArnkTlSuYZtVX1L+QXPHTbgnqaZ6WfiZ74/EjBZrD3DSzOFeej96bLSxm56F264bCTh7TSMuufr0K0oJgj8QTOHdO7XbDN88XrAcuF+Byubx0H/RUvDkCUREadp1l5UdJRjRr0lGhgYCCu4f1kUs4XSFmzTndG1wnnxXH9cCFqwVvn9zja6ryanpHTS2F8RRfVXbkdfRhDBgwXlm7X9uLBEdvHwwtXeIYwQzC9p4gIOLSXT4jHK9o05U16WdKiYVcrT+BuZpl7A==
 app=kr.kongi.cheonha
-v=19
-name=1.0.19
-note=부대가 다른 도시로 들어가면 같은 병종끼리 합쳐지고, 원래 도시는 다시 생산할 수 있습니다. 착착 내정이 부대를 최전방으로 보냅니다
+v=20
+name=1.0.20
+note=부대를 상대 나라와 맞닿은 도시들에 고르게 나눕니다. 착착 내정이 한 번에 모두 끝납니다
 shell=11
-zip=www-19.zip
-sha=13c662ac5395474b83ded5913b1937f547d24c1ed6c77c584902dc4abcedb77f
-size=372533
+zip=www-20.zip
+sha=0dbf62ae586f7b433fc8cd881640b9d5f6098f83a53c7e9c2385241ed6e8f165
+size=373053
